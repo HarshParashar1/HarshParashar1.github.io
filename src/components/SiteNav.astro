@@ -1,18 +1,25 @@
 ---
+interface Props {
+	currentPage?: 'home' | 'photography';
+	theme?: 'dark' | 'light';
+}
+
+const { currentPage = 'home', theme = 'dark' } = Astro.props;
 const links = [
-	{ label: 'Home', href: '#home' },
-	{ label: 'Photography', href: '#photography' },
-	{ label: 'About', href: '#about' },
-	{ label: 'Work', href: '#work' },
+	{ label: 'Home', href: currentPage === 'home' ? '#home' : '/', page: 'home' },
+	{ label: 'Photography', href: currentPage === 'home' ? '/photography/' : '#collections', page: 'photography' },
+	{ label: 'About', href: currentPage === 'home' ? '#about' : '/#about' },
+	{ label: 'Work', href: currentPage === 'home' ? '#work' : '/#work' },
 ];
+const homeHref = currentPage === 'home' ? '#home' : '/#home';
 ---
 
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-	<a class="wordmark" href="#home" aria-label="Harsh Parashar, home">HP<span>®</span></a>
+<header class:list={['site-header', { 'header-light': theme === 'light' }]}>
+	<a class="wordmark" href={homeHref} aria-label="Harsh Parashar, home">HP<span>®</span></a>
 	<nav aria-label="Main navigation">
 		{links.map((link, index) => (
-			<a href={link.href} class:list={[{ 'nav-current': index === 0 }]}>{link.label}</a>
+			<a href={link.href} class:list={[{ 'nav-current': link.page === currentPage }]} aria-current={link.page === currentPage ? 'page' : undefined}>{link.label}</a>
 		))}
 	</nav>
 	<a class="availability" href="mailto:hello@harshparashar.com"><span></span> Open to good conversations</a>
@@ -22,15 +29,19 @@ const links = [
 	.skip-link { position: fixed; z-index: 10; top: .75rem; left: .75rem; padding: .75rem 1rem; background: var(--ink); color: var(--paper); transform: translateY(-150%); }
 	.skip-link:focus { transform: translateY(0); }
 	.site-header { position: absolute; z-index: 2; top: 0; left: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: 100%; padding: 1.5rem clamp(1.25rem, 4.2vw, 4.5rem); color: var(--paper); }
+	.site-header.header-light { color: var(--ink); }
 	.wordmark { font-size: 1.05rem; font-weight: 700; letter-spacing: -.09em; text-decoration: none; }
 	.wordmark span { margin-left: .18rem; font-size: .45rem; vertical-align: top; letter-spacing: 0; }
 	nav { display: flex; gap: clamp(1rem, 2.6vw, 2.7rem); }
 	nav a, .availability { position: relative; font-size: .69rem; text-decoration: none; }
 	nav a { color: rgba(255,255,255,.72); transition: color .25s ease; }
+	.header-light nav a { color: rgba(32,33,31,.62); }
+	.header-light nav a:hover, .header-light nav .nav-current { color: var(--ink); }
 	nav a:hover, nav .nav-current { color: #fff; }
 	nav a::after { position: absolute; right: 0; bottom: -.35rem; left: 0; height: 1px; background: currentColor; content: ''; transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
 	nav a:hover::after, nav .nav-current::after { transform: scaleX(1); transform-origin: left; }
 	.availability { justify-self: end; display: flex; align-items: center; gap: .55rem; color: rgba(255,255,255,.78); }
+	.header-light .availability { color: var(--muted); }
 	.availability span { width: 6px; height: 6px; border-radius: 50%; background: #b7ce9d; box-shadow: 0 0 0 3px rgba(183,206,157,.15); }
 	@media (max-width: 650px) {
 		.site-header { grid-template-columns: auto 1fr; gap: 1rem; padding-top: 1.15rem; }

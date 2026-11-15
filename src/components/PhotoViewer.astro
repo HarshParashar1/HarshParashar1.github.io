@@ -1,0 +1,102 @@
+<dialog class="photo-viewer" id="local-photo-viewer" aria-labelledby="viewer-heading">
+	<div class="viewer-shell">
+		<header class="viewer-header">
+			<div>
+				<p class="viewer-kicker">A closer look</p>
+				<h2 id="viewer-heading" data-viewer-title>Collection</h2>
+			</div>
+			<button class="viewer-close" type="button" data-viewer-close>Close <span aria-hidden="true">×</span></button>
+		</header>
+		<div class="viewer-stage">
+			<button class="viewer-step" type="button" data-viewer-previous aria-label="Previous photograph">←</button>
+			<div class="viewer-image-wrap"><img data-viewer-image src="" alt="" decoding="async" /></div>
+			<button class="viewer-step" type="button" data-viewer-next aria-label="Next photograph">→</button>
+		</div>
+		<footer class="viewer-footer" aria-live="polite">
+			<p data-viewer-caption></p>
+			<p data-viewer-count></p>
+		</footer>
+	</div>
+</dialog>
+
+<script>
+	import { photographyCollections } from '../data/photography';
+
+	const dialog = document.querySelector<HTMLDialogElement>('#local-photo-viewer');
+	const image = dialog?.querySelector<HTMLImageElement>('[data-viewer-image]');
+	const heading = dialog?.querySelector<HTMLElement>('[data-viewer-title]');
+	const caption = dialog?.querySelector<HTMLElement>('[data-viewer-caption]');
+	const count = dialog?.querySelector<HTMLElement>('[data-viewer-count]');
+	const collections = new Map(photographyCollections.map((collection) => [collection.id, collection]));
+	let activePhotos: (typeof photographyCollections)[number]['photos'] = [];
+	let activeIndex = 0;
+
+	function showFrame(index: number) {
+		if (!image || !activePhotos.length) return;
+		activeIndex = (index + activePhotos.length) % activePhotos.length;
+		const photo = activePhotos[activeIndex];
+		image.src = photo.src;
+		image.alt = photo.alt;
+		image.width = photo.width;
+		image.height = photo.height;
+		if (caption) caption.textContent = photo.label;
+		if (count) count.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(activePhotos.length).padStart(2, '0')}`;
+	}
+
+	document.addEventListener('click', (event) => {
+		if (!(event.target instanceof Element)) return;
+		const openButton = event.target.closest<HTMLButtonElement>('[data-open-collection]');
+		if (openButton) {
+			const collection = collections.get(openButton.dataset.openCollection ?? '');
+			if (!collection || !dialog) return;
+			activePhotos = collection.photos;
+			if (heading) heading.textContent = collection.title;
+			showFrame(0);
+			dialog.showModal();
+			return;
+		}
+		if (event.target.closest('[data-viewer-close]')) dialog?.close();
+		if (event.target.closest('[data-viewer-previous]')) showFrame(activeIndex - 1);
+		if (event.target.closest('[data-viewer-next]')) showFrame(activeIndex + 1);
+	});
+
+	dialog?.addEventListener('click', (event) => {
+		if (event.target === dialog) dialog.close();
+	});
+
+	document.addEventListener('keydown', (event) => {
+		if (!dialog?.open) return;
+		if (event.key === 'ArrowLeft') {
+			event.preventDefault();
+			showFrame(activeIndex - 1);
+		}
+		if (event.key === 'ArrowRight') {
+			event.preventDefault();
+			showFrame(activeIndex + 1);
+		}
+	});
+</script>
+
+<style>
+	.photo-viewer { position: fixed; inset: 0; width: min(100vw, 1440px); max-width: none; height: 100svh; max-height: none; margin: auto; padding: 0; border: 0; color: var(--paper); background: #20211f; }
+	.photo-viewer::backdrop { background: rgba(17, 18, 17, .94); }
+	.viewer-shell { display: flex; flex-direction: column; min-height: 100%; padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4vw, 4rem); }
+	.viewer-header, .viewer-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+	.viewer-kicker { margin: 0 0 .45rem; color: #a4a69e; font-size: .57rem; letter-spacing: .12em; text-transform: uppercase; }
+	.viewer-header h2 { margin: 0; font-size: clamp(1.2rem, 2.6vw, 2rem); font-weight: 400; letter-spacing: -.05em; }
+	.viewer-close { display: inline-flex; align-items: center; gap: .8rem; padding: .5rem 0; border: 0; color: var(--paper); background: transparent; font: inherit; font-size: .7rem; cursor: pointer; }
+	.viewer-close span { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; font-size: 1.2rem; }
+	.viewer-stage { display: grid; flex: 1; grid-template-columns: 3rem minmax(0, 1fr) 3rem; align-items: center; gap: clamp(.5rem, 2vw, 2rem); min-height: 0; padding: 1rem 0; }
+	.viewer-image-wrap { display: grid; min-width: 0; height: 100%; place-items: center; }
+	.viewer-image-wrap img { display: block; max-width: 100%; max-height: min(76svh, 820px); object-fit: contain; }
+	.viewer-step { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: var(--paper); background: transparent; font-size: 1rem; cursor: pointer; transition: color .2s, background .2s; }
+	.viewer-step:hover { color: var(--ink); background: var(--paper); }
+	.viewer-footer { border-top: 1px solid rgba(255,255,255,.2); padding-top: .9rem; color: #b8b9b2; font-size: .65rem; }
+	.viewer-footer p { margin: 0; }
+	@media (max-width: 520px) {
+		.viewer-stage { grid-template-columns: 2.2rem minmax(0, 1fr) 2.2rem; gap: .25rem; }
+		.viewer-step { width: 2rem; height: 2rem; }
+		.viewer-image-wrap img { max-height: 72svh; }
+	}
+	@media (prefers-reduced-motion: reduce) { .viewer-step { transition: none; } }
+</style>

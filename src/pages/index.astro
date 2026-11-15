@@ -8,8 +8,8 @@ import { photographs, socialLinks } from '../data/site';
 	<SiteNav />
 	<main id="main">
 		<section class="hero" id="home" aria-labelledby="hero-title">
-			<div class="hero-image" role="img" aria-label="Temporary image placeholder: a quiet, dark landscape at dusk">
-				<div class="horizon"></div><div class="sun"></div><div class="ridge ridge-back"></div><div class="ridge ridge-front"></div>
+			<div class="hero-image">
+				<img src="/images/optimized/hero-sunset.webp" alt="A low sun hangs above the horizon, reflected on a calm sea." width="2400" height="1600" fetchpriority="high" decoding="async" />
 			</div>
 			<div class="hero-shade"></div>
 			<div class="hero-copy">
@@ -33,12 +33,10 @@ import { photographs, socialLinks } from '../data/site';
 			<div class="photo-grid">
 				{photographs.map((photo, index) => (
 					<figure class:list={['photo', photo.className]}>
-						<div class="photo-art" role="img" aria-label={photo.alt}>
-							{index === 0 && <><span class="arch"></span><span class="shadow-shape"></span></>}
-							{index === 1 && <><span class="sea-line"></span><span class="coast"></span><span class="bird bird-a">·</span><span class="bird bird-b">·</span></>}
-							{index === 2 && <><span class="dune dune-a"></span><span class="dune dune-b"></span><span class="figure"></span></>}
+						<div class="photo-art">
+							<img src={photo.src} alt={photo.alt} width={photo.number === '01' ? 1600 : 1800} height={photo.number === '01' ? 2400 : 1200} loading="lazy" decoding="async" style={`--object-position: ${photo.objectPosition};`} />
 						</div>
-						<figcaption><span><b>{photo.number}</b> {photo.title}</span><span>{photo.place}</span></figcaption>
+						<figcaption><span><b>{photo.number}</b> {photo.title}</span><span>{photo.detail}</span></figcaption>
 					</figure>
 				))}
 			</div>
@@ -62,12 +60,7 @@ import { photographs, socialLinks } from '../data/site';
 	.hero { position: relative; display: flex; min-height: min(850px, 100svh); min-height: max(650px, 100svh); overflow: hidden; align-items: flex-end; color: #f5f3ed; background: #252c2b; }
 	.hero-image, .hero-shade { position: absolute; inset: 0; }
 	.hero-image { overflow: hidden; background: #34423f; }
-	.hero-image::before { position: absolute; inset: 0; content: ''; background: radial-gradient(ellipse at 50% 65%, rgba(227,179,120,.23), transparent 35%), linear-gradient(180deg, #37423f 0%, #6a695d 46%, #a67856 67%, #343c38 68%, #252d2c 100%); }
-	.horizon { position: absolute; top: 65%; left: 0; width: 100%; height: 1px; background: rgba(255,232,201,.47); box-shadow: 0 0 35px 18px rgba(233,180,128,.13); }
-	.sun { position: absolute; top: 35%; left: 64%; width: clamp(100px, 17vw, 230px); aspect-ratio: 1; border-radius: 50%; background: #d6a981; opacity: .62; filter: blur(1px); }
-	.ridge { position: absolute; right: -5%; bottom: 20%; left: -5%; height: 32%; background: #38423c; clip-path: polygon(0 56%, 10% 45%, 21% 61%, 31% 29%, 42% 60%, 54% 31%, 64% 52%, 76% 24%, 87% 58%, 100% 36%, 100% 100%, 0 100%); }
-	.ridge-back { bottom: 19%; background: #505348; opacity: .84; transform: scaleY(.68); transform-origin: bottom; }
-	.ridge-front { bottom: -5%; height: 34%; background: #28302e; clip-path: polygon(0 18%, 13% 42%, 25% 25%, 41% 54%, 54% 30%, 66% 43%, 80% 18%, 100% 40%, 100% 100%, 0 100%); }
+	.hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 54%; filter: brightness(.68) saturate(.86); }
 	.hero-shade { background: linear-gradient(90deg, rgba(20,25,24,.3), transparent 75%), linear-gradient(0deg, rgba(17,21,20,.67), transparent 58%); }
 	.hero-copy { position: relative; z-index: 1; width: 100%; padding: 0 clamp(1.5rem, 8vw, 8.5rem) clamp(2.1rem, 5.2vw, 5.4rem); animation: arrive .8s .08s both; }
 	.eyebrow { margin: 0; font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
@@ -104,21 +97,8 @@ import { photographs, socialLinks } from '../data/site';
 	.photo-art { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #796c5a; transition: filter .4s; }
 	.photo-art::after { position: absolute; inset: 0; content: ''; background: linear-gradient(180deg, transparent 62%, rgba(0,0,0,.24)); pointer-events: none; }
 	.photo:hover .photo-art { filter: saturate(1.15); }
-	.photo-one .photo-art { background: #a89a83; }
-	.arch { position: absolute; top: 11%; left: 17%; width: 52%; height: 79%; border-radius: 50% 50% 0 0; background: #d6c7a8; }
-	.arch::before { position: absolute; inset: 13% 14% 0; border-radius: 50% 50% 0 0; background: #817765; content: ''; }
-	.shadow-shape { position: absolute; right: -8%; bottom: -4%; width: 72%; height: 67%; background: #524d44; clip-path: polygon(0 0, 100% 35%, 100% 100%, 30% 100%); opacity: .9; }
-	.photo-two .photo-art { aspect-ratio: 3 / 4; background: #b8aa91; }
-	.sea-line { position: absolute; top: 43%; width: 100%; height: 28%; background: #5a7778; }
-	.sea-line::after { position: absolute; inset: 14% 0 auto; height: 2px; background: rgba(236,225,202,.45); content: ''; box-shadow: 0 15px rgba(236,225,202,.2), 0 37px rgba(236,225,202,.24); }
-	.coast { position: absolute; bottom: -8%; left: -8%; width: 100%; height: 39%; border-radius: 50% 60% 0 0; background: #c9b995; transform: rotate(-9deg); }
-	.bird { position: absolute; z-index: 1; top: 22%; color: #414441; font-size: 3rem; }
-	.bird-a { left: 60%; }.bird-b { top: 28%; left: 71%; font-size: 2rem; }
-	.photo-three .photo-art { background: #b28c6c; }
-	.dune { position: absolute; right: -10%; bottom: -5%; left: -15%; height: 46%; border-radius: 50% 50% 0 0; background: #d0a47d; transform: rotate(-11deg); }
-	.dune-b { bottom: -19%; left: 30%; height: 55%; background: #876d57; transform: rotate(16deg); }
-	.figure { position: absolute; z-index: 1; bottom: 35%; left: 47%; width: 9px; height: 34px; background: #33332e; }
-	.figure::before { position: absolute; top: -11px; left: -3px; width: 15px; height: 15px; border-radius: 50%; background: #33332e; content: ''; }
+	.photo-two .photo-art { aspect-ratio: 3 / 4; }
+	.photo-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--object-position, center); }
 	figcaption { display: flex; justify-content: space-between; gap: .5rem; padding-top: .9rem; color: #a9aba3; font-size: .62rem; }
 	figcaption b { margin-right: .5rem; color: #777a72; font-weight: 400; }
 	.all-photos { margin-top: 3rem; color: var(--paper); border-color: #a2a49c; }

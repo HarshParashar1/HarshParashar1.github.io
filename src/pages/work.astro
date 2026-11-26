@@ -19,8 +19,8 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 
 		<section class="approach" id="approach" aria-labelledby="approach-title">
 			<p class="eyebrow">01 / A way of working</p>
-			<div class="approach-heading"><h2 id="approach-title">Start with the<br /><em>person, not the feature.</em></h2><p>Good product work begins with a clear view of the need and the context around it. From there, a team can make a smaller number of better-informed choices.</p></div>
-			<div class="approach-list">
+			<div class="approach-heading" data-reveal><h2 id="approach-title">Start with the<br /><em>person, not the feature.</em></h2><p>Good product work begins with a clear view of the need and the context around it. From there, a team can make a smaller number of better-informed choices.</p></div>
+			<div class="approach-list" data-reveal="stagger">
 				<article><span>01</span><h3>Understand</h3><p>Listen for what someone is trying to do, where they get stuck, and what already works.</p></article>
 				<article><span>02</span><h3>Choose</h3><p>Bring the evidence and constraints together, then make the next useful step clear.</p></article>
 				<article><span>03</span><h3>Learn</h3><p>Work across a team, deliver thoughtfully, and use what happens next to shape the next decision.</p></article>
@@ -29,7 +29,7 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 
 		<section class="journey" aria-labelledby="journey-title">
 			<p class="eyebrow">02 / The path so far</p>
-			<div class="journey-grid">
+			<div class="journey-grid" data-reveal>
 				<div><h2 id="journey-title">From design<br /><em>into product.</em></h2><p class="journey-copy">My background in design informs how I think about product: the experience people have, the details that shape it, and the choices that make it clearer.</p></div>
 				<article class="role-note">
 					<p class="role-kicker">Current position</p>
@@ -41,7 +41,7 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 
 		<section class="selected-work" aria-labelledby="selected-work-title">
 			<div class="section-heading"><p class="eyebrow">03 / Selected work</p><p class="section-aside">Product stories, shared with care.</p></div>
-			<div class="work-heading-row"><h2 id="selected-work-title">Problems worth<br /><em>working through.</em></h2><p>I’m interested in showing the questions and decisions behind a product, while sharing only what’s appropriate to discuss publicly.</p></div>
+			<div class="work-heading-row" data-reveal><h2 id="selected-work-title">Problems worth<br /><em>working through.</em></h2><p>I’m interested in showing the questions and decisions behind a product, while sharing only what’s appropriate to discuss publicly.</p></div>
 			{selectedProjects.length ? (
 				<div class="project-list">
 					{selectedProjects.map((project, index) => <article class="project-row"><span class="project-number">{String(index + 1).padStart(2, '0')}</span><div><p class="project-context">{project.context}</p><h3>{project.title}</h3><p>{project.contribution}</p></div><span class="project-status">{project.status}</span>{project.href && <a href={project.href} aria-label={`Read ${project.title}`}>↗</a>}</article>)}

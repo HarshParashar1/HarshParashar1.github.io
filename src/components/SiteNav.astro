@@ -37,9 +37,14 @@ const homeHref = currentPage === 'home' ? '#home' : '/#home';
 	nav a { color: rgba(255,255,255,.72); transition: color .25s ease; }
 	.header-light nav a { color: rgba(32,33,31,.62); }
 	.header-light nav a:hover, .header-light nav .nav-current { color: var(--ink); }
-	nav a:hover, nav .nav-current { color: #fff; }
+	nav .nav-current { color: #fff; }
 	nav a::after { position: absolute; right: 0; bottom: -.35rem; left: 0; height: 1px; background: currentColor; content: ''; transform: scaleX(0); transform-origin: right; transition: transform .25s ease; }
-	nav a:hover::after, nav .nav-current::after { transform: scaleX(1); transform-origin: left; }
+	nav .nav-current::after, nav a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+	@media (hover: hover) and (pointer: fine) {
+		nav a:hover { color: #fff; }
+		.header-light nav a:hover { color: var(--ink); }
+		nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+	}
 	.availability { justify-self: end; display: flex; align-items: center; gap: .55rem; color: rgba(255,255,255,.78); }
 	.header-light .availability { color: var(--muted); }
 	.availability span { width: 6px; height: 6px; border-radius: 50%; background: #b7ce9d; box-shadow: 0 0 0 3px rgba(183,206,157,.15); }
@@ -49,4 +54,5 @@ const homeHref = currentPage === 'home' ? '#home' : '/#home';
 		nav a { font-size: .65rem; }
 		.availability { display: none; }
 	}
+	@media (prefers-reduced-motion: reduce) { nav a, nav a::after { transition: none; } }
 </style>

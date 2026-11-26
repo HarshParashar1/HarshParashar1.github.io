@@ -11,7 +11,7 @@ const { photo, index } = Astro.props;
 
 <figure class:list={['photo-preview', photo.layout]}>
 	<button type="button" class="photo-trigger" data-open-photo={photo.id} aria-label={`View photograph: ${photo.label}`}>
-		<img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+		<img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" data-parallax={photo.layout === 'wide' ? true : undefined} />
 		<span class="image-index">{String(index + 1).padStart(2, '0')} <span aria-hidden="true">↗</span></span>
 	</button>
 	<figcaption><span>{photo.label}</span><span>Frame {String(index + 1).padStart(2, '0')}</span></figcaption>
@@ -19,9 +19,9 @@ const { photo, index } = Astro.props;
 
 <style>
 	.photo-preview { min-width: 0; margin: 0; }
-	.photo-trigger { position: relative; display: block; overflow: hidden; width: 100%; padding: 0; border: 0; background: #3c403b; cursor: zoom-in; }
+	.photo-trigger { position: relative; display: block; overflow: hidden; width: 100%; padding: 0; border: 0; background: #3c403b; }
 	.photo-trigger img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.65,.25,1), filter .4s ease; }
-	.photo-trigger:hover img, .photo-trigger:focus-visible img { transform: scale(1.025); filter: saturate(1.08); }
+	.photo-trigger:focus-visible img { transform: scale(1.025); filter: saturate(1.08); }
 	.image-index { position: absolute; right: .8rem; bottom: .8rem; display: flex; align-items: center; gap: .75rem; padding: .5rem .65rem; color: #fff; background: rgba(22,24,23,.45); font-size: .57rem; letter-spacing: .08em; backdrop-filter: blur(8px); }
 	.image-index span { font-size: .85rem; }
 	figcaption { display: flex; justify-content: space-between; gap: .75rem; padding-top: .7rem; color: #b3b4ac; font-size: .61rem; }
@@ -55,6 +55,10 @@ const { photo, index } = Astro.props;
 		.photo-preview.wide .photo-trigger { aspect-ratio: 1.5 / 1; }
 		.photo-preview.offset .photo-trigger { aspect-ratio: 1.25 / 1; }
 		.photo-preview.small .photo-trigger { aspect-ratio: 1 / 1; }
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.photo-trigger { cursor: zoom-in; }
+		.photo-trigger:hover img { transform: scale(1.025); filter: saturate(1.08); }
 	}
 	@media (prefers-reduced-motion: reduce) { .photo-trigger img { transition: none; } }
 </style>

@@ -32,7 +32,8 @@ const contactHref = contactEmail ? `mailto:${contactEmail}` : '/about/#contact';
 	.eyebrow { margin: 0; color: #a5a79e; font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
 	.footer-mail { max-width: 600px; font-family: var(--serif); font-size: clamp(2rem, 5vw, 4.8rem); letter-spacing: -.05em; line-height: 1; text-decoration: none; }
 	.footer-mail span { display: inline-block; font-family: sans-serif; font-size: .45em; vertical-align: top; transition: transform .2s; }
-	.footer-mail:hover span { transform: translate(4px, -4px); }
+	@media (hover: hover) and (pointer: fine) { .footer-mail:hover span { transform: translate(4px, -4px); } }
+	.footer-mail:focus-visible span { transform: translate(4px, -4px); }
 	.footer-bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.2); }
 	.footer-mark { font-size: 1rem; font-weight: 700; letter-spacing: -.1em; text-decoration: none; }
 	.footer-mark span { font-size: .45rem; vertical-align: top; }

@@ -22,25 +22,28 @@
 <script>
 	import { photoPreviews } from '../data/photography';
 
-	const dialog = document.querySelector<HTMLDialogElement>('#local-photo-viewer');
-	const image = dialog?.querySelector<HTMLImageElement>('[data-viewer-image]');
-	const heading = dialog?.querySelector<HTMLElement>('[data-viewer-title]');
-	const caption = dialog?.querySelector<HTMLElement>('[data-viewer-caption]');
-	const count = dialog?.querySelector<HTMLElement>('[data-viewer-count]');
 	const photoIndexes = new Map(photoPreviews.map((photo, index) => [photo.id, index]));
-	let activePhotos = photoPreviews;
 	let activeIndex = 0;
+	let returnFocus: HTMLElement | null = null;
+
+	function currentDialog() {
+		return document.querySelector<HTMLDialogElement>('#local-photo-viewer');
+	}
 
 	function showFrame(index: number) {
-		if (!image || !activePhotos.length) return;
-		activeIndex = (index + activePhotos.length) % activePhotos.length;
-		const photo = activePhotos[activeIndex];
+		const dialog = currentDialog();
+		const image = dialog?.querySelector<HTMLImageElement>('[data-viewer-image]');
+		if (!image || !photoPreviews.length) return;
+		activeIndex = (index + photoPreviews.length) % photoPreviews.length;
+		const photo = photoPreviews[activeIndex];
 		image.src = photo.src;
 		image.alt = photo.alt;
 		image.width = photo.width;
 		image.height = photo.height;
+		const caption = dialog?.querySelector<HTMLElement>('[data-viewer-caption]');
+		const count = dialog?.querySelector<HTMLElement>('[data-viewer-count]');
 		if (caption) caption.textContent = photo.label;
-		if (count) count.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(activePhotos.length).padStart(2, '0')}`;
+		if (count) count.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(photoPreviews.length).padStart(2, '0')}`;
 	}
 
 	document.addEventListener('click', (event) => {
@@ -48,24 +51,54 @@
 		const openButton = event.target.closest<HTMLButtonElement>('[data-open-photo]');
 		if (openButton) {
 			const startAt = photoIndexes.get(openButton.dataset.openPhoto ?? '');
-			if (startAt === undefined || !dialog) return;
-			activePhotos = photoPreviews;
-			if (heading) heading.textContent = 'Selected photographs';
+			const dialog = currentDialog();
+			if (startAt === undefined || !dialog || dialog.open) return;
+			returnFocus = openButton;
 			showFrame(startAt);
 			dialog.showModal();
+			document.documentElement.classList.add('viewer-open');
 			return;
 		}
-		if (event.target.closest('[data-viewer-close]')) dialog?.close();
+		const dialog = currentDialog();
+		if (!dialog?.open) return;
+		if (event.target.closest('[data-viewer-close]')) dialog.close();
 		if (event.target.closest('[data-viewer-previous]')) showFrame(activeIndex - 1);
 		if (event.target.closest('[data-viewer-next]')) showFrame(activeIndex + 1);
 	});
 
-	dialog?.addEventListener('click', (event) => {
-		if (event.target === dialog) dialog.close();
-	});
+	function setupViewer() {
+		const dialog = currentDialog();
+		const imageWrap = dialog?.querySelector<HTMLElement>('.viewer-image-wrap');
+		if (!dialog || dialog.dataset.viewerBound === 'true') return;
+		dialog.dataset.viewerBound = 'true';
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) dialog.close();
+		});
+		dialog.addEventListener('close', () => {
+			document.documentElement.classList.remove('viewer-open');
+			if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+			returnFocus = null;
+		});
+		let touchStart: { x: number; y: number } | undefined;
+		imageWrap?.addEventListener('pointerdown', (event) => {
+			if (event.pointerType === 'touch') touchStart = { x: event.clientX, y: event.clientY };
+		}, { passive: true });
+		imageWrap?.addEventListener('pointerup', (event) => {
+			if (event.pointerType !== 'touch' || !touchStart) return;
+			const deltaX = event.clientX - touchStart.x;
+			const deltaY = event.clientY - touchStart.y;
+			if (Math.abs(deltaX) > 48 && Math.abs(deltaY) < 72) showFrame(activeIndex + (deltaX < 0 ? 1 : -1));
+			touchStart = undefined;
+		}, { passive: true });
+		imageWrap?.addEventListener('pointercancel', () => { touchStart = undefined; }, { passive: true });
+	}
+
+	document.addEventListener('astro:page-load', setupViewer);
+	document.addEventListener('astro:before-preparation', () => currentDialog()?.close());
+	setupViewer();
 
 	document.addEventListener('keydown', (event) => {
-		if (!dialog?.open) return;
+		if (!currentDialog()?.open) return;
 		if (event.key === 'ArrowLeft') {
 			event.preventDefault();
 			showFrame(activeIndex - 1);
@@ -78,19 +111,23 @@
 </script>
 
 <style>
-	.photo-viewer { position: fixed; inset: 0; width: min(100vw, 1440px); max-width: none; height: 100svh; max-height: none; margin: auto; padding: 0; border: 0; color: var(--paper); background: #20211f; }
-	.photo-viewer::backdrop { background: rgba(17, 18, 17, .94); }
+	.photo-viewer { position: fixed; inset: 0; width: min(100vw, 1440px); max-width: none; height: 100svh; max-height: none; margin: auto; padding: 0; border: 0; color: var(--paper); background: #20211f; opacity: 0; transform: scale(.99); transition: opacity .22s ease, transform .22s ease, display .22s allow-discrete, overlay .22s allow-discrete; }
+	.photo-viewer[open] { opacity: 1; transform: scale(1); }
+	@starting-style { .photo-viewer[open] { opacity: 0; transform: scale(.99); } }
+	.photo-viewer::backdrop { background: rgba(17, 18, 17, 0); transition: background .22s ease, display .22s allow-discrete, overlay .22s allow-discrete; }
+	.photo-viewer[open]::backdrop { background: rgba(17, 18, 17, .94); }
+	@starting-style { .photo-viewer[open]::backdrop { background: rgba(17, 18, 17, 0); } }
 	.viewer-shell { display: flex; flex-direction: column; min-height: 100%; padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4vw, 4rem); }
 	.viewer-header, .viewer-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 	.viewer-kicker { margin: 0 0 .45rem; color: #a4a69e; font-size: .57rem; letter-spacing: .12em; text-transform: uppercase; }
 	.viewer-header h2 { margin: 0; font-size: clamp(1.2rem, 2.6vw, 2rem); font-weight: 400; letter-spacing: -.05em; }
-	.viewer-close { display: inline-flex; align-items: center; gap: .8rem; padding: .5rem 0; border: 0; color: var(--paper); background: transparent; font: inherit; font-size: .7rem; cursor: pointer; }
+	.viewer-close { display: inline-flex; align-items: center; gap: .8rem; padding: .5rem 0; border: 0; color: var(--paper); background: transparent; font: inherit; font-size: .7rem; }
 	.viewer-close span { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; font-size: 1.2rem; }
 	.viewer-stage { display: grid; flex: 1; grid-template-columns: 3rem minmax(0, 1fr) 3rem; align-items: center; gap: clamp(.5rem, 2vw, 2rem); min-height: 0; padding: 1rem 0; }
 	.viewer-image-wrap { display: grid; min-width: 0; height: 100%; place-items: center; }
 	.viewer-image-wrap img { display: block; max-width: 100%; max-height: min(76svh, 820px); object-fit: contain; }
-	.viewer-step { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: var(--paper); background: transparent; font-size: 1rem; cursor: pointer; transition: color .2s, background .2s; }
-	.viewer-step:hover { color: var(--ink); background: var(--paper); }
+	.viewer-step { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; color: var(--paper); background: transparent; font-size: 1rem; transition: color .2s, background .2s, transform .2s; }
+	.viewer-image-wrap { touch-action: pan-y; }
 	.viewer-footer { border-top: 1px solid rgba(255,255,255,.2); padding-top: .9rem; color: #b8b9b2; font-size: .65rem; }
 	.viewer-footer p { margin: 0; }
 	@media (max-width: 520px) {
@@ -98,5 +135,10 @@
 		.viewer-step { width: 2rem; height: 2rem; }
 		.viewer-image-wrap img { max-height: 72svh; }
 	}
-	@media (prefers-reduced-motion: reduce) { .viewer-step { transition: none; } }
+	@media (hover: hover) and (pointer: fine) {
+		.viewer-close, .viewer-step { cursor: pointer; }
+		.viewer-step:hover { color: var(--ink); background: var(--paper); }
+		.viewer-close:hover span { color: var(--ink); background: var(--paper); }
+	}
+	@media (prefers-reduced-motion: reduce) { .photo-viewer, .photo-viewer::backdrop, .viewer-step, .viewer-close span { transition-duration: .01ms; } }
 </style>

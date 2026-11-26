@@ -15,7 +15,7 @@ import { contactEmail, socialLinks } from '../data/site';
 		<section class="about-intro" id="about-top" aria-labelledby="about-title">
 			<div class="about-overline"><p class="eyebrow">A little about me</p><p class="eyebrow">Harsh Parashar <span>·</span> Product &amp; photography</p></div>
 			<h1 id="about-title">I like to<br /><em>look twice.</em></h1>
-			<div class="about-intro-foot">
+			<div class="about-intro-foot" data-reveal>
 				<p>{aboutProfile.intro}</p>
 				<div class="about-roles"><span>{aboutProfile.role}</span><span>Design background</span><span>Image maker, off the clock</span></div>
 			</div>
@@ -23,7 +23,7 @@ import { contactEmail, socialLinks } from '../data/site';
 
 		<section class="about-story section-paper" aria-labelledby="story-title">
 			<p class="eyebrow">01 / The through line</p>
-			<div class="story-grid">
+			<div class="story-grid" data-reveal>
 				<div><h2 id="story-title">From making<br />things <em>clearer.</em></h2><figure class="story-image"><img src="/images/optimized/photo-roof.webp" alt="The underside of a tiled roof seen against the sky." width="1800" height="1200" loading="lazy" decoding="async" /><figcaption>A study in form and detail</figcaption></figure></div>
 				<div class="story-copy">{aboutProfile.story.map((paragraph) => <p>{paragraph}</p>)}<p class="story-note">I’m interested in what happens between a person and a product: the expectations they bring, the small frictions they notice, and the moments that feel effortless.</p></div>
 			</div>
@@ -31,7 +31,7 @@ import { contactEmail, socialLinks } from '../data/site';
 
 		<section class="journey" aria-labelledby="journey-title">
 			<p class="eyebrow">02 / How I work</p>
-			<div class="journey-layout">
+			<div class="journey-layout" data-reveal>
 				<h2 id="journey-title">A design lens.<br /><em>A product practice.</em></h2>
 				<div class="journey-copy"><p>Design gave me a way to pay close attention to the experience as a whole. In product management, I bring that perspective to questions of what to solve, why it matters, and what a team should make next.</p><p>I’m currently an <strong>Associate Product Manager</strong>, learning how to connect user needs, clear product choices, and thoughtful delivery.</p></div>
 			</div>
@@ -39,13 +39,13 @@ import { contactEmail, socialLinks } from '../data/site';
 		</section>
 
 		<section class="outside section-paper" aria-labelledby="outside-title">
-			<div class="outside-heading"><p class="eyebrow">03 / Beyond the day job</p><h2 id="outside-title">Paying attention<br /><em>to the ordinary.</em></h2></div>
-			<div class="outside-copy"><p>{aboutProfile.outsideWork}</p><ul>{observations.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.note}</p></div></li>)}</ul></div>
+			<div class="outside-heading" data-reveal><p class="eyebrow">03 / Beyond the day job</p><h2 id="outside-title">Paying attention<br /><em>to the ordinary.</em></h2></div>
+			<div class="outside-copy" data-reveal><p>{aboutProfile.outsideWork}</p><ul>{observations.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.note}</p></div></li>)}</ul></div>
 		</section>
 
 		<section class="about-contact" id="contact" aria-labelledby="contact-title">
 			<p class="eyebrow">04 / Say hello</p>
-			<div class="contact-row"><h2 id="contact-title">A good conversation<br /><em>can start anywhere.</em></h2><div class="contact-details"><p>I’m glad to hear from people thinking about products, photography, or the things in between.</p>{contactEmail && <div class="contact-email"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a></div>}</div></div>
+			<div class="contact-row" data-reveal><h2 id="contact-title">A good conversation<br /><em>can start anywhere.</em></h2><div class="contact-details"><p>I’m glad to hear from people thinking about products, photography, or the things in between.</p>{contactEmail && <div class="contact-email"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a></div>}</div></div>
 			<div class="profile-links" aria-label="Social profiles">{socialLinks.filter((link) => link.href).map((link) => <a href={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}</div>
 		</section>
 	</main>
@@ -66,7 +66,7 @@ import { contactEmail, socialLinks } from '../data/site';
 	.section-paper { padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem); background: var(--paper); }
 	.story-grid { display: grid; grid-template-columns: .95fr 1fr; gap: clamp(3rem, 10vw, 10rem); margin: 2.5rem 0 0 14%; }
 	h2 { margin: 0; font-size: clamp(2.8rem, 6vw, 6rem); font-weight: 400; letter-spacing: -.08em; line-height: .98; }
-	.story-image { width: min(100%, 440px); margin: 3rem 0 0; }
+	.story-image { width: min(100%, 440px); margin: 3rem 0 0; overflow: hidden; }
 	.story-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 52% 48%; }
 	.story-image figcaption { padding-top: .65rem; color: var(--muted); font-size: .57rem; letter-spacing: .08em; text-transform: uppercase; }
 	.story-copy { align-self: center; max-width: 35rem; }

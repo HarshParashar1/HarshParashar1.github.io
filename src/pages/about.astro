@@ -45,8 +45,8 @@ import { contactEmail, socialLinks } from '../data/site';
 
 		<section class="about-contact" id="contact" aria-labelledby="contact-title">
 			<p class="eyebrow">04 / Say hello</p>
-			<div class="contact-row"><h2 id="contact-title">A good conversation<br /><em>can start anywhere.</em></h2><div class="contact-details"><p>I’m glad to hear from people thinking about products, photography, or the things in between.</p><div class="contact-email">{contactEmail ? <a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a> : <span>Email <small>[Add preferred email address]</small></span>}</div></div></div>
-			<div class="profile-links" aria-label="Social profiles">{socialLinks.map((link) => link.href ? <a href={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a> : <span>{link.label}<small>[Add profile URL]</small></span>)}</div>
+			<div class="contact-row"><h2 id="contact-title">A good conversation<br /><em>can start anywhere.</em></h2><div class="contact-details"><p>I’m glad to hear from people thinking about products, photography, or the things in between.</p>{contactEmail && <div class="contact-email"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a></div>}</div></div>
+			<div class="profile-links" aria-label="Social profiles">{socialLinks.filter((link) => link.href).map((link) => <a href={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}</div>
 		</section>
 	</main>
 	<SiteFooter currentPage="about" />
@@ -98,7 +98,6 @@ import { contactEmail, socialLinks } from '../data/site';
 	.contact-details { max-width: 28rem; }
 	.contact-details > p { color: #b6b7af; }
 	.contact-email a, .contact-email > span { display: inline-flex; gap: .6rem; align-items: center; padding-bottom: .3rem; border-bottom: 1px solid rgba(233,231,225,.5); color: var(--paper); font-family: var(--serif); font-size: 1.2rem; text-decoration: none; }
-	.contact-email small, .profile-links small { color: #a5a79e; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: .57rem; }
 	.profile-links { display: flex; gap: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(233,231,225,.22); }
 	.profile-links a, .profile-links > span { display: flex; gap: .35rem; align-items: baseline; color: #c0c1ba; font-size: .65rem; text-decoration: none; }
 	.profile-links > span { flex-direction: column; }

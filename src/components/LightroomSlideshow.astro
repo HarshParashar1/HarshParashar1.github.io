@@ -14,13 +14,13 @@ import { lightroomAlbum } from '../data/lightroom';
 		<iframe
 			src={lightroomAlbum.embedUrl}
 			title={lightroomAlbum.title}
-			loading="lazy"
+			loading="eager"
+			allow="autoplay; fullscreen"
 			allowfullscreen
-			referrerpolicy="strict-origin-when-cross-origin"
 		></iframe>
 	</div>
 	<div class="lightroom-fallback">
-		<p>If the embedded slideshow cannot load, the shared album is available directly from Lightroom.</p>
+		<p>If the slideshow stays blank, open the shared album directly in Lightroom.</p>
 		<a href={lightroomAlbum.albumUrl} target="_blank" rel="noreferrer">Open the Lightroom album <span aria-hidden="true">↗</span></a>
 	</div>
 </section>

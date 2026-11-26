@@ -32,10 +32,8 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 			<div class="journey-grid">
 				<div><h2 id="journey-title">From design<br /><em>into product.</em></h2><p class="journey-copy">My background in design informs how I think about product: the experience people have, the details that shape it, and the choices that make it clearer.</p></div>
 				<article class="role-note">
-					<p class="role-kicker">Current role</p>
+					<p class="role-kicker">Current position</p>
 					<h3>{currentRole.title}</h3>
-					<p>{currentRole.description}</p>
-					<dl><div><dt>Company / team</dt><dd>{currentRole.organization}</dd></div><div><dt>Timeframe</dt><dd>{currentRole.timeframe}</dd></div></dl>
 				</article>
 			</div>
 			<div class="path-marker"><span>Design background</span><span aria-hidden="true">→</span><span>Product management</span></div>
@@ -43,24 +41,18 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 
 		<section class="selected-work" aria-labelledby="selected-work-title">
 			<div class="section-heading"><p class="eyebrow">03 / Selected work</p><p class="section-aside">Product stories, shared with care.</p></div>
-			<div class="work-heading-row"><h2 id="selected-work-title">Problems worth<br /><em>working through.</em></h2><p>Case studies will focus on the product question, the decisions behind the work, and what could be shared publicly.</p></div>
+			<div class="work-heading-row"><h2 id="selected-work-title">Problems worth<br /><em>working through.</em></h2><p>I’m interested in showing the questions and decisions behind a product, while sharing only what’s appropriate to discuss publicly.</p></div>
 			{selectedProjects.length ? (
 				<div class="project-list">
 					{selectedProjects.map((project, index) => <article class="project-row"><span class="project-number">{String(index + 1).padStart(2, '0')}</span><div><p class="project-context">{project.context}</p><h3>{project.title}</h3><p>{project.contribution}</p></div><span class="project-status">{project.status}</span>{project.href && <a href={project.href} aria-label={`Read ${project.title}`}>↗</a>}</article>)}
 				</div>
-			) : (
-				<div class="empty-state"><p>There are no case studies published here yet.</p><span>Add a project to <code>selectedProjects</code> in <code>src/data/work.ts</code> when it’s ready to share.</span></div>
-			)}
+			) : null}
 		</section>
 
-		<section class="milestones" aria-labelledby="milestones-title">
-			<div class="milestones-heading"><p class="eyebrow">04 / Milestones</p><h2 id="milestones-title">Still <em>in progress.</em></h2></div>
-			{professionalMilestones.length ? (
-				<ol>{professionalMilestones.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>)}</ol>
-			) : (
-				<p class="milestone-note">Professional milestones can be added here as there are specific details worth recording.</p>
-			)}
-		</section>
+		{professionalMilestones.length > 0 && <section class="milestones" aria-labelledby="milestones-title">
+			<div class="milestones-heading"><p class="eyebrow">04 / Milestones</p><h2 id="milestones-title">Along the <em>way.</em></h2></div>
+			<ol>{professionalMilestones.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>)}</ol>
+		</section>}
 	</main>
 	<SiteFooter currentPage="work" />
 </SiteLayout>
@@ -95,10 +87,6 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 	.role-note { max-width: 30rem; padding: clamp(1.5rem, 3vw, 3rem); color: var(--ink); background: var(--paper); }
 	.role-kicker, .project-context { margin: 0 0 1.2rem; color: var(--muted); font-size: .57rem; letter-spacing: .12em; text-transform: uppercase; }
 	.role-note h3 { margin: 0 0 .8rem; font-size: clamp(1.4rem, 2.4vw, 2.3rem); font-weight: 400; letter-spacing: -.05em; }
-	.role-note > p:not(.role-kicker) { color: #555750; font-size: .78rem; line-height: 1.7; }
-	.role-note dl { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
-	.role-note dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; font-size: .62rem; }
-	.role-note dt { color: var(--muted); }.role-note dd { margin: 0; text-align: right; }
 	.path-marker { display: grid; grid-template-columns: auto 2rem auto 1fr; align-items: center; gap: 1rem; padding: 1.2rem 0; border-top: 1px solid rgba(233,231,225,.24); color: #deded6; font-size: .66rem; }
 	.path-marker > span:nth-child(2) { color: var(--accent); }
 	.selected-work { padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem); background: var(--paper); }
@@ -106,10 +94,6 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 	.section-aside { margin: 0; color: var(--muted); font-size: .65rem; }
 	.work-heading-row { display: grid; grid-template-columns: 1.2fr .55fr; gap: 10%; align-items: end; margin: 2.5rem 0 4rem 14%; }
 	.work-heading-row > p { max-width: 23rem; margin: 0 0 .35rem; color: #555750; font-size: .8rem; line-height: 1.75; }
-	.empty-state { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-	.empty-state p { margin: 0; font-family: var(--serif); font-size: 1.25rem; font-style: italic; }
-	.empty-state span { max-width: 26rem; color: var(--muted); font-size: .65rem; line-height: 1.6; }
-	.empty-state code { color: var(--ink); font-size: .62rem; }
 	.project-row { display: grid; grid-template-columns: 2rem 1fr auto auto; align-items: center; gap: 1.2rem; padding: 1.4rem 0; border-top: 1px solid var(--line); }
 	.project-number { color: var(--accent); font-size: .58rem; }
 	.project-row h3 { margin: 0 0 .5rem; font-size: 1.4rem; font-weight: 400; }
@@ -146,7 +130,6 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 		.path-marker { grid-template-columns: 1fr 1.5rem 1fr; gap: .6rem; font-size: .58rem; }
 		.work-heading-row { margin-bottom: 3rem; }
 		.section-heading { align-items: start; }
-		.empty-state { align-items: start; flex-direction: column; gap: .8rem; }
 		.project-row { grid-template-columns: 1.5rem 1fr auto; gap: .6rem; }
 		.project-status { grid-column: 2; }
 		.project-row > a { grid-column: 3; grid-row: 1; }

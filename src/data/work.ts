@@ -14,10 +14,6 @@ export interface ProfessionalMilestone {
 
 export const currentRole = {
 	title: 'Associate Product Manager',
-	organization: '[Add company or team]',
-	timeframe: '[Add dates]',
-	description:
-		'Working across user needs, product decisions, and delivery. Specific team context and responsibilities can be added when ready to share.',
 };
 
 // Add only case studies that are public and safe to share.

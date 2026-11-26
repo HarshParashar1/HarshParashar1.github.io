@@ -2,18 +2,18 @@ export const aboutProfile = {
 	name: 'Harsh Parashar',
 	role: 'Associate Product Manager',
 	intro:
-		'I work in product management, with a background in design and a lasting interest in how people meet and use the things we make.',
+		'I’m Harsh. I work in product management, with a design background and a habit of looking closely at how people meet and use the things we make.',
 	story: [
-		'My route into product began with design. That way of looking still shapes my work: notice the details, understand the context around them, and pay attention to how an experience feels to the person using it.',
-		'Product management gives me a place to carry those questions into the decisions behind a product. I like learning what people are trying to do, making the problem clearer, and helping a team decide what to make next.',
+		'I came to product management from design. I still start by paying attention: what is happening around a person, where an experience feels awkward, and which details make it easier to use.',
+		'Product lets me stay with those questions beyond the interface. I can think about what to make, why it matters, and how a team might carry an idea from a problem toward a useful experience.',
 	],
 	outsideWork:
-		'Photography gives me a reason to slow down. I enjoy observing places, details, people, and the ordinary moments that can be easy to miss when moving quickly.',
+		'Photography gives me a reason to slow down. I enjoy observing places, details, people, and the ordinary moments that are easy to miss when moving quickly.',
 };
 
 export const observations = [
-	{ title: 'Places', note: 'How a space changes as people move through it.' },
+	{ title: 'Places', note: 'How people use a space, not just how it looks.' },
 	{ title: 'Details', note: 'The small choices that give an experience its character.' },
-	{ title: 'People', note: 'What people do, adapt, and expect without being asked.' },
-	{ title: 'Everyday life', note: 'The familiar moments that are easy to pass by.' },
+	{ title: 'People', note: 'The habits and gestures that say more than words.' },
+	{ title: 'Everyday life', note: 'What comes into view when I slow down.' },
 ];

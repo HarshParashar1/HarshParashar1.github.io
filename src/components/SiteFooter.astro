@@ -18,10 +18,8 @@ const contactHref = contactEmail ? `mailto:${contactEmail}` : '/about/#contact';
 	<div class="footer-bottom">
 		<a class="footer-mark" href={homeHref} aria-label="Harsh Parashar, home">HP<span>®</span></a>
 		<div class="socials" aria-label="Social links">
-			{socialLinks.map((link) => link.href ? (
+			{socialLinks.filter((link) => link.href).map((link) => (
 				<a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label}<span aria-hidden="true">↗</span></a>
-			) : (
-				<span class="social-pending">{link.label}<small>[add profile URL]</small></span>
 			))}
 		</div>
 		<p>© {new Date().getFullYear()} Harsh Parashar<br />Made with attention.</p>
@@ -41,7 +39,6 @@ const contactHref = contactEmail ? `mailto:${contactEmail}` : '/about/#contact';
 	.socials { display: flex; flex-wrap: wrap; gap: .6rem clamp(.75rem, 2vw, 2rem); }
 	.socials a, .social-pending { color: #c0c1ba; font-size: .65rem; text-decoration: none; }
 	.socials a span { margin-left: .3rem; color: #7c7e76; }
-	.social-pending small { display: block; margin-top: .25rem; color: #85877f; font-size: .52rem; }
 	.footer-bottom > p { justify-self: end; margin: 0; color: #92948c; font-size: .61rem; line-height: 1.6; text-align: right; }
 	@media (max-width: 760px) {
 		.footer-top { flex-direction: column; }

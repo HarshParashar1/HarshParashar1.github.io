@@ -33,5 +33,4 @@ export const photographs = [
 
 export const socialLinks = [
 	{ label: 'Instagram', href: 'https://www.instagram.com/_harshparashar_/' },
-	{ label: 'LinkedIn', href: '' },
 ];

@@ -1,0 +1,128 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { aboutProfile, observations } from '../data/about';
+import { contactEmail, socialLinks } from '../data/site';
+---
+
+<SiteLayout
+	title="About — Harsh Parashar"
+	description="Meet Harsh Parashar: an Associate Product Manager with a design background, an interest in product experiences, and a personal practice of photography."
+>
+	<SiteNav currentPage="about" theme="light" />
+	<main id="main">
+		<section class="about-intro" id="about-top" aria-labelledby="about-title">
+			<div class="about-overline"><p class="eyebrow">A little about me</p><p class="eyebrow">Harsh Parashar <span>·</span> Product &amp; photography</p></div>
+			<h1 id="about-title">I like to<br /><em>look twice.</em></h1>
+			<div class="about-intro-foot">
+				<p>{aboutProfile.intro}</p>
+				<div class="about-roles"><span>{aboutProfile.role}</span><span>Design background</span><span>Image maker, off the clock</span></div>
+			</div>
+		</section>
+
+		<section class="about-story section-paper" aria-labelledby="story-title">
+			<p class="eyebrow">01 / The through line</p>
+			<div class="story-grid">
+				<div><h2 id="story-title">From making<br />things <em>clearer.</em></h2><figure class="story-image"><img src="/images/optimized/photo-roof.webp" alt="The underside of a tiled roof seen against the sky." width="1800" height="1200" loading="lazy" decoding="async" /><figcaption>A study in form and detail</figcaption></figure></div>
+				<div class="story-copy">{aboutProfile.story.map((paragraph) => <p>{paragraph}</p>)}<p class="story-note">I’m interested in what happens between a person and a product: the expectations they bring, the small frictions they notice, and the moments that feel effortless.</p></div>
+			</div>
+		</section>
+
+		<section class="journey" aria-labelledby="journey-title">
+			<p class="eyebrow">02 / How I work</p>
+			<div class="journey-layout">
+				<h2 id="journey-title">A design lens.<br /><em>A product practice.</em></h2>
+				<div class="journey-copy"><p>Design gave me a way to pay close attention to the experience as a whole. In product management, I bring that perspective to questions of what to solve, why it matters, and what a team should make next.</p><p>I’m currently an <strong>Associate Product Manager</strong>, learning how to connect user needs, clear product choices, and thoughtful delivery.</p></div>
+			</div>
+			<div class="journey-line"><span>Design background</span><span aria-hidden="true">→</span><span>Product management</span><span class="journey-current">Current role <b>Associate Product Manager</b></span></div>
+		</section>
+
+		<section class="outside section-paper" aria-labelledby="outside-title">
+			<div class="outside-heading"><p class="eyebrow">03 / Beyond the day job</p><h2 id="outside-title">Paying attention<br /><em>to the ordinary.</em></h2></div>
+			<div class="outside-copy"><p>{aboutProfile.outsideWork}</p><ul>{observations.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.note}</p></div></li>)}</ul></div>
+		</section>
+
+		<section class="about-contact" id="contact" aria-labelledby="contact-title">
+			<p class="eyebrow">04 / Say hello</p>
+			<div class="contact-row"><h2 id="contact-title">A good conversation<br /><em>can start anywhere.</em></h2><div class="contact-details"><p>I’m glad to hear from people thinking about products, photography, or the things in between.</p><div class="contact-email">{contactEmail ? <a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a> : <span>Email <small>[Add preferred email address]</small></span>}</div></div></div>
+			<div class="profile-links" aria-label="Social profiles">{socialLinks.map((link) => link.href ? <a href={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a> : <span>{link.label}<small>[Add profile URL]</small></span>)}</div>
+		</section>
+	</main>
+	<SiteFooter currentPage="about" />
+</SiteLayout>
+
+<style>
+	.eyebrow { margin: 0; color: var(--muted); font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
+	.about-intro { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(850px, 94svh); padding: 9rem clamp(1.4rem, 8vw, 8.5rem) clamp(3rem, 6vw, 6rem); background: var(--paper); }
+	.about-overline { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 4.5vw, 4.5rem); }
+	.about-overline p:last-child { text-align: right; }
+	.about-overline span { padding: 0 .4rem; color: var(--accent); }
+	h1 { margin: 0 0 0 -.06em; font-size: clamp(4.8rem, 12.8vw, 12rem); font-weight: 400; letter-spacing: -.09em; line-height: .79; }
+	h1 em, h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.07em; }
+	.about-intro-foot { display: grid; grid-template-columns: minmax(250px, 1fr) auto; align-items: end; gap: 2rem; margin: clamp(3rem, 7vw, 7rem) 0 0 16%; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+	.about-intro-foot > p { max-width: 38rem; margin: 0; color: #555750; font-size: .9rem; line-height: 1.8; }
+	.about-roles { display: flex; flex-direction: column; gap: .45rem; color: var(--muted); font-size: .57rem; letter-spacing: .07em; text-align: right; text-transform: uppercase; }
+	.section-paper { padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem); background: var(--paper); }
+	.story-grid { display: grid; grid-template-columns: .95fr 1fr; gap: clamp(3rem, 10vw, 10rem); margin: 2.5rem 0 0 14%; }
+	h2 { margin: 0; font-size: clamp(2.8rem, 6vw, 6rem); font-weight: 400; letter-spacing: -.08em; line-height: .98; }
+	.story-image { width: min(100%, 440px); margin: 3rem 0 0; }
+	.story-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 52% 48%; }
+	.story-image figcaption { padding-top: .65rem; color: var(--muted); font-size: .57rem; letter-spacing: .08em; text-transform: uppercase; }
+	.story-copy { align-self: center; max-width: 35rem; }
+	.story-copy p, .journey-copy p, .outside-copy > p, .contact-details > p { color: #555750; font-size: .88rem; line-height: 1.85; }
+	.story-note { margin-top: 2rem; padding-left: 1.1rem; border-left: 1px solid var(--accent); font-family: var(--serif); font-size: 1.2rem !important; font-style: italic; }
+	.journey { padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem) 2.5rem; color: var(--paper); background: #222522; }
+	.journey > .eyebrow, .about-contact > .eyebrow { color: #a5a79e; }
+	.journey-layout { display: grid; grid-template-columns: 1.2fr .65fr; gap: 10%; align-items: end; margin: 2.7rem 0 clamp(4rem, 8vw, 8rem) 14%; }
+	.journey-layout h2 { font-size: clamp(2.8rem, 6.1vw, 6rem); }
+	.journey-copy { max-width: 31rem; }
+	.journey-copy p { color: #b6b7af; }
+	.journey-copy strong { color: var(--paper); font-weight: 500; }
+	.journey-line { display: grid; grid-template-columns: auto 2rem auto 1fr; align-items: center; gap: 1rem; padding: 1.2rem 0; border-top: 1px solid rgba(233,231,225,.24); color: #deded6; font-size: .66rem; }
+	.journey-line > span:nth-child(2) { color: var(--accent); }
+	.journey-current { justify-self: end; color: #a5a79e; text-align: right; }
+	.journey-current b { display: block; margin-top: .4rem; color: var(--paper); font-weight: 400; }
+	.outside { display: grid; grid-template-columns: .9fr 1fr; gap: 12%; }
+	.outside-heading h2 { margin-top: 2.5rem; }
+	.outside-copy { max-width: 37rem; }
+	.outside-copy > p { margin: 0 0 2.5rem; }
+	.outside-copy ul { margin: 0; padding: 0; list-style: none; }
+	.outside-copy li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+	.outside-copy li > span { padding-top: .2rem; color: var(--accent); font-size: .57rem; }
+	.outside-copy h3 { margin: 0 0 .35rem; font-size: 1rem; font-weight: 400; }
+	.outside-copy li p { margin: 0; color: var(--muted); font-size: .72rem; line-height: 1.6; }
+	.about-contact { padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem) 3rem; color: var(--paper); background: #222522; }
+	.contact-row { display: grid; grid-template-columns: 1.2fr .65fr; gap: 10%; align-items: end; margin: 2.5rem 0 4rem 14%; }
+	.contact-row h2 { font-size: clamp(2.5rem, 5.5vw, 5.5rem); }
+	.contact-details { max-width: 28rem; }
+	.contact-details > p { color: #b6b7af; }
+	.contact-email a, .contact-email > span { display: inline-flex; gap: .6rem; align-items: center; padding-bottom: .3rem; border-bottom: 1px solid rgba(233,231,225,.5); color: var(--paper); font-family: var(--serif); font-size: 1.2rem; text-decoration: none; }
+	.contact-email small, .profile-links small { color: #a5a79e; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: .57rem; }
+	.profile-links { display: flex; gap: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(233,231,225,.22); }
+	.profile-links a, .profile-links > span { display: flex; gap: .35rem; align-items: baseline; color: #c0c1ba; font-size: .65rem; text-decoration: none; }
+	.profile-links > span { flex-direction: column; }
+	@media (max-width: 850px) {
+		.about-intro, .section-paper, .journey, .about-contact { padding-right: 6vw; padding-left: 6vw; }
+		.about-intro-foot { margin-left: 10%; }
+		.story-grid { gap: 3rem; margin-left: 8%; }
+		.journey-layout, .contact-row { margin-left: 8%; }
+		.outside { gap: 7%; }
+	}
+	@media (max-width: 600px) {
+		.about-intro { min-height: max(680px, 90svh); padding: 8rem 1.25rem 2.5rem; }
+		.about-overline p { max-width: 48%; font-size: .54rem; }
+		h1 { font-size: clamp(4.3rem, 17vw, 6.8rem); }
+		.about-intro-foot { grid-template-columns: 1fr; gap: 1.5rem; margin: 3.5rem 0 0; }
+		.about-roles { align-items: start; text-align: left; }
+		.section-paper, .journey, .about-contact { padding: 4.5rem 1.25rem; }
+		.story-grid, .journey-layout, .outside, .contact-row { grid-template-columns: 1fr; gap: 2.5rem; margin: 2rem 0 0; }
+		.story-image { width: 84%; margin-top: 2rem; }
+		.journey-layout { margin-bottom: 3rem; }
+		.journey-line { grid-template-columns: 1fr 1.5rem 1fr; gap: .6rem; font-size: .58rem; }
+		.journey-current { grid-column: 1 / -1; justify-self: start; margin-top: .7rem; text-align: left; }
+		.outside-heading h2 { margin-top: 1.7rem; }
+		.contact-row { margin-bottom: 3rem; }
+		.profile-links { flex-wrap: wrap; gap: 1.2rem; }
+	}
+</style>

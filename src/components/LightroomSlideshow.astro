@@ -1,0 +1,50 @@
+---
+import { lightroomAlbum } from '../data/lightroom';
+---
+
+<section class="lightroom-section" id="lightroom" aria-labelledby="lightroom-title">
+	<div class="lightroom-heading">
+		<p class="eyebrow">02 / The full archive</p>
+		<div class="lightroom-title-row">
+			<h2 id="lightroom-title">A little more,<br /><em>in Lightroom.</em></h2>
+			<p>The complete shared album lives in Lightroom. Browse it here, or open it directly if the slideshow doesn’t appear.</p>
+		</div>
+	</div>
+	<div class="lightroom-frame">
+		<iframe
+			src={lightroomAlbum.embedUrl}
+			title={lightroomAlbum.title}
+			loading="lazy"
+			allowfullscreen
+			referrerpolicy="strict-origin-when-cross-origin"
+		></iframe>
+	</div>
+	<div class="lightroom-fallback">
+		<p>If the embedded slideshow cannot load, the shared album is available directly from Lightroom.</p>
+		<a href={lightroomAlbum.albumUrl} target="_blank" rel="noreferrer">Open the Lightroom album <span aria-hidden="true">↗</span></a>
+	</div>
+</section>
+
+<style>
+	.lightroom-section { padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem) clamp(4rem, 8vw, 8rem); color: var(--ink); background: var(--paper); }
+	.eyebrow { margin: 0; color: var(--muted); font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
+	.lightroom-title-row { display: flex; align-items: end; justify-content: space-between; gap: 3rem; margin: 2.4rem 0 3rem; }
+	h2 { margin: 0; font-size: clamp(2.9rem, 6.5vw, 6.4rem); font-weight: 400; letter-spacing: -.08em; line-height: .95; }
+	h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.07em; }
+	.lightroom-title-row > p { max-width: 20rem; margin: 0 0 .35rem; color: #555750; font-size: .78rem; line-height: 1.75; }
+	.lightroom-frame { position: relative; overflow: hidden; width: 100%; min-height: 420px; aspect-ratio: 16 / 10; background: #2d2d2d; }
+	.lightroom-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+	.lightroom-fallback { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+	.lightroom-fallback p { max-width: 33rem; margin: 0; color: var(--muted); font-size: .66rem; line-height: 1.6; }
+	.lightroom-fallback a { display: inline-flex; flex: 0 0 auto; gap: .7rem; padding-bottom: .25rem; border-bottom: 1px solid var(--ink); font-size: .67rem; text-decoration: none; }
+	@media (max-width: 760px) {
+		.lightroom-section { padding-right: 6vw; padding-left: 6vw; }
+		.lightroom-title-row { align-items: start; flex-direction: column; gap: 1.3rem; }
+		.lightroom-title-row > p { align-self: end; }
+	}
+	@media (max-width: 580px) {
+		.lightroom-section { padding: 4.5rem 1.25rem; }
+		.lightroom-frame { min-height: 480px; aspect-ratio: 4 / 5; }
+		.lightroom-fallback { align-items: start; flex-direction: column; gap: .9rem; }
+	}
+</style>

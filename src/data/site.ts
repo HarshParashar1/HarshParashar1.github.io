@@ -1,3 +1,6 @@
+// Fill these in with confirmed personal contact details when they are ready to publish.
+export const contactEmail = '';
+
 export const photographs = [
 	{
 		number: '01',
@@ -29,7 +32,6 @@ export const photographs = [
 ];
 
 export const socialLinks = [
-	{ label: 'Instagram', href: 'https://www.instagram.com/' },
-	{ label: 'LinkedIn', href: 'https://www.linkedin.com/' },
-	{ label: 'Email', href: 'mailto:hello@harshparashar.com' },
+	{ label: 'Instagram', href: '' },
+	{ label: 'LinkedIn', href: '' },
 ];

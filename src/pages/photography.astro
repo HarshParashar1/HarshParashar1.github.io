@@ -1,131 +1,97 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
-import CollectionCard from '../components/CollectionCard.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import PhotoPreview from '../components/PhotoPreview.astro';
 import PhotoViewer from '../components/PhotoViewer.astro';
-import { photographyCollections } from '../data/photography';
-import { socialLinks } from '../data/site';
-
-const frameCount = photographyCollections.reduce((total, collection) => total + collection.photos.length, 0);
+import LightroomSlideshow from '../components/LightroomSlideshow.astro';
+import { photoPreviews } from '../data/photography';
 ---
 
 <SiteLayout
 	title="Photography — Harsh Parashar"
-	description="A personal photography journal by Harsh Parashar: collected scenes, details, and passing moments."
+	description="A personal photography journal by Harsh Parashar, with selected local frames and a shared Lightroom slideshow."
 >
 	<SiteNav currentPage="photography" theme="light" />
 	<main id="main">
-		<section class="journal-intro" id="journal-top" aria-labelledby="journal-title">
-			<div class="intro-overline">
+		<section class="photography-intro" id="photography-top" aria-labelledby="photography-title">
+			<div class="intro-metadata">
 				<p class="eyebrow">A personal image journal</p>
 				<p class="eyebrow">Collected slowly <span>·</span> Seen again</p>
 			</div>
-			<div class="intro-title-wrap">
-				<h1 id="journal-title">Looking,<br /><em>in passing.</em></h1>
-				<p class="intro-mark" aria-hidden="true">A visual<br />notebook<br /><span>— HP</span></p>
+			<div class="intro-heading">
+				<h1 id="photography-title">A way of<br /><em>looking.</em></h1>
+				<p class="intro-aside">Places, details, people, and ordinary moments that make me pause.</p>
 			</div>
-			<div class="intro-base">
-				<p>I photograph the details that invite a second look: a roofline, a pause in the street, the way light stays on water. These are a few frames I keep returning to.</p>
-				<div class="intro-meta"><span>{String(photographyCollections.length).padStart(2, '0')} collections</span><span>{String(frameCount).padStart(2, '0')} frames</span></div>
-				<a class="intro-scroll" href="#collections" aria-label="Scroll to collections"><span>Enter the journal</span><span aria-hidden="true">↓</span></a>
+			<div class="intro-note">
+				<p>I photograph the details that invite a second look: a roofline, a pause in the street, the way light stays on water. This is a small window into that ongoing practice.</p>
+				<a href="#selected-frames"><span>Browse a few frames</span><span aria-hidden="true">↓</span></a>
 			</div>
 		</section>
 
-		<section class="collections" id="collections" aria-labelledby="collections-title">
-			<header class="collections-header">
-				<p class="eyebrow">01 / Curated collections</p>
-				<div class="collections-heading-row">
-					<h2 id="collections-title">Scenes I <em>return to.</em></h2>
-					<p>Small collections of images, gathered by feeling more than by place.</p>
+		<section class="selected-frames" id="selected-frames" aria-labelledby="frames-title">
+			<header class="frames-heading">
+				<p class="eyebrow">01 / Selected frames</p>
+				<div class="frames-heading-row">
+					<h2 id="frames-title">Notes from<br /><em>looking closer.</em></h2>
+					<p>A handful of local photographs, chosen for the way they stay with me. Select any frame to take a closer look.</p>
 				</div>
 			</header>
-			<div class="collection-grid">
-				{photographyCollections.map((collection, index) => (
-					<CollectionCard collection={collection} index={index} />
-				))}
+			<div class="photo-grid">
+				{photoPreviews.map((photo, index) => <PhotoPreview photo={photo} index={index} />)}
 			</div>
-			<div class="collections-colophon"><span>End of this selection</span><a href="#journal-top">Back to the beginning <span aria-hidden="true">↑</span></a></div>
+			<p class="frames-colophon"><span>Local image studies</span><span>{String(photoPreviews.length).padStart(2, '0')} selected frames</span></p>
 		</section>
-	</main>
 
-	<footer class="journal-footer">
-		<a class="footer-monogram" href="/#home" aria-label="Harsh Parashar home">HP<span>®</span></a>
-		<p>Thanks for looking.<br /><span>More, when there’s more to see.</span></p>
-		<div class="footer-links" aria-label="Social links">
-			{socialLinks.map((link) => <a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label}<span aria-hidden="true">↗</span></a>)}
-		</div>
-		<a class="footer-home" href="/#home">Personal site <span aria-hidden="true">↗</span></a>
-	</footer>
+		<LightroomSlideshow />
+	</main>
+	<SiteFooter currentPage="photography" />
 	<PhotoViewer />
 </SiteLayout>
 
 <style>
-	.journal-intro { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(900px, 100svh); padding: 9rem clamp(1.4rem, 8vw, 8.5rem) clamp(2.6rem, 5.5vw, 5.5rem); color: var(--ink); background: var(--paper); }
+	.photography-intro { display: flex; flex-direction: column; justify-content: flex-end; min-height: min(850px, 94svh); padding: 9rem clamp(1.4rem, 8vw, 8.5rem) clamp(3rem, 6vw, 6rem); color: var(--ink); background: var(--paper); }
 	.eyebrow { margin: 0; color: var(--muted); font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
-	.intro-overline { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 5vw, 5rem); }
-	.intro-overline p:last-child { text-align: right; }
-	.intro-overline span { padding: 0 .4rem; color: var(--accent); }
-	.intro-title-wrap { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
-	h1 { margin: 0 0 0 -.06em; font-size: clamp(4.4rem, 12vw, 12rem); font-weight: 400; letter-spacing: -.09em; line-height: .8; }
+	.intro-metadata { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2rem, 4.5vw, 4.5rem); }
+	.intro-metadata p:last-child { text-align: right; }
+	.intro-metadata span { padding: 0 .4rem; color: var(--accent); }
+	.intro-heading { display: flex; justify-content: space-between; align-items: end; gap: 3rem; }
+	h1, h2 { margin: 0; font-weight: 400; }
+	h1 { font-size: clamp(4.8rem, 12.8vw, 12rem); letter-spacing: -.09em; line-height: .79; }
 	h1 em, h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.07em; }
-	.intro-mark { margin: 0 1.2% .3rem 0; color: var(--muted); font-family: var(--serif); font-size: clamp(1rem, 1.6vw, 1.5rem); font-style: italic; line-height: 1.2; text-align: right; }
-	.intro-mark span { display: inline-block; margin-top: .8rem; color: var(--accent); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: .54rem; font-style: normal; letter-spacing: .13em; text-transform: uppercase; }
-	.intro-base { display: grid; grid-template-columns: minmax(260px, 1fr) auto auto; align-items: end; gap: clamp(2rem, 5vw, 5rem); margin: clamp(3rem, 7vw, 7rem) 0 0 16%; padding-top: 1.15rem; border-top: 1px solid var(--line); }
-	.intro-base > p { max-width: 34rem; margin: 0; color: #555750; font-size: clamp(.85rem, 1.15vw, 1rem); line-height: 1.75; }
-	.intro-meta { display: flex; flex-direction: column; gap: .5rem; color: var(--muted); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
-	.intro-scroll { display: flex; align-items: center; gap: .8rem; color: var(--ink); font-size: .67rem; text-decoration: none; white-space: nowrap; }
-	.intro-scroll span:last-child { display: grid; width: 2.3rem; height: 2.3rem; place-items: center; border: 1px solid var(--line); border-radius: 50%; font-size: .95rem; transition: color .2s, background .2s, transform .2s; }
-	.intro-scroll:hover span:last-child { color: var(--paper); background: var(--ink); transform: translateY(3px); }
-	.collections { padding: clamp(4.5rem, 9vw, 9rem) clamp(1.4rem, 8vw, 8.5rem) 2rem; color: var(--paper); background: #222522; }
-	.collections-header { margin-bottom: clamp(3rem, 7vw, 7rem); }
-	.collections-header > .eyebrow { color: #a5a79e; }
-	.collections-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 3rem; margin-top: 2.5rem; }
-	.collections-heading-row h2 { margin: 0; font-size: clamp(2.8rem, 6.4vw, 6.4rem); font-weight: 400; letter-spacing: -.08em; line-height: .95; }
-	.collections-heading-row > p { max-width: 17rem; margin: 0 0 .35rem; color: #aeb0a7; font-size: .76rem; line-height: 1.7; }
-	.collection-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; column-gap: clamp(.8rem, 2.4vw, 2.4rem); row-gap: clamp(4rem, 9vw, 9rem); }
-	.collections-colophon { display: flex; justify-content: space-between; gap: 1rem; margin-top: clamp(5rem, 10vw, 10rem); padding: 1rem 0 1.2rem; border-top: 1px solid rgba(233,231,225,.22); color: #a5a79e; font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; }
-	.collections-colophon a { color: var(--paper); text-decoration: none; }
-	.collections-colophon a span { display: inline-block; margin-left: .45rem; transition: transform .2s; }
-	.collections-colophon a:hover span { transform: translateY(-3px); }
-	.journal-footer { display: grid; grid-template-columns: 1fr 1.4fr 1fr auto; align-items: end; gap: 2rem; padding: 1.5rem clamp(1.4rem, 8vw, 8.5rem) 1.8rem; color: var(--paper); background: #222522; }
-	.footer-monogram { font-size: 1rem; font-weight: 700; letter-spacing: -.1em; text-decoration: none; }
-	.footer-monogram span { margin-left: .15rem; font-size: .45rem; vertical-align: top; }
-	.journal-footer > p { margin: 0; font-family: var(--serif); font-size: 1.2rem; font-style: italic; line-height: 1.25; }
-	.journal-footer > p span { color: #a5a79e; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: .62rem; font-style: normal; }
-	.footer-links { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; }
-	.footer-links a, .footer-home { color: #bfc0b9; font-size: .62rem; text-decoration: none; white-space: nowrap; }
-	.footer-links a span, .footer-home span { margin-left: .25rem; color: #81837b; }
-	.footer-home { justify-self: end; }
+	.intro-aside { max-width: 15rem; margin: 0 0 .45rem; color: var(--muted); font-family: var(--serif); font-size: clamp(1.1rem, 1.7vw, 1.65rem); font-style: italic; line-height: 1.35; }
+	.intro-note { display: grid; grid-template-columns: minmax(260px, 1fr) auto; align-items: end; gap: 2rem; margin: clamp(3rem, 7vw, 7rem) 0 0 16%; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+	.intro-note > p { max-width: 37rem; margin: 0; color: #555750; font-size: .85rem; line-height: 1.8; }
+	.intro-note a { display: inline-flex; align-items: center; gap: .9rem; color: var(--ink); font-size: .67rem; text-decoration: none; white-space: nowrap; }
+	.intro-note a span:last-child { display: grid; width: 2.25rem; height: 2.25rem; place-items: center; border: 1px solid var(--line); border-radius: 50%; transition: color .2s, background .2s, transform .2s; }
+	.intro-note a:hover span:last-child { color: var(--paper); background: var(--ink); transform: translateY(3px); }
+	.selected-frames { padding: clamp(4.5rem, 9vw, 9rem) clamp(1.4rem, 8vw, 8.5rem) 2rem; color: var(--paper); background: #222522; }
+	.frames-heading { margin-bottom: clamp(3rem, 7vw, 7rem); }
+	.frames-heading > .eyebrow { color: #a5a79e; }
+	.frames-heading-row { display: flex; align-items: end; justify-content: space-between; gap: 3rem; margin-top: 2.4rem; }
+	h2 { font-size: clamp(2.9rem, 6.3vw, 6.2rem); letter-spacing: -.08em; line-height: .95; }
+	.frames-heading-row > p { max-width: 19rem; margin: 0 0 .35rem; color: #b1b2aa; font-size: .75rem; line-height: 1.75; }
+	.photo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; column-gap: clamp(.8rem, 2.4vw, 2.4rem); row-gap: clamp(4rem, 8vw, 8rem); }
+	.frames-colophon { display: flex; justify-content: space-between; margin: clamp(4rem, 8vw, 8rem) 0 0; padding: 1rem 0 1.2rem; border-top: 1px solid rgba(233,231,225,.22); color: #a5a79e; font-size: .57rem; letter-spacing: .1em; text-transform: uppercase; }
 	@media (max-width: 850px) {
-		.journal-intro { min-height: min(820px, 92svh); padding-right: 6vw; padding-left: 6vw; }
-		.intro-base { grid-template-columns: 1fr auto; gap: 1.4rem 2rem; margin-left: 10%; }
-		.intro-scroll { grid-column: 2; }
-		.collections { padding-right: 6vw; padding-left: 6vw; }
-		.journal-footer { grid-template-columns: auto 1fr auto; padding-right: 6vw; padding-left: 6vw; }
-		.footer-links { grid-column: 2 / 4; grid-row: 2; }
-		.footer-home { grid-column: 3; grid-row: 1; }
+		.photography-intro { min-height: min(790px, 90svh); padding-right: 6vw; padding-left: 6vw; }
+		.intro-note { margin-left: 10%; }
+		.selected-frames { padding-right: 6vw; padding-left: 6vw; }
 	}
 	@media (max-width: 580px) {
-		.journal-intro { min-height: max(690px, 92svh); padding: 8rem 1.25rem 2.5rem; }
-		.intro-overline { align-items: start; font-size: .54rem; }
-		.intro-overline .eyebrow { max-width: 50%; font-size: .54rem; }
-		h1 { font-size: clamp(4.1rem, 16.5vw, 6.8rem); }
-		.intro-title-wrap { align-items: end; }
-		.intro-mark { margin-right: 0; font-size: 1rem; }
-		.intro-base { grid-template-columns: 1fr auto; gap: 1.5rem; margin: 3.5rem 0 0; }
-		.intro-base > p { grid-column: 1 / -1; max-width: 34rem; }
-		.intro-meta { grid-column: 1; grid-row: 2; }
-		.intro-scroll { grid-column: 2; grid-row: 2; }
-		.collections { padding: 4.5rem 1.25rem 1.5rem; }
-		.collections-heading-row { align-items: start; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
-		.collections-heading-row h2 { font-size: clamp(2.8rem, 12vw, 4.3rem); }
-		.collections-heading-row > p { align-self: end; }
-		.collection-grid { grid-template-columns: minmax(0, 1fr); row-gap: 4.5rem; }
-		.collections-colophon { margin-top: 5rem; font-size: .51rem; }
-		.journal-footer { grid-template-columns: 1fr auto; gap: 1.5rem 1rem; padding: 1.5rem 1.25rem 1.75rem; }
-		.footer-monogram { grid-column: 1; grid-row: 1; }
-		.journal-footer > p { grid-column: 1 / -1; grid-row: 2; }
-		.footer-links { grid-column: 1 / -1; grid-row: 3; }
-		.footer-home { grid-column: 2; grid-row: 1; }
+		.photography-intro { min-height: max(680px, 90svh); padding: 8rem 1.25rem 2.5rem; }
+		.intro-metadata { align-items: start; }
+		.intro-metadata p { max-width: 48%; font-size: .54rem; }
+		h1 { font-size: clamp(4.3rem, 17vw, 6.8rem); }
+		.intro-heading { align-items: end; gap: 1rem; }
+		.intro-aside { max-width: 8rem; font-size: .9rem; }
+		.intro-note { grid-template-columns: 1fr auto; gap: 1.4rem; margin: 3.5rem 0 0; }
+		.intro-note > p { grid-column: 1 / -1; }
+		.selected-frames { padding: 4.5rem 1.25rem 1.5rem; }
+		.frames-heading-row { align-items: start; flex-direction: column; gap: 1.3rem; margin-top: 2rem; }
+		.frames-heading-row h2 { font-size: clamp(2.8rem, 12vw, 4.3rem); }
+		.frames-heading-row > p { align-self: end; }
+		.photo-grid { grid-template-columns: minmax(0, 1fr); row-gap: 4.5rem; }
+		.frames-colophon { font-size: .5rem; }
 	}
 </style>

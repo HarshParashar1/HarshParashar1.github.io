@@ -1,0 +1,57 @@
+---
+import { contactEmail, socialLinks } from '../data/site';
+
+interface Props {
+	currentPage?: 'home' | 'photography' | 'about' | 'work';
+}
+
+const { currentPage = 'home' } = Astro.props;
+const homeHref = currentPage === 'home' ? '#home' : '/#home';
+const contactHref = contactEmail ? `mailto:${contactEmail}` : '/about/#contact';
+---
+
+<footer class="site-footer">
+	<div class="footer-top">
+		<p class="eyebrow">A good thing starts with a conversation.</p>
+		<a class="footer-mail" href={contactHref}>Have something in mind? <span aria-hidden="true">↗</span></a>
+	</div>
+	<div class="footer-bottom">
+		<a class="footer-mark" href={homeHref} aria-label="Harsh Parashar, home">HP<span>®</span></a>
+		<div class="socials" aria-label="Social links">
+			{socialLinks.map((link) => link.href ? (
+				<a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label}<span aria-hidden="true">↗</span></a>
+			) : (
+				<span class="social-pending">{link.label}<small>[add profile URL]</small></span>
+			))}
+		</div>
+		<p>© {new Date().getFullYear()} Harsh Parashar<br />Made with attention.</p>
+	</div>
+</footer>
+
+<style>
+	.site-footer { padding: clamp(4rem, 8vw, 8rem) clamp(1.4rem, 8vw, 8.5rem) 1.8rem; color: var(--paper); background: #222522; }
+	.footer-top { display: flex; align-items: start; justify-content: space-between; gap: 2rem; padding-bottom: clamp(4rem, 9vw, 9rem); }
+	.eyebrow { margin: 0; color: #a5a79e; font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
+	.footer-mail { max-width: 600px; font-family: var(--serif); font-size: clamp(2rem, 5vw, 4.8rem); letter-spacing: -.05em; line-height: 1; text-decoration: none; }
+	.footer-mail span { display: inline-block; font-family: sans-serif; font-size: .45em; vertical-align: top; transition: transform .2s; }
+	.footer-mail:hover span { transform: translate(4px, -4px); }
+	.footer-bottom { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,.2); }
+	.footer-mark { font-size: 1rem; font-weight: 700; letter-spacing: -.1em; text-decoration: none; }
+	.footer-mark span { font-size: .45rem; vertical-align: top; }
+	.socials { display: flex; flex-wrap: wrap; gap: .6rem clamp(.75rem, 2vw, 2rem); }
+	.socials a, .social-pending { color: #c0c1ba; font-size: .65rem; text-decoration: none; }
+	.socials a span { margin-left: .3rem; color: #7c7e76; }
+	.social-pending small { display: block; margin-top: .25rem; color: #85877f; font-size: .52rem; }
+	.footer-bottom > p { justify-self: end; margin: 0; color: #92948c; font-size: .61rem; line-height: 1.6; text-align: right; }
+	@media (max-width: 760px) {
+		.footer-top { flex-direction: column; }
+		.footer-bottom { grid-template-columns: 1fr auto; row-gap: 2rem; }
+		.socials { grid-column: 1 / -1; grid-row: 2; }
+	}
+	@media (max-width: 480px) {
+		.site-footer { padding-right: 1.25rem; padding-left: 1.25rem; }
+		.footer-bottom { grid-template-columns: 1fr; }
+		.footer-bottom > p { justify-self: start; text-align: left; }
+		.socials { grid-row: auto; }
+	}
+</style>

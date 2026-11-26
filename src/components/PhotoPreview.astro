@@ -1,0 +1,60 @@
+---
+import type { PhotographyPhoto } from '../data/photography';
+
+interface Props {
+	photo: PhotographyPhoto;
+	index: number;
+}
+
+const { photo, index } = Astro.props;
+---
+
+<figure class:list={['photo-preview', photo.layout]}>
+	<button type="button" class="photo-trigger" data-open-photo={photo.id} aria-label={`View photograph: ${photo.label}`}>
+		<img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+		<span class="image-index">{String(index + 1).padStart(2, '0')} <span aria-hidden="true">↗</span></span>
+	</button>
+	<figcaption><span>{photo.label}</span><span>Frame {String(index + 1).padStart(2, '0')}</span></figcaption>
+</figure>
+
+<style>
+	.photo-preview { min-width: 0; margin: 0; }
+	.photo-trigger { position: relative; display: block; overflow: hidden; width: 100%; padding: 0; border: 0; background: #3c403b; cursor: zoom-in; }
+	.photo-trigger img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s cubic-bezier(.2,.65,.25,1), filter .4s ease; }
+	.photo-trigger:hover img, .photo-trigger:focus-visible img { transform: scale(1.025); filter: saturate(1.08); }
+	.image-index { position: absolute; right: .8rem; bottom: .8rem; display: flex; align-items: center; gap: .75rem; padding: .5rem .65rem; color: #fff; background: rgba(22,24,23,.45); font-size: .57rem; letter-spacing: .08em; backdrop-filter: blur(8px); }
+	.image-index span { font-size: .85rem; }
+	figcaption { display: flex; justify-content: space-between; gap: .75rem; padding-top: .7rem; color: #b3b4ac; font-size: .61rem; }
+	figcaption span:last-child { color: #777a72; font-size: .54rem; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+	.photo-preview.lead { grid-column: 1 / span 5; }
+	.photo-preview.lead .photo-trigger { aspect-ratio: 4 / 5; }
+	.photo-preview.wide { grid-column: 7 / span 6; margin-top: 13rem; }
+	.photo-preview.wide .photo-trigger { aspect-ratio: 1.7 / 1; }
+	.photo-preview.portrait { grid-column: 2 / span 4; margin-top: 4rem; }
+	.photo-preview.portrait .photo-trigger { aspect-ratio: 4 / 5; }
+	.photo-preview.square { grid-column: 8 / span 4; }
+	.photo-preview.square .photo-trigger { aspect-ratio: 1 / 1; }
+	.photo-preview.offset { grid-column: 1 / span 7; margin-top: 2rem; }
+	.photo-preview.offset .photo-trigger { aspect-ratio: 1.35 / 1; }
+	.photo-preview.small { grid-column: 10 / span 3; margin-top: 5rem; }
+	.photo-preview.small .photo-trigger { aspect-ratio: 1 / 1; }
+	.photo-preview.small img { object-fit: contain; background: #101110; }
+	@media (max-width: 800px) {
+		.photo-preview.lead { grid-column: 1 / span 6; }
+		.photo-preview.wide { grid-column: 7 / span 6; margin-top: 8rem; }
+		.photo-preview.portrait { grid-column: 1 / span 5; margin-top: 1rem; }
+		.photo-preview.square { grid-column: 7 / span 6; }
+		.photo-preview.offset { grid-column: 2 / span 7; margin-top: 0; }
+		.photo-preview.small { grid-column: 10 / span 3; margin-top: 3rem; }
+	}
+	@media (max-width: 580px) {
+		.photo-preview.lead, .photo-preview.wide, .photo-preview.portrait, .photo-preview.square, .photo-preview.offset, .photo-preview.small { grid-column: 1 / -1; margin-top: 0; }
+		.photo-preview.lead, .photo-preview.portrait { width: 86%; }
+		.photo-preview.wide, .photo-preview.offset { width: 94%; margin-left: auto; }
+		.photo-preview.square, .photo-preview.small { width: 78%; margin-left: auto; }
+		.photo-preview.wide .photo-trigger { aspect-ratio: 1.5 / 1; }
+		.photo-preview.offset .photo-trigger { aspect-ratio: 1.25 / 1; }
+		.photo-preview.small .photo-trigger { aspect-ratio: 1 / 1; }
+	}
+	@media (prefers-reduced-motion: reduce) { .photo-trigger img { transition: none; } }
+</style>

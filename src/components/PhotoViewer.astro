@@ -3,7 +3,7 @@
 		<header class="viewer-header">
 			<div>
 				<p class="viewer-kicker">A closer look</p>
-				<h2 id="viewer-heading" data-viewer-title>Collection</h2>
+				<h2 id="viewer-heading" data-viewer-title>Selected photographs</h2>
 			</div>
 			<button class="viewer-close" type="button" data-viewer-close>Close <span aria-hidden="true">×</span></button>
 		</header>
@@ -20,15 +20,15 @@
 </dialog>
 
 <script>
-	import { photographyCollections } from '../data/photography';
+	import { photoPreviews } from '../data/photography';
 
 	const dialog = document.querySelector<HTMLDialogElement>('#local-photo-viewer');
 	const image = dialog?.querySelector<HTMLImageElement>('[data-viewer-image]');
 	const heading = dialog?.querySelector<HTMLElement>('[data-viewer-title]');
 	const caption = dialog?.querySelector<HTMLElement>('[data-viewer-caption]');
 	const count = dialog?.querySelector<HTMLElement>('[data-viewer-count]');
-	const collections = new Map(photographyCollections.map((collection) => [collection.id, collection]));
-	let activePhotos: (typeof photographyCollections)[number]['photos'] = [];
+	const photoIndexes = new Map(photoPreviews.map((photo, index) => [photo.id, index]));
+	let activePhotos = photoPreviews;
 	let activeIndex = 0;
 
 	function showFrame(index: number) {
@@ -45,13 +45,13 @@
 
 	document.addEventListener('click', (event) => {
 		if (!(event.target instanceof Element)) return;
-		const openButton = event.target.closest<HTMLButtonElement>('[data-open-collection]');
+		const openButton = event.target.closest<HTMLButtonElement>('[data-open-photo]');
 		if (openButton) {
-			const collection = collections.get(openButton.dataset.openCollection ?? '');
-			if (!collection || !dialog) return;
-			activePhotos = collection.photos;
-			if (heading) heading.textContent = collection.title;
-			showFrame(0);
+			const startAt = photoIndexes.get(openButton.dataset.openPhoto ?? '');
+			if (startAt === undefined || !dialog) return;
+			activePhotos = photoPreviews;
+			if (heading) heading.textContent = 'Selected photographs';
+			showFrame(startAt);
 			dialog.showModal();
 			return;
 		}

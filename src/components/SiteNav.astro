@@ -1,15 +1,15 @@
 ---
 interface Props {
-	currentPage?: 'home' | 'photography';
+	currentPage?: 'home' | 'photography' | 'about' | 'work';
 	theme?: 'dark' | 'light';
 }
 
 const { currentPage = 'home', theme = 'dark' } = Astro.props;
 const links = [
-	{ label: 'Home', href: currentPage === 'home' ? '#home' : '/', page: 'home' },
-	{ label: 'Photography', href: currentPage === 'home' ? '/photography/' : '#collections', page: 'photography' },
-	{ label: 'About', href: currentPage === 'home' ? '#about' : '/#about' },
-	{ label: 'Work', href: currentPage === 'home' ? '#work' : '/#work' },
+	{ label: 'Home', href: currentPage === 'home' ? '#home' : '/#home', page: 'home' },
+	{ label: 'Photography', href: currentPage === 'photography' ? '#photography-top' : '/photography/', page: 'photography' },
+	{ label: 'About', href: currentPage === 'about' ? '#about-top' : '/about/', page: 'about' },
+	{ label: 'Work', href: currentPage === 'work' ? '#work-top' : '/work/', page: 'work' },
 ];
 const homeHref = currentPage === 'home' ? '#home' : '/#home';
 ---
@@ -22,7 +22,7 @@ const homeHref = currentPage === 'home' ? '#home' : '/#home';
 			<a href={link.href} class:list={[{ 'nav-current': link.page === currentPage }]} aria-current={link.page === currentPage ? 'page' : undefined}>{link.label}</a>
 		))}
 	</nav>
-	<a class="availability" href="mailto:hello@harshparashar.com"><span></span> Open to good conversations</a>
+	<a class="availability" href="/about/#contact"><span></span> Open to good conversations</a>
 </header>
 
 <style>

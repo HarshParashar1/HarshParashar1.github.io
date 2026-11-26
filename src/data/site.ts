@@ -1,5 +1,5 @@
-// Fill these in with confirmed personal contact details when they are ready to publish.
-export const contactEmail = '';
+// Confirmed contact details; keep other profile fields blank until supplied.
+export const contactEmail = 'harshparashar120@gmail.com';
 
 export const photographs = [
 	{
@@ -32,6 +32,6 @@ export const photographs = [
 ];
 
 export const socialLinks = [
-	{ label: 'Instagram', href: '' },
+	{ label: 'Instagram', href: 'https://www.instagram.com/_harshparashar_/' },
 	{ label: 'LinkedIn', href: '' },
 ];

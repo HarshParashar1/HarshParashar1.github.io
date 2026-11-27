@@ -2,14 +2,24 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { currentRole, professionalMilestones, selectedProjects } from '../data/work';
+import { currentRole, professionalMilestones } from '../data/work';
+import { getCaseStudies, getProfile, getSiteSettings, getWorkExperience } from '../lib/cms';
+
+const [profile, experience, caseStudies] = await Promise.all([getProfile(), getWorkExperience(), getCaseStudies()]);
+const settings = await getSiteSettings(profile);
+const currentPosition = experience.find((item) => item.isCurrent);
+const timeline = experience.map((item) => ({
+	date: `${item.startDate.slice(0, 4)}${item.isCurrent ? ' — Present' : item.endDate ? ` — ${item.endDate.slice(0, 4)}` : ''}`,
+	title: item.role,
+	detail: [item.company, item.description].filter(Boolean).join(' · '),
+}));
 ---
 
 <SiteLayout
 	title="Work — Harsh Parashar"
 	description="Harsh Parashar’s approach to product management, current role, and selected product case studies."
 >
-	<SiteNav currentPage="work" theme="light" />
+	<SiteNav currentPage="work" theme="light" settings={settings} />
 	<main id="main">
 		<section class="work-intro" id="work-top" aria-labelledby="work-title">
 			<div class="work-overline"><p class="eyebrow">Product work</p><p class="eyebrow">People <span>·</span> Problems <span>·</span> Products</p></div>
@@ -33,7 +43,8 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 				<div><h2 id="journey-title">From design<br /><em>into product.</em></h2><p class="journey-copy">My background in design informs how I think about product: the experience people have, the details that shape it, and the choices that make it clearer.</p></div>
 				<article class="role-note">
 					<p class="role-kicker">Current position</p>
-					<h3>{currentRole.title}</h3>
+					<h3>{currentPosition?.role || profile.currentTitle || currentRole.title}</h3>
+					{currentPosition?.company && <p>{currentPosition.company}</p>}
 				</article>
 			</div>
 			<div class="path-marker"><span>Design background</span><span aria-hidden="true">→</span><span>Product management</span></div>
@@ -42,19 +53,19 @@ import { currentRole, professionalMilestones, selectedProjects } from '../data/w
 		<section class="selected-work" aria-labelledby="selected-work-title">
 			<div class="section-heading"><p class="eyebrow">03 / Selected work</p><p class="section-aside">Product stories, shared with care.</p></div>
 			<div class="work-heading-row" data-reveal><h2 id="selected-work-title">Problems worth<br /><em>working through.</em></h2><p>I’m interested in showing the questions and decisions behind a product, while sharing only what’s appropriate to discuss publicly.</p></div>
-			{selectedProjects.length ? (
+			{caseStudies.length ? (
 				<div class="project-list">
-					{selectedProjects.map((project, index) => <article class="project-row"><span class="project-number">{String(index + 1).padStart(2, '0')}</span><div><p class="project-context">{project.context}</p><h3>{project.title}</h3><p>{project.contribution}</p></div><span class="project-status">{project.status}</span>{project.href && <a href={project.href} aria-label={`Read ${project.title}`}>↗</a>}</article>)}
+					{caseStudies.map((project, index) => <article class="project-row"><span class="project-number">{String(index + 1).padStart(2, '0')}</span><div>{project.projectDate && <p class="project-context">{project.projectDate.slice(0, 4)}</p>}<h3>{project.title}</h3><p>{project.shortDescription}</p></div><span class="project-status">Published</span></article>)}
 				</div>
 			) : null}
 		</section>
 
-		{professionalMilestones.length > 0 && <section class="milestones" aria-labelledby="milestones-title">
+		{(timeline.length > 0 || professionalMilestones.length > 0) && <section class="milestones" aria-labelledby="milestones-title">
 			<div class="milestones-heading"><p class="eyebrow">04 / Milestones</p><h2 id="milestones-title">Along the <em>way.</em></h2></div>
-			<ol>{professionalMilestones.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>)}</ol>
+			<ol>{timeline.length ? timeline.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>) : professionalMilestones.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>)}</ol>
 		</section>}
 	</main>
-	<SiteFooter currentPage="work" />
+	<SiteFooter currentPage="work" settings={settings} />
 </SiteLayout>
 
 <style>

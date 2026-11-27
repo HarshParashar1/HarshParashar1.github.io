@@ -5,14 +5,20 @@ import SiteFooter from '../components/SiteFooter.astro';
 import PhotoPreview from '../components/PhotoPreview.astro';
 import PhotoViewer from '../components/PhotoViewer.astro';
 import LightroomSlideshow from '../components/LightroomSlideshow.astro';
+import PhotographyCollections from '../components/PhotographyCollections.astro';
 import { photoPreviews } from '../data/photography';
+import { getLightroomAlbum, getPhotographyCollections, getProfile, getSiteSettings } from '../lib/cms';
+
+const [profile, collections] = await Promise.all([getProfile(), getPhotographyCollections()]);
+const settings = await getSiteSettings(profile);
+const album = getLightroomAlbum(collections);
 ---
 
 <SiteLayout
 	title="Photography — Harsh Parashar"
 	description="A personal photography journal by Harsh Parashar, with selected local frames and a shared Lightroom slideshow."
 >
-	<SiteNav currentPage="photography" theme="light" />
+	<SiteNav currentPage="photography" theme="light" settings={settings} />
 	<main id="main">
 		<section class="photography-intro" id="photography-top" aria-labelledby="photography-title">
 			<div class="intro-metadata">
@@ -43,9 +49,10 @@ import { photoPreviews } from '../data/photography';
 			<p class="frames-colophon"><span>Local image studies</span><span>{String(photoPreviews.length).padStart(2, '0')} selected frames</span></p>
 		</section>
 
-		<LightroomSlideshow />
+		<PhotographyCollections collections={collections} />
+		<LightroomSlideshow album={album} />
 	</main>
-	<SiteFooter currentPage="photography" />
+	<SiteFooter currentPage="photography" settings={settings} />
 	<PhotoViewer />
 </SiteLayout>
 

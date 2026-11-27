@@ -1,0 +1,126 @@
+# Project context
+
+This file describes the repository as inspected on 2026-11-28. Repository code and Git history are authoritative for implementation status; owner-provided history and reports are labeled where they are not independently verifiable.
+
+## Purpose and design direction
+
+The site is Harsh Parashar's personal website, presenting product thinking, professional identity, and photography. The About content describes a design background and current Associate Product Manager title. The site is intended to feel editorial, cinematic, and personal rather than like a generic portfolio or corporate résumé.
+
+Preserve its existing typography pairing (clean sans serif with expressive italic serif), muted earthy palette, whitespace, photography-led composition, and restrained movement. Avoid redesigns, decorative excess, generic cards, and copy that invents personal or professional details. Photography remains prominent, and local image assets and Lightroom behavior should be preserved.
+
+Current visible copy verified in code includes the home headline “Looking closer. Making meaning.” and About headline “I like to look twice.” The design tokens and global typography are in `src/layouts/SiteLayout.astro`; visual styling is otherwise written in plain CSS in Astro pages and components.
+
+## Architecture and routes
+
+### Public website
+
+- Astro generates static output (`output: 'static'` in `astro.config.mjs`).
+- The four file-based routes are `/` (`src/pages/index.astro`), `/photography/`, `/about/`, and `/work/`.
+- `src/layouts/SiteLayout.astro` provides document metadata, global CSS variables and styles, Astro `ClientRouter` transitions, reduced-motion rules, reveal behavior, and browser lifecycle setup.
+- Shared components in `src/components/` are `SiteNav.astro`, `SiteFooter.astro`, `LightroomSlideshow.astro`, `PhotoPreview.astro`, `PhotoViewer.astro`, and `PhotographyCollections.astro`.
+- The public site uses Astro components and plain CSS. Root `package.json` has no Tailwind or React dependency.
+- Netlify configuration exists in `netlify.toml` (`npm run build`, `dist`, Node `22.23.4`). A production Netlify deployment or domain connection is not verified by repository configuration.
+
+### Local content and imagery
+
+Local content modules are in `src/data/`: `about.ts`, `site.ts`, `photography.ts`, `lightroom.ts`, and `work.ts`. Static image assets are in `public/images/optimized/`; original photography is retained in `public/images/photography/`.
+
+Some content already has Sanity-backed alternatives, while page structure and much editorial copy remain in the Astro files:
+
+- Home: hero image and alternative text, selected photography metadata, section headings and product copy (`src/pages/index.astro`, `src/data/site.ts`). Profile and site settings are passed from CMS accessors where available.
+- Photography: page introduction and editorial copy (`src/pages/photography.astro`); local preview image paths, alt text, captions, dimensions, and layout (`src/data/photography.ts`); configured shared album and embed URLs (`src/data/lightroom.ts`). Optional Sanity collection cards are rendered by `PhotographyCollections.astro`.
+- About: local profile fallback and observations (`src/data/about.ts`), page headings and supporting narrative (`src/pages/about.astro`). Profile/settings values can come from Sanity.
+- Work: page's approach and journey copy (`src/pages/work.astro`); local current-role fallback and empty selected-project/milestone arrays (`src/data/work.ts`). Sanity work experience and published case studies can be rendered by the page.
+- Site-wide contact and social fallbacks are in `src/data/site.ts`; navigation labels/routes and SEO descriptions are currently code-level presentation/configuration.
+
+These locations describe the current implementation, not a requirement to move all copy into CMS. Keep visual structure, interaction logic, and navigation presentation in code unless a future requirement says otherwise.
+
+## Existing interactions
+
+Implementation is present in the current code:
+
+- Astro `ClientRouter` and root view-transition CSS provide page navigation transitions.
+- `SiteLayout.astro` implements `IntersectionObserver` reveal/stagger behavior and CSS view-timeline parallax for supported desktop browsers; global CSS includes reduced-motion handling.
+- `PhotoViewer.astro` uses the native `<dialog>` element, local photo data, previous/next controls, arrow-key handling, touch-swipe navigation, background scroll locking, and focus restoration.
+- Navigation, links, images, and buttons include CSS hover/focus/active feedback.
+- The Lightroom slideshow is a separate iframe with a direct album-link fallback. Its current frame is responsive by aspect ratio and minimum height.
+
+These are code-level implementation claims; browser-wide behavior should still be regression-tested after relevant changes. The supplied handover reports owner manual testing of interactions, but that historical report is not a fresh automated browser test.
+
+## Dependencies and commands
+
+Root `package.json` declares:
+
+- `astro`: `^7.4.12`
+- `@sanity/astro`: `^3.6.2`
+- `@sanity/client`: `^8.17.0`
+- `vite` (dev dependency): `^8.3.8`
+- Node engine: `>=22.23.4`
+
+Studio dependencies are separately declared in `studio/package.json`: Sanity `^5.31.2`, React and React DOM `^19.2.3`, and styled-components `^6.1.19`. These are Studio dependencies; the public Astro app does not use React.
+
+Scripts: `npm run dev`, `npm run build`, `npm run preview`, `npm run studio:dev`, `npm run studio:build`, and `npm run studio:deploy`. The dev-server background command and its status/log/stop commands are in root `AGENTS.md`.
+
+## CMS and integrations
+
+### Sanity implementation status
+
+The separate Sanity Studio is in `studio/`, with `sanity.config.ts`, `sanity.cli.ts`, and schemas in `studio/schemaTypes/` for Profile, Photography Collection, Work Experience, Case Study, Site Settings, and the reusable social-link object.
+
+The current schemas define:
+
+- **Profile:** name, short introduction, full biography, current title, location, email, optional profile photograph with alt text, and social links.
+- **Photography Collection:** title, slug, description, optional cover photograph with alt text, Lightroom shared/embed URLs, display order, and featured flag.
+- **Work Experience:** company, role, start/end dates, description, display order, and current-position flag.
+- **Case Study:** title, slug, short description, detailed content, optional cover image, optional project date, display order, and published flag.
+- **Site Settings:** contact email, social links, footer description, and availability message.
+- **Social link object:** label and URL, reused by Profile and Site Settings.
+
+The official `@sanity/astro` integration is conditionally enabled in `astro.config.mjs` if `PUBLIC_SANITY_PROJECT_ID` is configured. Dataset defaults to `production`; API version is explicitly `2026-03-01`; output remains static. `src/lib/cms.ts` contains published-content GROQ queries, mapping, and local fallback logic. Without a configured project ID, `sanity:client` resolves to `src/lib/sanity-client-fallback.ts`. Missing or failed Sanity data falls back to local data where defined and empty arrays for optional collections/experience/case studies.
+
+This is implemented scaffolding in the **uncommitted working tree**, not a verified connection to a live Sanity project. Project ID variables are blank in `.env.example` and `studio/.env.example`. No API token, webhook, or automatic publishing configuration was found. Published content is fetched at Astro build time, so a new site build/deploy is needed for published edits to appear on the static website.
+
+The documented editing sequence is to create the fixed-ID Profile and Site Settings documents first, then add optional photography, experience, and case-study documents. This sequence is guidance from the README; actual documents have not been confirmed in a Sanity dataset.
+
+Environment variables currently documented:
+
+| Variable | Use |
+| --- | --- |
+| `PUBLIC_SANITY_PROJECT_ID` | Astro integration project ID. |
+| `PUBLIC_SANITY_DATASET` | Astro dataset; defaults to `production`. |
+| `SANITY_STUDIO_PROJECT_ID` | Studio project ID. |
+| `SANITY_STUDIO_DATASET` | Studio dataset; defaults to `production`. |
+
+The public dataset must permit published reads for the current token-free build path. Do not put private credentials in `PUBLIC_` variables or client-side code. If private-dataset access becomes necessary, decide on a server/build-only secret path before implementing it.
+
+### Lightroom
+
+Adobe Lightroom remains the photography archive/source of truth. The current shared album and embed URLs are stored in `src/data/lightroom.ts`; collection schemas allow future collection-specific album/embed links. The slideshow remains isolated from the local-photo viewer. The handover reports the iframe was seen as black and that an HTTP 200 check was performed, but current source alone cannot verify the remote slideshow renders. Treat actual browser rendering as unresolved; retain the direct Lightroom link fallback and do not claim the embed is verified from an HTTP status alone.
+
+### Netlify and domain
+
+`netlify.toml` prepares a static Netlify build, but no connected site/deployment is confirmed. The handover names `harshparashar.com` and reports that it was purchased through Google and later moved to Squarespace, with a historical renewal estimate around ₹2,400/year beginning in February. Those registrar and billing details are not verified by this repository and may be stale; current ownership, DNS, billing, and connection status need external verification before action.
+
+## Current repository and Git status
+
+At the latest inspection for this handover, the working tree contains uncommitted CMS-related changes across package/configuration files, routes, shared components, `src/lib/`, `studio/`, environment examples, and `netlify.toml`. Existing uncommitted work must be reviewed and preserved before implementation or commits. The four documentation files are also being updated in this task. Check `git status` again before future work; this snapshot is not a guarantee of later state.
+
+Verified recent Git history appears in `CHANGELOG.md`. In particular, `106281a` is the verified “Initial editorial homepage” commit; `0f730a5` is “Checkpoint confirmed contact links.”
+
+## Status and roadmap
+
+**Implemented in code:** four public Astro routes; editorial design and responsive CSS; local photography and fullscreen viewer; Lightroom iframe plus direct fallback; Astro transitions and lightweight interaction system; Sanity Studio schemas/configuration; Astro Sanity integration/accessors and local fallbacks; Netlify build configuration.
+
+**Not verified or not configured:** a real Sanity project connection and populated dataset; hosted Studio deployment; production Netlify deployment; custom-domain/DNS status; Lightroom iframe rendering in a live browser; webhook-triggered rebuilds.
+
+Suggested incremental milestones (proposals):
+
+1. Review and checkpoint the existing uncommitted CMS implementation without discarding work.
+2. Obtain the Sanity project ID, set local and deployment environment values, and verify Studio login/build against the intended project.
+3. Populate Profile and Site Settings first; compare generated output with the local fallback.
+4. Add photography collection and work-experience documents as real content becomes available; keep local image assets and Lightroom as-is.
+5. Add only shareable, verified case-study details.
+6. Verify the embedded slideshow in a real browser, preserving the direct album fallback.
+7. Confirm Netlify and custom-domain setup externally. Consider webhook automation only after basic CMS/build behavior is confirmed.
+
+The owner has said that additional work details can be supplied later; do not make up employer, dates, qualifications, achievements, projects, or responsibilities.

@@ -1,10 +1,13 @@
 ---
+import type { CmsSiteSettings } from '../lib/cms';
+
 interface Props {
 	currentPage?: 'home' | 'photography' | 'about' | 'work';
 	theme?: 'dark' | 'light';
+	settings?: CmsSiteSettings;
 }
 
-const { currentPage = 'home', theme = 'dark' } = Astro.props;
+const { currentPage = 'home', theme = 'dark', settings } = Astro.props;
 const links = [
 	{ label: 'Home', href: currentPage === 'home' ? '#home' : '/#home', page: 'home' },
 	{ label: 'Photography', href: currentPage === 'photography' ? '#photography-top' : '/photography/', page: 'photography' },
@@ -22,7 +25,7 @@ const homeHref = currentPage === 'home' ? '#home' : '/#home';
 			<a href={link.href} class:list={[{ 'nav-current': link.page === currentPage }]} aria-current={link.page === currentPage ? 'page' : undefined}>{link.label}</a>
 		))}
 	</nav>
-	<a class="availability" href="/about/#contact"><span></span> Open to good conversations</a>
+	<a class="availability" href="/about/#contact"><span></span> {settings?.availabilityMessage || 'Open to good conversations'}</a>
 </header>
 
 <style>

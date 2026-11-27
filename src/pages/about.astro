@@ -3,21 +3,24 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { aboutProfile, observations } from '../data/about';
-import { contactEmail, socialLinks } from '../data/site';
+import { getProfile, getSiteSettings } from '../lib/cms';
+
+const profile = await getProfile();
+const settings = await getSiteSettings(profile);
 ---
 
 <SiteLayout
 	title="About — Harsh Parashar"
 	description="Meet Harsh Parashar: an Associate Product Manager with a design background, an interest in product experiences, and a personal practice of photography."
 >
-	<SiteNav currentPage="about" theme="light" />
+	<SiteNav currentPage="about" theme="light" settings={settings} />
 	<main id="main">
 		<section class="about-intro" id="about-top" aria-labelledby="about-title">
-			<div class="about-overline"><p class="eyebrow">A little about me</p><p class="eyebrow">Harsh Parashar <span>·</span> Product &amp; photography</p></div>
+			<div class="about-overline"><p class="eyebrow">A little about me</p><p class="eyebrow">{profile.name} <span>·</span> Product &amp; photography</p></div>
 			<h1 id="about-title">I like to<br /><em>look twice.</em></h1>
 			<div class="about-intro-foot" data-reveal>
-				<p>{aboutProfile.intro}</p>
-				<div class="about-roles"><span>{aboutProfile.role}</span><span>Design background</span><span>Image maker, off the clock</span></div>
+				<p>{profile.shortIntroduction}</p>
+				<div class="about-roles"><span>{profile.currentTitle}</span><span>Design background</span><span>Image maker, off the clock</span></div>
 			</div>
 		</section>
 
@@ -25,7 +28,7 @@ import { contactEmail, socialLinks } from '../data/site';
 			<p class="eyebrow">01 / The through line</p>
 			<div class="story-grid" data-reveal>
 				<div><h2 id="story-title">From making<br />things <em>clearer.</em></h2><figure class="story-image"><img src="/images/optimized/photo-roof.webp" alt="The underside of a tiled roof seen against the sky." width="1800" height="1200" loading="lazy" decoding="async" /><figcaption>A study in form and detail</figcaption></figure></div>
-				<div class="story-copy">{aboutProfile.story.map((paragraph) => <p>{paragraph}</p>)}<p class="story-note">I’m interested in what happens between a person and a product: the expectations they bring, the small frictions they notice, and the moments that feel effortless.</p></div>
+				<div class="story-copy">{profile.fullBiography.map((paragraph) => <p>{paragraph}</p>)}<p class="story-note">I’m interested in what happens between a person and a product: the expectations they bring, the small frictions they notice, and the moments that feel effortless.</p></div>
 			</div>
 		</section>
 
@@ -33,9 +36,9 @@ import { contactEmail, socialLinks } from '../data/site';
 			<p class="eyebrow">02 / How I work</p>
 			<div class="journey-layout" data-reveal>
 				<h2 id="journey-title">A design lens.<br /><em>A product practice.</em></h2>
-				<div class="journey-copy"><p>Design gave me a way to pay close attention to the experience as a whole. In product management, I bring that perspective to questions of what to solve, why it matters, and what a team should make next.</p><p>I’m currently an <strong>Associate Product Manager</strong>, learning how to connect user needs, clear product choices, and thoughtful delivery.</p></div>
+				<div class="journey-copy"><p>Design gave me a way to pay close attention to the experience as a whole. In product management, I bring that perspective to questions of what to solve, why it matters, and what a team should make next.</p><p>I’m currently an <strong>{profile.currentTitle}</strong>, learning how to connect user needs, clear product choices, and thoughtful delivery.</p></div>
 			</div>
-			<div class="journey-line"><span>Design background</span><span aria-hidden="true">→</span><span>Product management</span><span class="journey-current">Current role <b>Associate Product Manager</b></span></div>
+			<div class="journey-line"><span>Design background</span><span aria-hidden="true">→</span><span>Product management</span><span class="journey-current">Current role <b>{profile.currentTitle}</b></span></div>
 		</section>
 
 		<section class="outside section-paper" aria-labelledby="outside-title">
@@ -45,11 +48,11 @@ import { contactEmail, socialLinks } from '../data/site';
 
 		<section class="about-contact" id="contact" aria-labelledby="contact-title">
 			<p class="eyebrow">04 / Say hello</p>
-			<div class="contact-row" data-reveal><h2 id="contact-title">A good conversation<br /><em>can start anywhere.</em></h2><div class="contact-details"><p>I’m glad to hear from people thinking about products, photography, or the things in between.</p>{contactEmail && <div class="contact-email"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a></div>}</div></div>
-			<div class="profile-links" aria-label="Social profiles">{socialLinks.filter((link) => link.href).map((link) => <a href={link.href} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}</div>
+			<div class="contact-row" data-reveal><h2 id="contact-title">A good conversation<br /><em>can start anywhere.</em></h2><div class="contact-details"><p>I’m glad to hear from people thinking about products, photography, or the things in between.</p>{settings.contactEmail && <div class="contact-email"><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail} <span aria-hidden="true">↗</span></a></div>}</div></div>
+			<div class="profile-links" aria-label="Social profiles">{settings.socialLinks.filter((link) => link.url).map((link) => <a href={link.url} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}</div>
 		</section>
 	</main>
-	<SiteFooter currentPage="about" />
+	<SiteFooter currentPage="about" settings={settings} />
 </SiteLayout>
 
 <style>

@@ -3,10 +3,17 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { photographs } from '../data/site';
+import { getProfile, getSiteSettings } from '../lib/cms';
+
+const profile = await getProfile();
+const settings = await getSiteSettings(profile);
+const homepageIntroduction = profile.hasSanityShortIntroduction
+	? profile.shortIntroduction
+	: 'I’m Harsh — a product manager by practice, a photographer by instinct. I’m interested in how thoughtful decisions shape the way we move through the world, and in the small details that make a place feel like itself.';
 ---
 
 <SiteLayout>
-	<SiteNav />
+	<SiteNav settings={settings} />
 	<main id="main">
 		<section class="hero" id="home" aria-labelledby="hero-title">
 			<div class="hero-image">
@@ -16,7 +23,7 @@ import { photographs } from '../data/site';
 			<div class="hero-copy">
 				<p class="eyebrow hero-eyebrow"><span>Product thinker</span><i></i><span>Image maker</span></p>
 				<h1 id="hero-title">Looking closer.<br /><em>Making meaning.</em></h1>
-				<div class="hero-bottom"><p>Harsh Parashar<br />Based in India · Working everywhere</p><a href="#photography" class="round-link" aria-label="Scroll to selected photography">↓</a></div>
+				<div class="hero-bottom"><p>{profile.name}<br />{profile.hasSanityDocument && profile.location ? profile.location : 'Based in India · Working everywhere'}</p><a href="#photography" class="round-link" aria-label="Scroll to selected photography">↓</a></div>
 			</div>
 			<p class="hero-index">PERSONAL NOTES &amp; OBSERVATIONS <span>— 2026</span></p>
 		</section>
@@ -25,7 +32,7 @@ import { photographs } from '../data/site';
 			<p class="eyebrow section-label">01 / A little about me</p>
 			<div class="intro-copy" data-reveal>
 				<h2 id="intro-title">I work at the intersection of <em>people, products</em> and the things we notice along the way.</h2>
-				<div class="intro-aside"><p>I’m Harsh — a product manager by practice, a photographer by instinct. I’m interested in how thoughtful decisions shape the way we move through the world, and in the small details that make a place feel like itself.</p><a class="text-link" href="#work">A little more about me <span>↗</span></a></div>
+				<div class="intro-aside"><p>{homepageIntroduction}</p><a class="text-link" href="#work">A little more about me <span>↗</span></a></div>
 			</div>
 		</section>
 
@@ -51,7 +58,7 @@ import { photographs } from '../data/site';
 		</section>
 	</main>
 
-	<SiteFooter currentPage="home" />
+	<SiteFooter currentPage="home" settings={settings} />
 </SiteLayout>
 
 <style>

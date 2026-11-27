@@ -9,9 +9,17 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "studio:dev": "npm --prefix studio run dev",
+    "studio:build": "npm --prefix studio run build",
+    "studio:deploy": "npm --prefix studio run deploy",
     "astro": "astro"
   },
   "dependencies": {
+    "@sanity/astro": "^3.6.2",
+    "@sanity/client": "^8.17.0",
     "astro": "^7.4.12"
+  },
+  "devDependencies": {
+    "vite": "^8.3.8"
   }
 }

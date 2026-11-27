@@ -1,0 +1,91 @@
+# Decisions
+
+Decision IDs are stable. The previous version had no IDs; this version assigns IDs to the existing decision topics and records additional accepted constraints. Status distinguishes owner-approved direction from implementation evidence. Future decisions should append new IDs rather than reuse or renumber these.
+
+## Confirmed decisions
+
+### D-001 — Astro for the public website
+
+**Status:** Accepted; implemented.
+**Decision:** Keep the public site in Astro with file-based routes and static generation.
+**Reason:** It supports the content-led site and custom HTML/CSS/interactions without requiring a full client framework. Existing `astro.config.mjs` sets `output: 'static'`.
+
+### D-002 — Plain CSS, no unnecessary frontend framework
+
+**Status:** Accepted; implemented.
+**Decision:** Use Astro components and plain CSS; do not add Tailwind or React to the public app for convenience.
+**Reason:** The site needs direct control over editorial composition and styling, with a lightweight frontend. React is isolated to the separate Sanity Studio dependencies.
+
+### D-003 — Native Astro page transitions
+
+**Status:** Accepted; implemented.
+**Decision:** Use Astro `ClientRouter` / View Transitions for navigation.
+**Reason:** It provides the intended transition experience without a separate routing or animation dependency.
+
+### D-004 — Restrained motion
+
+**Status:** Accepted; implemented in part through CSS and small browser-native scripts.
+**Decision:** Prefer existing CSS and native browser capabilities for transitions, reveals, parallax, and feedback. Respect `prefers-reduced-motion`; add an animation library only for a specific justified requirement.
+**Reason:** Movement supports the editorial pacing but should not become decoration or add unnecessary weight.
+
+### D-005 — Lightroom remains the photography archive
+
+**Status:** Accepted; current code preserves local previews and an iframe integration.
+**Decision:** Adobe Lightroom remains the primary photography library. Keep local source/optimized image assets and the Lightroom shared album/iframe separate. Do not migrate or extract the full Lightroom archive as part of ordinary site work.
+**Reason:** The website presents selected work while Lightroom remains the owner's archive and editing workflow. The embed's actual slideshow rendering remains unresolved; preserve its direct-link fallback.
+
+### D-006 — Separate Sanity Studio and Astro content client
+
+**Status:** Accepted; implementation scaffolding exists, live project connection unverified.
+**Decision:** Keep Sanity Studio separately hosted in `studio/`; use the official Astro integration/client to read content during static generation. Do not embed Studio in the website.
+**Reason:** CMS editing stays separate from the public site's presentation and runtime.
+
+### D-007 — Preserve local content fallbacks
+
+**Status:** Accepted; implemented in `src/lib/cms.ts` and the fallback client.
+**Decision:** Retain local data when Sanity is unconfigured, missing content, or unavailable, where a local fallback exists. Optional CMS lists may remain empty until populated.
+**Reason:** The site should continue to build with its current content while Sanity setup and content entry happen incrementally.
+
+### D-008 — Static deployment target; Netlify configuration
+
+**Status:** Static output and Netlify build configuration implemented; deployment/domain connection unverified.
+**Decision:** Keep static output and prepare Netlify as the website deployment target.
+**Reason:** It matches the current Astro architecture and does not require a server runtime. `netlify.toml` defines the build command and publish directory; it does not prove deployment has happened.
+
+### D-009 — Preserve the editorial visual identity
+
+**Status:** Accepted; established in current site.
+**Decision:** Maintain the editorial, contemporary, cinematic and photography-led composition; clean sans serif with expressive italic serif; muted earthy colors; generous whitespace; and deliberate image/copy hierarchy. Do not redesign pages without explicit approval.
+**Reason:** This distinct visual language is core to the personal site and should not collapse into a generic portfolio template.
+
+### D-010 — Publish only verified personal and professional information
+
+**Status:** Accepted.
+**Decision:** Do not invent employers, responsibilities, dates, qualifications, achievements, projects, milestones, or personal experiences. Keep missing details absent until supplied.
+**Reason:** Unsupported filler or visible editorial instructions would misrepresent the owner.
+
+### D-011 — Keep architecture lightweight and content/presentation distinct
+
+**Status:** Accepted; reflected in the Astro pages, `src/data/`, `src/lib/cms.ts`, and separate Studio.
+**Decision:** Avoid unnecessary dependencies, services, frameworks, and abstractions. Keep layout and interactions in presentation code and editable content in data/CMS where practical.
+**Reason:** This keeps the site maintainable and gives custom HTML, CSS, layout, and animation control.
+
+### D-012 — Preserve responsive and accessible interactions
+
+**Status:** Accepted; responsive CSS and accessibility behavior are present in source.
+**Decision:** Preserve responsive layouts, keyboard and touch support, focus behavior, reduced-motion preferences, and existing navigation/viewer behavior.
+**Reason:** Visual effects and photography interactions must remain usable across devices and input modes.
+
+## Proposals — not yet approved
+
+### P-001 — Populate Sanity incrementally
+
+Start with Profile and Site Settings, then add photography collections and work experience when actual content is ready; publish case studies only when details are verified and shareable. Compare each stage with the local fallback output.
+
+### P-002 — Add build-trigger automation later
+
+Consider a Sanity webhook or Netlify build hook only after the manual Studio-to-static-build workflow works and the owner approves the external configuration. No webhook or automatic publishing is currently configured.
+
+### P-003 — Confirm external hosting and domain state
+
+Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/DNS status before changing production settings. Repository configuration alone does not establish account or registrar state.

@@ -1,5 +1,11 @@
 ---
 import { lightroomAlbum } from '../data/lightroom';
+
+interface Props {
+	album?: typeof lightroomAlbum;
+}
+
+const { album = lightroomAlbum } = Astro.props;
 ---
 
 <section class="lightroom-section" id="lightroom" aria-labelledby="lightroom-title">
@@ -12,8 +18,8 @@ import { lightroomAlbum } from '../data/lightroom';
 	</div>
 	<div class="lightroom-frame">
 		<iframe
-			src={lightroomAlbum.embedUrl}
-			title={lightroomAlbum.title}
+			src={album.embedUrl}
+			title={album.title}
 			loading="eager"
 			allow="autoplay; fullscreen"
 			allowfullscreen
@@ -21,7 +27,7 @@ import { lightroomAlbum } from '../data/lightroom';
 	</div>
 	<div class="lightroom-fallback">
 		<p>If the slideshow stays blank, open the shared album directly in Lightroom.</p>
-		<a href={lightroomAlbum.albumUrl} target="_blank" rel="noreferrer">Open the Lightroom album <span aria-hidden="true">↗</span></a>
+		<a href={album.albumUrl} target="_blank" rel="noreferrer">Open the Lightroom album <span aria-hidden="true">↗</span></a>
 	</div>
 </section>
 

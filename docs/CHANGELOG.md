@@ -1,0 +1,63 @@
+# Changelog
+
+Chronological record of repository milestones. Commit hashes, subjects, and dates below are taken from `git log` as inspected on 2026-11-28. Summaries are limited to verified commit subjects, current-source facts, and owner-reported history clearly marked as such. Do not infer dates or completed work from a plan or request.
+
+## 2026-11-15 — Initial Astro project
+
+- Commit `a96fe26`: `Initial commit from Astro`.
+
+## 2026-11-15 — Initial editorial homepage
+
+- Commit `106281a`: `Initial editorial homepage`.
+- This is the verified commit for the initial homepage milestone.
+
+## 2026-11-15 — Responsive photography layout
+
+- Commit `831f5c0`: `Refine responsive photography layout`.
+
+## 2026-11-15 — Personal photography on homepage
+
+- Commit `08579a4`: `Integrate personal photography into homepage`.
+
+## 2026-11-15 — Editorial photography page
+
+- Commit `dbb618f`: `Build editorial photography page`.
+
+## 2026-11-25 — Photography source-image checkpoint
+
+- Commit `7cdead3`: `Checkpoint existing photography source images`.
+
+## 2026-11-26 — Core pages
+
+- Commit `4e558c9`: `Build personal website core pages`.
+- The current source contains Home, Photography, About, and Work routes; the commit subject records the milestone, while exact scope belongs to its Git diff.
+
+## 2026-11-26 — Contact-links checkpoint
+
+- Commit `0f730a5`: `Checkpoint confirmed contact links`.
+- This resolves a discrepancy in the supplied handover: it associated this hash with “Initial editorial homepage,” but `git log` assigns that message to `106281a`.
+
+## 2026-11-27 — Content and integration refinement
+
+- Commit `6439d2c`: `Refine website content and integrations`.
+- The handover reports content cleanup, contact-link refinement, a warm hero treatment, and a Lightroom embed fallback. The Lightroom iframe's actual rendering is not verified by source code or the commit subject; see `PROJECT_CONTEXT.md`.
+
+## 2026-11-27 — Editorial interactions and transitions
+
+- Commit `3f12259`: `Introduce editorial interactions and transitions`.
+- Current source verifies Astro `ClientRouter`, reduced-motion-aware reveals/parallax, and the local-photo dialog viewer. The handover reports manual interaction checks by the owner; this is not equivalent to fresh automated browser testing.
+
+## 2026-11-28 — Documentation and CMS working-tree snapshot
+
+- The CMS-related code/configuration and documentation changes were present as uncommitted working-tree changes at inspection. This is a status snapshot, not a Git commit or a claim that a live Sanity project has been connected.
+- A production Astro build was run during the preceding documentation task and generated all four routes. No build was run as part of the current documentation merge.
+
+## Future entry format
+
+```md
+## YYYY-MM-DD — Concise summary
+
+- Verified change and affected area.
+- Checks run and their results.
+- Commit: `hash` (if committed).
+```

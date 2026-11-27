@@ -1,0 +1,57 @@
+---
+import type { CmsPhotographyCollection } from '../lib/cms';
+
+interface Props {
+	collections: CmsPhotographyCollection[];
+}
+
+const { collections } = Astro.props;
+---
+
+{collections.length > 0 && <section class="collections" aria-labelledby="collections-title">
+	<div class="collections-heading">
+		<p class="eyebrow">Curated collections</p>
+		<h2 id="collections-title">A few ways<br /><em>to look.</em></h2>
+	</div>
+	<div class="collections-grid">
+		{collections.map((collection, index) => (
+			<article class:list={['collection', { featured: collection.featured }]}>
+				{collection.coverPhotographUrl && <img src={collection.coverPhotographUrl} alt={collection.coverPhotographAlt || ''} loading="lazy" decoding="async" />}
+				<div class="collection-copy">
+					<p class="collection-index">{String(index + 1).padStart(2, '0')}</p>
+					<h3>{collection.title}</h3>
+					<p>{collection.description}</p>
+					{collection.lightroomSharedAlbumUrl && <a href={collection.lightroomSharedAlbumUrl} target="_blank" rel="noreferrer">Open collection in Lightroom <span aria-hidden="true">↗</span></a>}
+				</div>
+			</article>
+		))}
+	</div>
+</section>}
+
+<style>
+	.collections { padding: clamp(4rem, 8vw, 8rem) clamp(1.4rem, 8vw, 8.5rem); color: var(--paper); background: #353833; }
+	.collections-heading { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: clamp(2.5rem, 5vw, 5rem); }
+	.collections-heading h2 { margin: 1.5rem 0 0; font-size: clamp(2.8rem, 6vw, 5.8rem); font-weight: 400; letter-spacing: -.08em; line-height: .95; }
+	.collections-heading h2 em { font-family: var(--serif); font-weight: 400; }
+	.collections-heading .eyebrow { color: #a5a79e; }
+	.collections-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 4vw, 4rem); row-gap: clamp(2.5rem, 6vw, 6rem); }
+	.collection { min-width: 0; }
+	.collection:nth-child(even) { margin-top: 7rem; }
+	.collection img { display: block; width: 100%; aspect-ratio: 1.35 / 1; object-fit: cover; background: #262925; }
+	.collection.featured img { aspect-ratio: 1.15 / 1; }
+	.collection-copy { display: grid; grid-template-columns: 2rem 1fr; column-gap: .8rem; padding-top: 1rem; }
+	.collection-index { grid-row: span 3; margin: .2rem 0 0; color: #b77a68; font-size: .58rem; }
+	.collection h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.7rem); font-weight: 400; letter-spacing: -.04em; }
+	.collection-copy > p:not(.collection-index) { max-width: 34rem; margin: .55rem 0 0; color: #b6b7af; font-size: .75rem; line-height: 1.7; }
+	.collection a { display: inline-flex; align-items: center; gap: .5rem; width: fit-content; margin-top: 1rem; padding-bottom: .25rem; border-bottom: 1px solid rgba(233,231,225,.45); color: var(--paper); font-size: .65rem; text-decoration: none; }
+	.collection a span { transition: transform .2s ease; }
+	@media (hover: hover) and (pointer: fine) { .collection a:hover span { transform: translate(3px, -3px); } }
+	@media (max-width: 760px) { .collections { padding-right: 6vw; padding-left: 6vw; } }
+	@media (max-width: 580px) {
+		.collections { padding: 4.5rem 1.25rem; }
+		.collections-heading { align-items: start; flex-direction: column; }
+		.collections-grid { grid-template-columns: 1fr; row-gap: 2.5rem; }
+		.collection:nth-child(even) { margin-top: 0; }
+		.collection:nth-child(even) img { width: 90%; margin-left: auto; }
+	}
+</style>

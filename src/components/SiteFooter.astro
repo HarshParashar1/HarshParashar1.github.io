@@ -1,25 +1,30 @@
 ---
 import { contactEmail, socialLinks } from '../data/site';
+import type { CmsSiteSettings } from '../lib/cms';
 
 interface Props {
 	currentPage?: 'home' | 'photography' | 'about' | 'work';
+	settings?: CmsSiteSettings;
 }
 
-const { currentPage = 'home' } = Astro.props;
+const { currentPage = 'home', settings } = Astro.props;
 const homeHref = currentPage === 'home' ? '#home' : '/#home';
-const contactHref = contactEmail ? `mailto:${contactEmail}` : '/about/#contact';
+const email = settings?.contactEmail || contactEmail;
+const links = settings?.socialLinks?.length ? settings.socialLinks : socialLinks.map(({ label, href }) => ({ label, url: href }));
+const footerDescription = settings?.footerDescription || 'A good thing starts with a conversation.';
+const contactHref = email ? `mailto:${email}` : '/about/#contact';
 ---
 
 <footer class="site-footer">
 	<div class="footer-top">
-		<p class="eyebrow">A good thing starts with a conversation.</p>
+		<p class="eyebrow">{footerDescription}</p>
 		<a class="footer-mail" href={contactHref}>Have something in mind? <span aria-hidden="true">↗</span></a>
 	</div>
 	<div class="footer-bottom">
 		<a class="footer-mark" href={homeHref} aria-label="Harsh Parashar, home">HP<span>®</span></a>
 		<div class="socials" aria-label="Social links">
-			{socialLinks.filter((link) => link.href).map((link) => (
-				<a href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noreferrer' : undefined}>{link.label}<span aria-hidden="true">↗</span></a>
+			{links.filter((link) => link.url).map((link) => (
+				<a href={link.url} target={link.url.startsWith('http') ? '_blank' : undefined} rel={link.url.startsWith('http') ? 'noreferrer' : undefined}>{link.label}<span aria-hidden="true">↗</span></a>
 			))}
 		</div>
 		<p>© {new Date().getFullYear()} Harsh Parashar<br />Made with attention.</p>

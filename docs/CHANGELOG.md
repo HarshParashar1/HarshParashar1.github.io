@@ -59,6 +59,11 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Linked published case studies from the Work overview.
 - GitHub source changes were committed on a feature branch and opened as PR #1. The GitHub Actions result and a fresh local build remain unverified.
 
+## 2026-12-04 — Rich-text list rendering
+
+- Extended the case-study content renderer to display ordered and bulleted lists from Sanity Portable Text.
+- Added semantic list markup and restrained styling consistent with the existing case-study typography.
+
 ## Future entry format
 
 ```md

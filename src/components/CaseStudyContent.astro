@@ -8,7 +8,8 @@ interface PortableSpan {
 interface ContentBlock {
   _type?: string;
   style?: string;
-  listItem?: string;
+  listItem?: 'bullet' | 'number';
+  level?: number;
   children?: PortableSpan[];
   assetUrl?: string;
   alt?: string;
@@ -19,38 +20,86 @@ interface Props {
 }
 
 const { blocks = [] } = Astro.props;
-const content = blocks as ContentBlock[];
----
+const source = blocks as ContentBlock[];
 
-{content.map((block) => {
+type RenderNode =
+  | { kind: 'image'; block: ContentBlock }
+  | { kind: 'block'; block: ContentBlock }
+  | { kind: 'list'; listType: 'ul' | 'ol'; items: ContentBlock[] };
+
+const content: RenderNode[] = [];
+for (let index = 0; index < source.length; index += 1) {
+  const block = source[index];
   if (block._type === 'image' && block.assetUrl) {
-    return <figure class="content-image"><img src={block.assetUrl} alt={block.alt || ''} loading="lazy" decoding="async" /></figure>;
+    content.push({ kind: 'image', block });
+    continue;
+  }
+  if (block._type !== 'block' || !block.children?.length) continue;
+
+  if (block.listItem === 'bullet' || block.listItem === 'number') {
+    const listType = block.listItem === 'number' ? 'ol' : 'ul';
+    const items: ContentBlock[] = [];
+    while (index < source.length) {
+      const item = source[index];
+      if (item._type !== 'block' || item.listItem !== block.listItem || !item.children?.length) break;
+      items.push(item);
+      index += 1;
+    }
+    index -= 1;
+    content.push({ kind: 'list', listType, items });
+    continue;
   }
 
-  if (block._type !== 'block' || !block.children?.length) return null;
-  const text = block.children.map((span) => span.text || '').join('');
+  content.push({ kind: 'block', block });
+}
+
+const renderSpans = (spans: PortableSpan[]) => spans.map((span) => {
+  const value = span.text || '';
+  const marks = span.marks || [];
+  if (marks.includes('code')) return <code>{value}</code>;
+  if (marks.includes('strong') && marks.includes('em')) return <strong><em>{value}</em></strong>;
+  if (marks.includes('strong')) return <strong>{value}</strong>;
+  if (marks.includes('em')) return <em>{value}</em>;
+  return value;
+});
+---
+
+{content.map((node) => {
+  if (node.kind === 'image') {
+    return <figure class="content-image"><img src={node.block.assetUrl} alt={node.block.alt || ''} loading="lazy" decoding="async" /></figure>;
+  }
+
+  if (node.kind === 'list') {
+    const ListTag = node.listType;
+    return <ListTag class="content-list">
+      {node.items.map((item) => <li>{renderSpans(item.children || [])}</li>)}
+    </ListTag>;
+  }
+
+  const block = node.block;
+  const text = block.children?.map((span) => span.text || '').join('') || '';
   if (!text.trim()) return null;
+  const Tag = block.style === 'h1' || block.style === 'h2' ? 'h2'
+    : block.style === 'h3' ? 'h3'
+    : block.style === 'h4' ? 'h4'
+    : block.style === 'blockquote' ? 'blockquote'
+    : 'p';
 
-  const Tag = block.style === 'h2' ? 'h2' : block.style === 'h3' ? 'h3' : block.style === 'blockquote' ? 'blockquote' : 'p';
-
-  return <Tag class:list={{ 'content-heading': block.style === 'h2' || block.style === 'h3', 'content-quote': block.style === 'blockquote' }}>
-    {block.children.map((span) => {
-      const value = span.text || '';
-      const marks = span.marks || [];
-      if (marks.includes('strong') && marks.includes('em')) return <strong><em>{value}</em></strong>;
-      if (marks.includes('strong')) return <strong>{value}</strong>;
-      if (marks.includes('em')) return <em>{value}</em>;
-      if (marks.includes('code')) return <code>{value}</code>;
-      return value;
-    })}
+  return <Tag class:list={{ 'content-heading': ['h1', 'h2', 'h3', 'h4'].includes(block.style || ''), 'content-quote': block.style === 'blockquote' }}>
+    {renderSpans(block.children || [])}
   </Tag>;
 })}
 
 <style>
   .content-image { margin: clamp(2rem, 5vw, 4rem) 0; }
   .content-image img { display: block; width: 100%; max-height: 760px; object-fit: contain; background: #dedcd5; }
-  .content-heading { margin: 3rem 0 1rem; color: var(--ink); font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 400; letter-spacing: -.055em; line-height: 1.1; }
+  .content-heading { margin: 3rem 0 1rem; color: var(--ink); font-weight: 400; letter-spacing: -.055em; line-height: 1.1; }
+  h2.content-heading { font-size: clamp(1.6rem, 3vw, 2.5rem); }
+  h3.content-heading { font-size: clamp(1.3rem, 2.3vw, 1.9rem); }
+  h4.content-heading { font-size: 1.15rem; }
   .content-quote { margin: 2rem 0; padding-left: 1.25rem; border-left: 1px solid var(--accent); color: #555750; font-family: var(--serif); font-size: 1.35rem; font-style: italic; line-height: 1.6; }
+  .content-list { margin: 0 0 1.5rem; padding-left: 1.4rem; color: #555750; font-size: .92rem; line-height: 1.9; }
+  .content-list li { padding-left: .35rem; margin-bottom: .45rem; }
   p { margin: 0 0 1.4rem; color: #555750; font-size: .92rem; line-height: 1.9; }
   strong { color: var(--ink); font-weight: 600; }
   code { padding: .12rem .3rem; background: #dedcd5; font-size: .85em; }

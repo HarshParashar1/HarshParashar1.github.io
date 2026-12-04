@@ -108,3 +108,11 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Updated About copy using the verified design-to-product path and current Knowmax context.
 - Added month-accurate local work-history fallback for Knowmax, Hanyang University, Demeter Commerce, and Montage. Published Sanity experience takes precedence when present; no exact days or unsupported achievements were invented.
 - Updated the Work timeline to display month and year for both local month-level dates and Sanity date values.
+
+
+## 2026-12-04 — Sanity project provisioned
+
+- Created the Sanity project **Harsh Personal Website** (`f6fvrwi7`) in the owner's existing `HarshParashar1` organization.
+- Initialized the `production` dataset and configured CORS for local Astro development (`http://localhost:4321`) and the GitHub Pages origin (`https://harshparashar1.github.io`).
+- Configured the public project ID as a non-secret default in Astro and the standalone Studio, and populated both environment examples.
+- Did not store or expose generated API tokens. The local Studio schema is still authoritative and still needs deployment from the Studio project; hosting and content population remain outstanding.

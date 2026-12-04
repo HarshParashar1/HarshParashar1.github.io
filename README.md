@@ -1,10 +1,10 @@
 # Harsh Parashar — personal website
 
-The public website is an Astro static site. Sanity Studio lives in the separate `studio/` directory and is deployed to Sanity's hosted Studio service. Published Sanity content is fetched during Astro's build; existing local content remains the fallback until a matching published document is available.
+The public website is an Astro static site deployed to GitHub Pages through GitHub Actions. Sanity Studio lives in the separate `studio/` directory and is deployed to Sanity's hosted Studio service. Published Sanity content is fetched during Astro's build; existing local content remains the fallback until a matching published document is available.
 
 ## Sanity environment
 
-The Sanity project ID has not been supplied yet. Copy the examples and add the ID from Sanity Manage; do not commit either `.env` file.
+The Sanity project ID has not been supplied yet. Create or select the intended project in Sanity Manage, then copy the examples and add the ID locally. Do not commit either `.env` file.
 
 ```sh
 cp .env.example .env
@@ -20,7 +20,7 @@ Set the same project ID in both files:
 | `SANITY_STUDIO_PROJECT_ID` | Studio | The same Sanity project ID |
 | `SANITY_STUDIO_DATASET` | Studio | `production` |
 
-The Astro API version is explicitly pinned to `2026-03-01` in `astro.config.mjs`. The public dataset needs to allow published-content reads; no frontend API token is configured or exposed. If the project uses a private dataset, add a server-only read token to the build environment later and keep it out of every `PUBLIC_` variable and Studio config.
+The Astro API version is explicitly pinned to `2026-03-01` in `astro.config.mjs`. The public dataset needs to allow published-content reads; no frontend API token is configured or exposed. If the project uses a private dataset, add a server-only read token to the GitHub Actions build environment and keep it out of every `PUBLIC_` variable and Studio config.
 
 ## Install and run
 
@@ -45,13 +45,17 @@ The Studio schemas are in `studio/schemaTypes/`:
 
 In Sanity Studio, create the Profile and Site settings singleton entries first, then add collections, work experience, and case studies as needed. Case studies appear on the Work page only after their Sanity `Published` field is enabled. Photography collection documents are shown when published and the existing local photo viewer remains unchanged.
 
-If Sanity is not configured, empty, or unreachable during a build, the site uses its existing local data. When a public dataset has content, Astro fetches it at build time and creates static HTML. After editing or publishing content, run `npm run build` and deploy the result; no webhook or automatic publishing is configured.
+If Sanity is not configured, empty, or unreachable during a build, the site uses its existing local data. When a public dataset has content, Astro fetches it at build time and creates static HTML. After editing or publishing content, trigger a new GitHub Pages deployment; no Sanity webhook or automatic publishing is configured yet.
 
 ## Deployment
 
-### Netlify website
+### Public website — GitHub Pages
 
-`netlify.toml` sets the static build command, `dist` publish directory, and Node version. Add `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET=production` in Netlify's environment variables before deploying. Keep tokens out of these public variables.
+The production deployment is GitHub Pages using the **GitHub Actions** source. The workflow is `.github/workflows/deploy-pages.yml`: it installs dependencies, runs `npm run build`, uploads `dist/`, and deploys the Pages artifact. The separate `.github/workflows/site-build.yml` workflow validates pull requests and pushes.
+
+Set `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET=production` in the repository's Actions variables before enabling CMS reads in production. If private-dataset access is required, use a GitHub Actions secret for a server-only token; never expose it through a `PUBLIC_` variable. Keep repository Settings → Pages → Build and deployment → Source set to **GitHub Actions**. Do not use the legacy branch-based Jekyll publisher.
+
+`netlify.toml` is retained as an optional deployment configuration only. Netlify is not the verified production host and should not be used as the source of truth for deployment instructions.
 
 ### Sanity-hosted Studio
 

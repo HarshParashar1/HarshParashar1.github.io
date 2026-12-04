@@ -92,3 +92,10 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Sanity remains unconnected: project ID and GitHub Actions environment variables are not configured. No credentials were present in the repository and none were fabricated.
 
 - Corrected two homepage calls to action so the About and Photography links navigate to their dedicated pages rather than looping to sections on the homepage.
+
+
+## 2026-12-04 — Temporary Lightroom archive presentation
+
+- Added a single temporary Photography collection card using the existing main Lightroom album and an existing local photograph as its cover.
+- This is a presentation fallback only; named collections remain deferred until the owner organizes them in Sanity.
+- The existing embedded slideshow and direct Lightroom album link remain in place.

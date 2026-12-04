@@ -95,6 +95,8 @@ The public dataset must permit published reads for the current token-free build 
 
 ### Lightroom
 
+The single owner-supplied main Lightroom album is the temporary archive entry. Its shared URL is `https://adobe.ly/3XO4Dnh`; the existing embed share ID is `544f7b17465c49ecb4153c69976f38b3`. Until the owner organizes named collections, the Photography page shows one temporary “Main Lightroom album” card using an existing local photograph as its cover. This card is a fallback presentation, not a claim that a formal collection taxonomy has been decided.
+
 Adobe Lightroom remains the photography archive/source of truth. The current shared album and embed URLs are stored in `src/data/lightroom.ts`; collection schemas allow future collection-specific album/embed links. The slideshow remains isolated from the local-photo viewer. The handover reports the iframe was seen as black and that an HTTP 200 check was performed, but current source alone cannot verify the remote slideshow renders. Treat actual browser rendering as unresolved; retain the direct Lightroom link fallback and do not claim the embed is verified from an HTTP status alone.
 
 ### GitHub Pages, Netlify and domain

@@ -76,6 +76,12 @@ Decision IDs are stable. The previous version had no IDs; this version assigns I
 **Decision:** Preserve responsive layouts, keyboard and touch support, focus behavior, reduced-motion preferences, and existing navigation/viewer behavior.
 **Reason:** Visual effects and photography interactions must remain usable across devices and input modes.
 
+### D-013 — Generate case-study detail pages from published Sanity content
+
+**Status:** Implemented in the feature branch; build verification pending.
+**Decision:** Generate static `/work/[slug]/` pages from published case-study documents and link to them from the Work overview. Render the existing schema's rich-text blocks and inline images without adding a public-site framework or dependency.
+**Reason:** The schema already stores detailed case-study content; detail routes make that content usable while preserving Astro static generation and the existing editorial presentation.
+
 ## Proposals — not yet approved
 
 ### P-001 — Populate Sanity incrementally

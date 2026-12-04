@@ -9,7 +9,7 @@ const [profile, experience, caseStudies] = await Promise.all([getProfile(), getW
 const settings = await getSiteSettings(profile);
 const currentPosition = experience.find((item) => item.isCurrent);
 const timeline = experience.map((item) => ({
-	date: `${item.startDate.slice(0, 4)}${item.isCurrent ? ' — Present' : item.endDate ? ` — ${item.endDate.slice(0, 4)}` : ''}`,
+	date: `${new Date(`${item.startDate}-01T00:00:00`).toLocaleDateString('en', { month: 'short', year: 'numeric' })}${item.isCurrent ? ' — Present' : item.endDate ? ` — ${new Date(`${item.endDate}-01T00:00:00`).toLocaleDateString('en', { month: 'short', year: 'numeric' })}` : ''}`,
 	title: item.role,
 	detail: [item.company, item.description].filter(Boolean).join(' · '),
 }));
@@ -24,7 +24,7 @@ const timeline = experience.map((item) => ({
 		<section class="work-intro" id="work-top" aria-labelledby="work-title">
 			<div class="work-overline"><p class="eyebrow">Product work</p><p class="eyebrow">People <span>·</span> Problems <span>·</span> Products</p></div>
 			<h1 id="work-title">Make the<br /><em>right thing.</em></h1>
-			<div class="work-intro-foot"><p>I’m an Associate Product Manager with a design background. I care about understanding what people need, making thoughtful product choices, and helping teams turn those choices into useful experiences.</p><a href="#approach"><span>How I think about product</span><span aria-hidden="true">↓</span></a></div>
+			<div class="work-intro-foot"><p>I’m a Product Manager with a design background. I care about understanding what people need, making thoughtful product choices, and helping teams turn those choices into useful experiences.</p><a href="#approach"><span>How I think about product</span><span aria-hidden="true">↓</span></a></div>
 		</section>
 
 		<section class="approach" id="approach" aria-labelledby="approach-title">

@@ -52,6 +52,13 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - The CMS-related code/configuration and documentation changes were present as uncommitted working-tree changes at inspection. This is a status snapshot, not a Git commit or a claim that a live Sanity project has been connected.
 - A production Astro build was run during the preceding documentation task and generated all four routes. No build was run as part of the current documentation merge.
 
+## 2026-12-04 — Build checks and case-study pages
+
+- Added a GitHub Actions workflow for the root Astro production build on pushes and pull requests targeting `main`.
+- Added static `/work/[slug]/` case-study routes for published Sanity case studies, including cover imagery and basic Portable Text paragraph, heading, emphasis, quote, and inline-image rendering.
+- Linked published case studies from the Work overview.
+- GitHub source changes were committed on a feature branch and opened as PR #1. The GitHub Actions result and a fresh local build remain unverified.
+
 ## Future entry format
 
 ```md

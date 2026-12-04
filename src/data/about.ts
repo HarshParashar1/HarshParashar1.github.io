@@ -1,11 +1,12 @@
 export const aboutProfile = {
 	name: 'Harsh Parashar',
-	role: 'Associate Product Manager',
+	role: 'Product Manager',
 	intro:
-		'I’m Harsh. I work in product management, with a design background and a habit of looking closely at how people meet and use the things we make.',
+		'I’m Harsh, a Product Manager at Knowmax with a background in product design. I work on AI-powered knowledge products for enterprise support teams, bringing a design perspective to product decisions and delivery.',
 	story: [
-		'I came to product management from design. I still start by paying attention: what is happening around a person, where an experience feels awkward, and which details make it easier to use.',
-		'Product lets me stay with those questions beyond the interface. I can think about what to make, why it matters, and how a team might carry an idea from a problem toward a useful experience.',
+		'I studied Design at IIT Guwahati and began my career at Knowmax as a Product Designer in 2024. Moving into product management gave me a wider view of the work: understanding customer and business needs, deciding what to build, and helping teams take ideas through to delivery.',
+		'At Knowmax, I work across product strategy and roadmap priorities, AI capabilities, third-party integrations, and enterprise client migrations. My design background keeps the experience itself in view, not just the requirements and release plan.',
+		'Outside work, photography gives me a reason to slow down. I enjoy observing places, details, people, and the ordinary moments that are easy to miss when moving quickly.',
 	],
 	outsideWork:
 		'Photography gives me a reason to slow down. I enjoy observing places, details, people, and the ordinary moments that are easy to miss when moving quickly.',

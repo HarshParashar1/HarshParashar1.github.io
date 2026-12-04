@@ -46,11 +46,11 @@ Decision IDs are stable. The previous version had no IDs; this version assigns I
 **Decision:** Retain local data when Sanity is unconfigured, missing content, or unavailable, where a local fallback exists. Optional CMS lists may remain empty until populated.
 **Reason:** The site should continue to build with its current content while Sanity setup and content entry happen incrementally.
 
-### D-008 — Static deployment target; Netlify configuration
+### D-008 — GitHub Pages deployment
 
-**Status:** Static output and Netlify build configuration implemented; deployment/domain connection unverified.
-**Decision:** Keep static output and prepare Netlify as the website deployment target.
-**Reason:** It matches the current Astro architecture and does not require a server runtime. `netlify.toml` defines the build command and publish directory; it does not prove deployment has happened.
+**Status:** Accepted; production deployment verified through GitHub Actions on 2026-12-04.
+**Decision:** Use GitHub Pages with the repository Pages source set to **GitHub Actions**. Keep Astro static output and the dedicated `.github/workflows/deploy-pages.yml` deployment workflow. Retain `netlify.toml` only as optional, inactive configuration.
+**Reason:** The Astro build and Pages artifact deployment both completed successfully. The legacy branch-based Jekyll workflow attempted to parse Astro files and is not the production deployment path.
 
 ### D-009 — Preserve the editorial visual identity
 
@@ -78,7 +78,7 @@ Decision IDs are stable. The previous version had no IDs; this version assigns I
 
 ### D-013 — Generate case-study detail pages from published Sanity content
 
-**Status:** Implemented in the feature branch; build verification pending.
+**Status:** Implemented; GitHub Actions build passed on the merged main branch.
 **Decision:** Generate static `/work/[slug]/` pages from published case-study documents and link to them from the Work overview. Render the existing schema's rich-text blocks and inline images without adding a public-site framework or dependency.
 **Reason:** The schema already stores detailed case-study content; detail routes make that content usable while preserving Astro static generation and the existing editorial presentation.
 

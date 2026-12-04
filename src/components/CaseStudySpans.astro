@@ -1,0 +1,28 @@
+---
+interface PortableSpan {
+  _type?: string;
+  text?: string;
+  marks?: string[];
+}
+
+interface Props {
+  spans?: PortableSpan[];
+}
+
+const { spans = [] } = Astro.props;
+---
+
+{spans.map((span) => {
+  const value = span.text || '';
+  const marks = span.marks || [];
+  if (marks.includes('code')) return <code>{value}</code>;
+  if (marks.includes('strong') && marks.includes('em')) return <strong><em>{value}</em></strong>;
+  if (marks.includes('strong')) return <strong>{value}</strong>;
+  if (marks.includes('em')) return <em>{value}</em>;
+  return value;
+})}
+
+<style>
+  strong { color: var(--ink); font-weight: 600; }
+  code { padding: .12rem .3rem; background: #dedcd5; font-size: .85em; }
+</style>

@@ -59,6 +59,11 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Linked published case studies from the Work overview.
 - GitHub source changes were committed on a feature branch and opened as PR #1. The GitHub Actions result and a fresh local build remain unverified.
 
+## 2026-12-04 — Rich-text list rendering
+
+- Extended the case-study content renderer to display ordered and bulleted lists from Sanity Portable Text.
+- Added semantic list markup and restrained styling consistent with the existing case-study typography.
+
 ## Future entry format
 
 ```md
@@ -68,3 +73,12 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Checks run and their results.
 - Commit: `hash` (if committed).
 ```
+
+## 2026-12-04 — GitHub Pages deployment and case-study renderer fix
+
+- Added a GitHub Actions deployment workflow that builds the Astro site and publishes the generated `dist/` artifact to GitHub Pages.
+- Kept the existing pull-request build workflow as a separate verification step.
+- Extracted Portable Text span formatting into a dedicated Astro component so JSX is rendered in an Astro template rather than inside frontmatter TypeScript.
+- Case-study content now supports ordered and bulleted lists, heading levels, inline emphasis, code, blockquotes, and images.
+
+**GitHub Pages setup:** In repository Settings → Pages → Build and deployment, set the source to **GitHub Actions**. The legacy branch-based Jekyll publisher attempts to parse `.astro` source files and must no longer be used.

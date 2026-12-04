@@ -90,3 +90,5 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Documented the deployment workflow and the requirement to keep GitHub Pages source set to GitHub Actions.
 - Confirmed source-level QA scope: Home, Photography, About, Work, shared layout, and photo viewer. Browser/device visual QA is still outstanding because no live browser session was available in this pass.
 - Sanity remains unconnected: project ID and GitHub Actions environment variables are not configured. No credentials were present in the repository and none were fabricated.
+
+- Corrected two homepage calls to action so the About and Photography links navigate to their dedicated pages rather than looping to sections on the homepage.

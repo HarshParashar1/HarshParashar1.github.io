@@ -102,3 +102,10 @@ Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/
 **Status:** Accepted; implemented in public copy and local fallbacks.
 **Decision:** Refer to the owner as “Product Manager” throughout the website and project copy. Do not use “Associate Product Manager” in public-facing website content, even where LinkedIn's historical/current role label uses that wording.
 **Reason:** This is the owner's explicit preferred professional title for the personal website. Preserve the factual role scope and employment dates separately from title styling.
+
+
+### D-015 — Use the owner's Sanity project for CMS
+
+**Status:** Accepted; project and `production` dataset created on 2026-12-04. Local Studio schema deployment remains pending.
+**Decision:** Use Sanity project `f6fvrwi7` (`Harsh Personal Website`) in the owner's `HarshParashar1` organization, with dataset `production`. Treat the project ID as public configuration; never commit API tokens.
+**Reason:** This connects the existing Studio schemas and Astro static build to one owner-controlled content project while preserving the local fallback path.

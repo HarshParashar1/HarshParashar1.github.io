@@ -24,7 +24,7 @@ const WORK_EXPERIENCE_QUERY = `*[_type == "workExperience" && !(_id in path("dra
 
 const CASE_STUDIES_QUERY = `*[_type == "caseStudy" && published == true && !(_id in path("drafts.**"))]
   | order(displayOrder asc){
-    title, slug, shortDescription, detailedContent, projectDate, displayOrder,
+    title, slug, shortDescription, projectDate, displayOrder,
     "coverImageUrl": coverImage.asset->url, "coverImageAlt": coverImage.alt,
     detailedContent[]{..., _type == "image" => { ..., "assetUrl": asset->url }}
   }`;

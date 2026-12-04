@@ -106,6 +106,6 @@ Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/
 
 ### D-015 — Use the owner's Sanity project for CMS
 
-**Status:** Accepted; project and `production` dataset created on 2026-12-04. Local Studio schema deployment remains pending.
+**Status:** Accepted; project and `production` dataset created, and local Studio schemas successfully deployed to the hosted Studio on 2026-12-04.
 **Decision:** Use Sanity project `f6fvrwi7` (`Harsh Personal Website`) in the owner's `HarshParashar1` organization, with dataset `production`. Treat the project ID as public configuration; never commit API tokens.
-**Reason:** This connects the existing Studio schemas and Astro static build to one owner-controlled content project while preserving the local fallback path.
+**Reason:** This connects the existing Studio schemas and Astro static build to one owner-controlled content project while preserving the local fallback path. Hosted Studio: `https://harsh-personal-website.sanity.studio/`.

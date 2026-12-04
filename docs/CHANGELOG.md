@@ -116,3 +116,13 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Initialized the `production` dataset and configured CORS for local Astro development (`http://localhost:4321`) and the GitHub Pages origin (`https://harshparashar1.github.io`).
 - Configured the public project ID as a non-secret default in Astro and the standalone Studio, and populated both environment examples.
 - Did not store or expose generated API tokens. The local Studio schema is still authoritative and still needs deployment from the Studio project; hosting and content population remain outstanding.
+
+
+## 2026-12-04 — Sanity Studio deployed
+
+- Authenticated to the owner's Sanity account using the local CLI; no token was added to the repository.
+- Built the existing local Studio successfully and deployed all schemas (`1/1`) to Sanity's hosted Studio service.
+- Hosted Studio: [harsh-personal-website.sanity.studio](https://harsh-personal-website.sanity.studio/).
+- Sanity assigned deployment app ID `ra0px2epyur0i12p0yc0x2ny`; recorded it in `studio/sanity.cli.ts` to avoid a future prompt.
+- Astro build and GitHub Pages deployment on main had already completed successfully after the Sanity project connection.
+- Content documents have not yet been populated; verify the hosted Studio UI and then add Profile and Site Settings first.

@@ -1,0 +1,57 @@
+---
+interface PortableSpan {
+  _type?: string;
+  text?: string;
+  marks?: string[];
+}
+
+interface ContentBlock {
+  _type?: string;
+  style?: string;
+  listItem?: string;
+  children?: PortableSpan[];
+  assetUrl?: string;
+  alt?: string;
+}
+
+interface Props {
+  blocks?: unknown[];
+}
+
+const { blocks = [] } = Astro.props;
+const content = blocks as ContentBlock[];
+---
+
+{content.map((block) => {
+  if (block._type === 'image' && block.assetUrl) {
+    return <figure class="content-image"><img src={block.assetUrl} alt={block.alt || ''} loading="lazy" decoding="async" /></figure>;
+  }
+
+  if (block._type !== 'block' || !block.children?.length) return null;
+  const text = block.children.map((span) => span.text || '').join('');
+  if (!text.trim()) return null;
+
+  const Tag = block.style === 'h2' ? 'h2' : block.style === 'h3' ? 'h3' : block.style === 'blockquote' ? 'blockquote' : 'p';
+
+  return <Tag class:list={{ 'content-heading': block.style === 'h2' || block.style === 'h3', 'content-quote': block.style === 'blockquote' }}>
+    {block.children.map((span) => {
+      const value = span.text || '';
+      const marks = span.marks || [];
+      if (marks.includes('strong') && marks.includes('em')) return <strong><em>{value}</em></strong>;
+      if (marks.includes('strong')) return <strong>{value}</strong>;
+      if (marks.includes('em')) return <em>{value}</em>;
+      if (marks.includes('code')) return <code>{value}</code>;
+      return value;
+    })}
+  </Tag>;
+})}
+
+<style>
+  .content-image { margin: clamp(2rem, 5vw, 4rem) 0; }
+  .content-image img { display: block; width: 100%; max-height: 760px; object-fit: contain; background: #dedcd5; }
+  .content-heading { margin: 3rem 0 1rem; color: var(--ink); font-size: clamp(1.6rem, 3vw, 2.5rem); font-weight: 400; letter-spacing: -.055em; line-height: 1.1; }
+  .content-quote { margin: 2rem 0; padding-left: 1.25rem; border-left: 1px solid var(--accent); color: #555750; font-family: var(--serif); font-size: 1.35rem; font-style: italic; line-height: 1.6; }
+  p { margin: 0 0 1.4rem; color: #555750; font-size: .92rem; line-height: 1.9; }
+  strong { color: var(--ink); font-weight: 600; }
+  code { padding: .12rem .3rem; background: #dedcd5; font-size: .85em; }
+</style>

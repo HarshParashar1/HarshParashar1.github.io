@@ -97,9 +97,11 @@ The public dataset must permit published reads for the current token-free build 
 
 Adobe Lightroom remains the photography archive/source of truth. The current shared album and embed URLs are stored in `src/data/lightroom.ts`; collection schemas allow future collection-specific album/embed links. The slideshow remains isolated from the local-photo viewer. The handover reports the iframe was seen as black and that an HTTP 200 check was performed, but current source alone cannot verify the remote slideshow renders. Treat actual browser rendering as unresolved; retain the direct Lightroom link fallback and do not claim the embed is verified from an HTTP status alone.
 
-### Netlify and domain
+### GitHub Pages, Netlify and domain
 
-`netlify.toml` prepares a static Netlify build, but no connected site/deployment is confirmed. The handover names `harshparashar.com` and reports that it was purchased through Google and later moved to Squarespace, with a historical renewal estimate around ₹2,400/year beginning in February. Those registrar and billing details are not verified by this repository and may be stale; current ownership, DNS, billing, and connection status need external verification before action.
+GitHub Pages is the verified production deployment target. The repository uses `.github/workflows/deploy-pages.yml` to build Astro and deploy the `dist/` artifact; a deployment on 2026-12-04 completed successfully. Repository Settings → Pages should remain set to **GitHub Actions**. The separate `.github/workflows/site-build.yml` validates builds on pushes and pull requests.
+
+`netlify.toml` remains in the repository as optional configuration, but Netlify is not the verified production host and should not be described as the active deployment. The handover names `harshparashar.com` and reports that it was purchased through Google and later moved to Squarespace, with a historical renewal estimate around ₹2,400/year beginning in February. Those registrar and billing details are not verified by this repository and may be stale; current ownership, DNS, billing, and connection status need external verification before action.
 
 ## Current repository and Git status
 
@@ -111,16 +113,16 @@ Verified recent Git history appears in `CHANGELOG.md`. In particular, `106281a` 
 
 **Implemented in code:** four primary Astro routes plus generated case-study detail routes; editorial design and responsive CSS; local photography and fullscreen viewer; Lightroom iframe plus direct fallback; Astro transitions and lightweight interaction system; Sanity Studio schemas/configuration; Astro Sanity integration/accessors and local fallbacks; Netlify build configuration.
 
-**Not verified or not configured:** a real Sanity project connection and populated dataset; hosted Studio deployment; production Netlify deployment; custom-domain/DNS status; Lightroom iframe rendering in a live browser; webhook-triggered rebuilds.
+**Not verified or not configured:** a real Sanity project connection and populated dataset; hosted Studio deployment; Sanity environment variables in GitHub Actions; webhook-triggered rebuilds; custom-domain/DNS status; Lightroom iframe rendering in a live browser. GitHub Pages deployment is verified; Netlify is optional/inactive.
 
 Suggested incremental milestones (proposals):
 
-1. Review and checkpoint the existing uncommitted CMS implementation without discarding work.
-2. Obtain the Sanity project ID, set local and deployment environment values, and verify Studio login/build against the intended project.
+1. Create or select the Sanity project, set the same project ID in local Astro and Studio environment files, and verify the Studio build/login.
+2. Add the project ID and dataset as GitHub Actions variables, then confirm the production build reads published content.
 3. Populate Profile and Site Settings first; compare generated output with the local fallback.
-4. Add photography collection and work-experience documents as real content becomes available; keep local image assets and Lightroom as-is.
+4. Add photography collections and work-experience documents from verified content; keep local image assets and Lightroom as-is.
 5. Add only shareable, verified case-study details.
 6. Verify the embedded slideshow in a real browser, preserving the direct album fallback.
-7. Confirm Netlify and custom-domain setup externally. Consider webhook automation only after basic CMS/build behavior is confirmed.
+7. Configure a Sanity webhook to trigger the GitHub Pages deployment after the manual content-publish flow works. Verify custom-domain/DNS separately.
 
 The owner has said that additional work details can be supplied later; do not make up employer, dates, qualifications, achievements, projects, or responsibilities.

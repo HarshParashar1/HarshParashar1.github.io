@@ -82,3 +82,13 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Case-study content now supports ordered and bulleted lists, heading levels, inline emphasis, code, blockquotes, and images.
 
 **GitHub Pages setup:** In repository Settings → Pages → Build and deployment, set the source to **GitHub Actions**. The legacy branch-based Jekyll publisher attempts to parse `.astro` source files and must no longer be used.
+
+
+## 2026-12-04 — Deployment documentation and launch QA checkpoint
+
+- Corrected deployment documentation to identify GitHub Pages via GitHub Actions as the verified production host; retained Netlify configuration as optional/inactive.
+- Documented the deployment workflow and the requirement to keep GitHub Pages source set to GitHub Actions.
+- Confirmed source-level QA scope: Home, Photography, About, Work, shared layout, and photo viewer. Browser/device visual QA is still outstanding because no live browser session was available in this pass.
+- Sanity remains unconnected: project ID and GitHub Actions environment variables are not configured. No credentials were present in the repository and none were fabricated.
+
+- Corrected two homepage calls to action so the About and Photography links navigate to their dedicated pages rather than looping to sections on the homepage.

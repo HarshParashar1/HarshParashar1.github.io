@@ -30,3 +30,12 @@ astro dev --background
 Manage it with `astro dev status`, `astro dev logs`, and `astro dev stop`.
 
 Astro guides: [routing](https://docs.astro.build/en/guides/routing/), [components](https://docs.astro.build/en/basics/astro-components/), [styling](https://docs.astro.build/en/guides/styling/), [content collections](https://docs.astro.build/en/guides/content-collections/).
+
+
+## Production deployment
+
+- Production hosting is GitHub Pages with repository Pages source set to **GitHub Actions**.
+- Deployment workflow: `.github/workflows/deploy-pages.yml`; build/PR validation: `.github/workflows/site-build.yml`.
+- Keep `netlify.toml` as optional/inactive configuration unless the owner explicitly changes hosting.
+- Never commit local `.env` files, Sanity tokens, or credentials. Public Astro builds use `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET`; any private-dataset token must be a server/build-only GitHub Actions secret, never a `PUBLIC_` variable.
+- After publishing Sanity content, a new Pages build/deployment is required until a webhook is configured.

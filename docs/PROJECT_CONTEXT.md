@@ -15,7 +15,7 @@ Current visible copy verified in code includes the home headline “Looking clos
 ### Public website
 
 - Astro generates static output (`output: 'static'` in `astro.config.mjs`).
-- The four file-based routes are `/` (`src/pages/index.astro`), `/photography/`, `/about/`, and `/work/`.
+- The public routes are `/` (`src/pages/index.astro`), `/photography/`, `/about/`, `/work/`, and static `/work/[slug]/` case-study detail pages generated from published Sanity documents.
 - `src/layouts/SiteLayout.astro` provides document metadata, global CSS variables and styles, Astro `ClientRouter` transitions, reduced-motion rules, reveal behavior, and browser lifecycle setup.
 - Shared components in `src/components/` are `SiteNav.astro`, `SiteFooter.astro`, `LightroomSlideshow.astro`, `PhotoPreview.astro`, `PhotoViewer.astro`, and `PhotographyCollections.astro`.
 - The public site uses Astro components and plain CSS. Root `package.json` has no Tailwind or React dependency.
@@ -30,7 +30,7 @@ Some content already has Sanity-backed alternatives, while page structure and mu
 - Home: hero image and alternative text, selected photography metadata, section headings and product copy (`src/pages/index.astro`, `src/data/site.ts`). Profile and site settings are passed from CMS accessors where available.
 - Photography: page introduction and editorial copy (`src/pages/photography.astro`); local preview image paths, alt text, captions, dimensions, and layout (`src/data/photography.ts`); configured shared album and embed URLs (`src/data/lightroom.ts`). Optional Sanity collection cards are rendered by `PhotographyCollections.astro`.
 - About: local profile fallback and observations (`src/data/about.ts`), page headings and supporting narrative (`src/pages/about.astro`). Profile/settings values can come from Sanity.
-- Work: page's approach and journey copy (`src/pages/work.astro`); local current-role fallback and empty selected-project/milestone arrays (`src/data/work.ts`). Sanity work experience and published case studies can be rendered by the page.
+- Work: page's approach and journey copy (`src/pages/work.astro`); local current-role fallback and empty selected-project/milestone arrays (`src/data/work.ts`). Sanity work experience and published case studies are rendered by the page; published case studies with slugs also generate detail routes in `src/pages/work/[slug].astro`.
 - Site-wide contact and social fallbacks are in `src/data/site.ts`; navigation labels/routes and SEO descriptions are currently code-level presentation/configuration.
 
 These locations describe the current implementation, not a requirement to move all copy into CMS. Keep visual structure, interaction logic, and navigation presentation in code unless a future requirement says otherwise.
@@ -109,7 +109,7 @@ Verified recent Git history appears in `CHANGELOG.md`. In particular, `106281a` 
 
 ## Status and roadmap
 
-**Implemented in code:** four public Astro routes; editorial design and responsive CSS; local photography and fullscreen viewer; Lightroom iframe plus direct fallback; Astro transitions and lightweight interaction system; Sanity Studio schemas/configuration; Astro Sanity integration/accessors and local fallbacks; Netlify build configuration.
+**Implemented in code:** four primary Astro routes plus generated case-study detail routes; editorial design and responsive CSS; local photography and fullscreen viewer; Lightroom iframe plus direct fallback; Astro transitions and lightweight interaction system; Sanity Studio schemas/configuration; Astro Sanity integration/accessors and local fallbacks; Netlify build configuration.
 
 **Not verified or not configured:** a real Sanity project connection and populated dataset; hosted Studio deployment; production Netlify deployment; custom-domain/DNS status; Lightroom iframe rendering in a live browser; webhook-triggered rebuilds.
 

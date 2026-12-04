@@ -2,6 +2,7 @@ import { sanityClient } from 'sanity:client';
 import { aboutProfile } from '../data/about';
 import { lightroomAlbum } from '../data/lightroom';
 import { contactEmail, socialLinks } from '../data/site';
+import { localWorkExperience } from '../data/work';
 
 const PROFILE_QUERY = `*[_type == "profile" && _id == "profile" && !(_id in path("drafts.**"))][0]{
   name, shortIntroduction, fullBiography, currentTitle, location, email,
@@ -164,7 +165,8 @@ export function getLightroomAlbum(collections: CmsPhotographyCollection[] = []) 
 }
 
 export async function getWorkExperience(): Promise<CmsWorkExperience[]> {
-	return await fetchPublished<CmsWorkExperience[]>(WORK_EXPERIENCE_QUERY) ?? [];
+	const publishedExperience = await fetchPublished<CmsWorkExperience[]>(WORK_EXPERIENCE_QUERY);
+	return publishedExperience?.length ? publishedExperience : localWorkExperience;
 }
 
 export async function getCaseStudies(): Promise<CmsCaseStudy[]> {

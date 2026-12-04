@@ -8,8 +8,9 @@ import { getCaseStudies, getProfile, getSiteSettings, getWorkExperience } from '
 const [profile, experience, caseStudies] = await Promise.all([getProfile(), getWorkExperience(), getCaseStudies()]);
 const settings = await getSiteSettings(profile);
 const currentPosition = experience.find((item) => item.isCurrent);
+const formatExperienceDate = (value: string) => new Date(`${value.length === 7 ? `${value}-01` : value}T00:00:00`).toLocaleDateString('en', { month: 'short', year: 'numeric' });
 const timeline = experience.map((item) => ({
-	date: `${new Date(`${item.startDate}-01T00:00:00`).toLocaleDateString('en', { month: 'short', year: 'numeric' })}${item.isCurrent ? ' — Present' : item.endDate ? ` — ${new Date(`${item.endDate}-01T00:00:00`).toLocaleDateString('en', { month: 'short', year: 'numeric' })}` : ''}`,
+	date: `${formatExperienceDate(item.startDate)}${item.isCurrent ? ' — Present' : item.endDate ? ` — ${formatExperienceDate(item.endDate)}` : ''}`,
 	title: item.role,
 	detail: [item.company, item.description].filter(Boolean).join(' · '),
 }));

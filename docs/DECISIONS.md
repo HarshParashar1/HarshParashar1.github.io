@@ -95,3 +95,10 @@ Consider a Sanity webhook or Netlify build hook only after the manual Studio-to-
 ### P-003 — Confirm external hosting and domain state
 
 Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/DNS status before changing production settings. Repository configuration alone does not establish account or registrar state.
+
+
+### D-014 — Use Product Manager as the public-facing title
+
+**Status:** Accepted; implemented in public copy and local fallbacks.
+**Decision:** Refer to the owner as “Product Manager” throughout the website and project copy. Do not use “Associate Product Manager” in public-facing website content, even where LinkedIn's historical/current role label uses that wording.
+**Reason:** This is the owner's explicit preferred professional title for the personal website. Preserve the factual role scope and employment dates separately from title styling.

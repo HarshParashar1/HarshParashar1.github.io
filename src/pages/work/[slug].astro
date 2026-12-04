@@ -1,0 +1,81 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import CaseStudyContent from '../../components/CaseStudyContent.astro';
+import { getCaseStudies, getProfile, getSiteSettings } from '../../lib/cms';
+
+export async function getStaticPaths() {
+  const studies = await getCaseStudies();
+  return studies
+    .filter((study) => study.slug?.current)
+    .map((study) => ({ params: { slug: study.slug.current }, props: { study } }));
+}
+
+const { study } = Astro.props;
+const [profile] = await Promise.all([getProfile()]);
+const settings = await getSiteSettings(profile);
+const year = study.projectDate?.slice(0, 4);
+---
+
+<SiteLayout
+  title={`${study.title} — Work — Harsh Parashar`}
+  description={study.shortDescription}
+>
+  <SiteNav currentPage="work" theme="light" settings={settings} />
+  <main id="main" class="case-study-page">
+    <header class="case-study-intro">
+      <a class="back-link" href="/work/"><span aria-hidden="true">←</span> Back to work</a>
+      <div class="case-study-meta">
+        <p class="eyebrow">Product case study{year ? ` · ${year}` : ''}</p>
+        <p class="eyebrow">Harsh Parashar</p>
+      </div>
+      <h1>{study.title}</h1>
+      <p class="case-study-summary">{study.shortDescription}</p>
+    </header>
+
+    {study.coverImageUrl && <figure class="case-study-cover">
+      <img src={study.coverImageUrl} alt={study.coverImageAlt || ''} fetchpriority="high" />
+    </figure>}
+
+    <section class="case-study-body" aria-label="Case study details">
+      {study.detailedContent?.length
+        ? <CaseStudyContent blocks={study.detailedContent} />
+        : <p class="empty-content">A fuller account of this project will be added here.</p>}
+    </section>
+    <footer class="case-study-end">
+      <p class="eyebrow">More product work</p>
+      <a href="/work/">Return to the work overview <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+  <SiteFooter currentPage="work" settings={settings} />
+</SiteLayout>
+
+<style>
+  .case-study-page { background: var(--paper); }
+  .case-study-intro { padding: 8.5rem clamp(1.4rem, 8vw, 8.5rem) 4rem; }
+  .back-link { display: inline-flex; gap: .65rem; align-items: center; margin-bottom: clamp(4rem, 8vw, 8rem); color: var(--muted); font-size: .68rem; text-decoration: none; }
+  .back-link span { color: var(--accent); transition: transform .2s ease; }
+  .back-link:hover span { transform: translateX(-4px); }
+  .case-study-meta { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+  .eyebrow { margin: 0; color: var(--muted); font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; }
+  h1 { max-width: 1100px; margin: 0 0 1.5rem -.05em; font-size: clamp(3.8rem, 10vw, 9.5rem); font-weight: 400; letter-spacing: -.085em; line-height: .9; }
+  .case-study-summary { max-width: 43rem; margin: 0 0 0 14%; color: #555750; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.7; }
+  .case-study-cover { margin: 0 clamp(1.4rem, 8vw, 8.5rem); background: #dedcd5; }
+  .case-study-cover img { display: block; width: 100%; max-height: 760px; object-fit: cover; }
+  .case-study-body { max-width: 760px; margin: 0 auto; padding: clamp(4rem, 8vw, 8rem) 1.4rem; }
+  .empty-content { color: var(--muted); font-family: var(--serif); font-size: 1.2rem; font-style: italic; }
+  .case-study-end { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.5rem clamp(1.4rem, 8vw, 8.5rem) 4rem; border-top: 1px solid var(--line); }
+  .case-study-end a { font-size: .72rem; text-decoration: none; }
+  .case-study-end a span { margin-left: .5rem; color: var(--accent); }
+  @media (max-width: 600px) {
+    .case-study-intro { padding: 7.5rem 1.25rem 3rem; }
+    .back-link { margin-bottom: 4rem; }
+    .case-study-meta { align-items: start; }
+    .case-study-meta .eyebrow:last-child { text-align: right; }
+    h1 { font-size: clamp(3.4rem, 16vw, 6rem); }
+    .case-study-summary { margin-left: 0; }
+    .case-study-cover { margin: 0 1.25rem; }
+    .case-study-end { align-items: start; flex-direction: column; padding: 1.5rem 1.25rem 3rem; }
+  }
+</style>

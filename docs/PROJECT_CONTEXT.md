@@ -4,7 +4,7 @@ This file describes the repository as inspected on 2026-11-28. Repository code a
 
 ## Purpose and design direction
 
-The site is Harsh Parashar's personal website, presenting product thinking, professional identity, and photography. The About content describes a design background and current Associate Product Manager title. The site is intended to feel editorial, cinematic, and personal rather than like a generic portfolio or corporate résumé.
+The site is Harsh Parashar's personal website, presenting product thinking, professional identity, and photography. The About content describes a design background and current Product Manager title. The site is intended to feel editorial, cinematic, and personal rather than like a generic portfolio or corporate résumé.
 
 Preserve its existing typography pairing (clean sans serif with expressive italic serif), muted earthy palette, whitespace, photography-led composition, and restrained movement. Avoid redesigns, decorative excess, generic cards, and copy that invents personal or professional details. Photography remains prominent, and local image assets and Lightroom behavior should be preserved.
 
@@ -30,7 +30,7 @@ Some content already has Sanity-backed alternatives, while page structure and mu
 - Home: hero image and alternative text, selected photography metadata, section headings and product copy (`src/pages/index.astro`, `src/data/site.ts`). Profile and site settings are passed from CMS accessors where available.
 - Photography: page introduction and editorial copy (`src/pages/photography.astro`); local preview image paths, alt text, captions, dimensions, and layout (`src/data/photography.ts`); configured shared album and embed URLs (`src/data/lightroom.ts`). Optional Sanity collection cards are rendered by `PhotographyCollections.astro`.
 - About: local profile fallback and observations (`src/data/about.ts`), page headings and supporting narrative (`src/pages/about.astro`). Profile/settings values can come from Sanity.
-- Work: page's approach and journey copy (`src/pages/work.astro`); local current-role fallback and empty selected-project/milestone arrays (`src/data/work.ts`). Sanity work experience and published case studies are rendered by the page; published case studies with slugs also generate detail routes in `src/pages/work/[slug].astro`.
+- Work: page's approach and journey copy (`src/pages/work.astro`); local current-role fallback and empty selected-project/milestone arrays (`src/data/work.ts`). Verified LinkedIn work history is available as local fallback content; published Sanity work experience takes precedence when present. Sanity case studies are rendered by the page; published case studies with slugs also generate detail routes in `src/pages/work/[slug].astro`.
 - Site-wide contact and social fallbacks are in `src/data/site.ts`; navigation labels/routes and SEO descriptions are currently code-level presentation/configuration.
 
 These locations describe the current implementation, not a requirement to move all copy into CMS. Keep visual structure, interaction logic, and navigation presentation in code unless a future requirement says otherwise.
@@ -128,3 +128,10 @@ Suggested incremental milestones (proposals):
 7. Configure a Sanity webhook to trigger the GitHub Pages deployment after the manual content-publish flow works. Verify custom-domain/DNS separately.
 
 The owner has said that additional work details can be supplied later; do not make up employer, dates, qualifications, achievements, projects, or responsibilities.
+
+
+## Verified profile content checkpoint — 2026-12-04
+
+The owner's logged-in LinkedIn profile was read through the connected browser on 2026-12-04. The public-site copy and local fallback now use the preferred title **Product Manager** (not the internal LinkedIn title wording). Verified experience includes Knowmax (Product Manager, Jul 2026–present; Product Designer, Jul 2024–Jul 2026), Hanyang University (Research Intern, May–Jul 2023), Demeter Commerce Private Limited (Design Intern, Mar–May 2023), and Montage — The Photography Club, IIT Guwahati (Head of Design, May 2022–Apr 2023). Month-level dates are retained because the profile does not provide exact days. The current Product Manager description is based on the profile's stated work across product strategy/roadmap, AI capabilities, third-party integrations, enterprise migrations, and cross-functional delivery. The local work-history fallback is in `src/data/work.ts`; published Sanity experience takes precedence when documents exist. No case studies or measurable outcomes have been invented.
+
+The About fallback now reflects the verified design-to-product path, Knowmax context, and photography practice. LinkedIn remains a source for profile facts, not a reason to reproduce the entire résumé verbatim.

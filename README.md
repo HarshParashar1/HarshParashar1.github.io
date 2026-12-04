@@ -4,14 +4,14 @@ The public website is an Astro static site deployed to GitHub Pages through GitH
 
 ## Sanity environment
 
-The Sanity project ID has not been supplied yet. Create or select the intended project in Sanity Manage, then copy the examples and add the ID locally. Do not commit either `.env` file.
+The Sanity project is **Harsh Personal Website** (`f6fvrwi7`) in the `HarshParashar1` organization, with the `production` dataset. The public project ID is configured as a safe default in the app and Studio; environment variables can override it. Local `.env` files remain untracked.
 
 ```sh
 cp .env.example .env
 cp studio/.env.example studio/.env
 ```
 
-Set the same project ID in both files:
+The examples are already populated with the project ID. Keep the same project ID and dataset in both files:
 
 | Variable | Used by | Value |
 | --- | --- | --- |
@@ -53,13 +53,13 @@ If Sanity is not configured, empty, or unreachable during a build, the site uses
 
 The production deployment is GitHub Pages using the **GitHub Actions** source. The workflow is `.github/workflows/deploy-pages.yml`: it installs dependencies, runs `npm run build`, uploads `dist/`, and deploys the Pages artifact. The separate `.github/workflows/site-build.yml` workflow validates pull requests and pushes.
 
-Set `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET=production` in the repository's Actions variables before enabling CMS reads in production. If private-dataset access is required, use a GitHub Actions secret for a server-only token; never expose it through a `PUBLIC_` variable. Keep repository Settings → Pages → Build and deployment → Source set to **GitHub Actions**. Do not use the legacy branch-based Jekyll publisher.
+The public project ID is a non-secret build setting and is configured as a source default, so GitHub Actions can build with Sanity enabled without a repository secret or variable. If private-dataset access is required, use a GitHub Actions secret for a server-only token; never expose it through a `PUBLIC_` variable. Keep repository Settings → Pages → Build and deployment → Source set to **GitHub Actions**. Do not use the legacy branch-based Jekyll publisher.
 
 `netlify.toml` is retained as an optional deployment configuration only. Netlify is not the verified production host and should not be used as the source of truth for deployment instructions.
 
 ### Sanity-hosted Studio
 
-After setting the Studio environment variables, log in from the Studio directory with `npx sanity login`. Then run from the repository root:
+The project has been created and its `production` dataset initialized. The local Studio schema remains the source of truth in `studio/schemaTypes/`. From the repository root, install Studio dependencies if needed, then run `npm run studio:dev` to verify the connection. Log in with `npx sanity login` from the Studio directory before deploying:
 
 ```sh
 npm run studio:build

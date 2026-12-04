@@ -5,7 +5,7 @@ import { schemaTypes } from './schemaTypes';
 export default defineConfig({
 	name: 'default',
 	title: 'Harsh Parashar — Content Studio',
-	projectId: process.env.SANITY_STUDIO_PROJECT_ID || '',
+	projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'f6fvrwi7',
 	dataset: process.env.SANITY_STUDIO_DATASET || 'production',
 	plugins: [
 		structureTool({

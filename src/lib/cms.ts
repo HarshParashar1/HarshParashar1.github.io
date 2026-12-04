@@ -136,7 +136,21 @@ export async function getSiteSettings(profile?: CmsProfile): Promise<CmsSiteSett
 }
 
 export async function getPhotographyCollections(): Promise<CmsPhotographyCollection[]> {
-	return await fetchPublished<CmsPhotographyCollection[]>(PHOTOGRAPHY_COLLECTIONS_QUERY) ?? [];
+	const publishedCollections = await fetchPublished<CmsPhotographyCollection[]>(PHOTOGRAPHY_COLLECTIONS_QUERY);
+	if (publishedCollections?.length) return publishedCollections;
+
+	// Temporary single-album presentation until the owner organizes named collections in Sanity.
+	return [{
+		title: 'Main Lightroom album',
+		description: 'The current shared photography archive. More considered collections will be added later.',
+		slug: { current: 'main-lightroom-album' },
+		coverPhotographUrl: '/images/optimized/photo-timber.webp',
+		coverPhotographAlt: 'A person stands beside a wooden building with a tiled roof.',
+		lightroomSharedAlbumUrl: lightroomAlbum.albumUrl,
+		lightroomEmbedUrl: lightroomAlbum.embedUrl,
+		displayOrder: 0,
+		featured: true,
+	}];
 }
 
 export function getLightroomAlbum(collections: CmsPhotographyCollection[] = []) {

@@ -99,3 +99,12 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Added a single temporary Photography collection card using the existing main Lightroom album and an existing local photograph as its cover.
 - This is a presentation fallback only; named collections remain deferred until the owner organizes them in Sanity.
 - The existing embedded slideshow and direct Lightroom album link remain in place.
+
+
+## 2026-12-04 — Verified profile and work-history content
+
+- Read the owner's logged-in LinkedIn profile through the connected browser.
+- Standardised the public professional title to “Product Manager” per the owner's explicit preference.
+- Updated About copy using the verified design-to-product path and current Knowmax context.
+- Added month-accurate local work-history fallback for Knowmax, Hanyang University, Demeter Commerce, and Montage. Published Sanity experience takes precedence when present; no exact days or unsupported achievements were invented.
+- Updated the Work timeline to display month and year for both local month-level dates and Sanity date values.

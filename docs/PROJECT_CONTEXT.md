@@ -1,6 +1,6 @@
 # Project context
 
-This file describes the repository as inspected on 2026-11-28. Repository code and Git history are authoritative for implementation status; owner-provided history and reports are labeled where they are not independently verifiable.
+This file reflects repository and connected-service status verified through 2026-12-10. Repository code, Git history, Sanity dataset queries, webhook delivery logs, and GitHub Actions runs are authoritative for implementation status; unverified owner-reported details are labeled.
 
 ## Purpose and design direction
 
@@ -78,7 +78,11 @@ The current schemas define:
 
 The official `@sanity/astro` integration is conditionally enabled in `astro.config.mjs` if `PUBLIC_SANITY_PROJECT_ID` is configured. Dataset defaults to `production`; API version is explicitly `2026-03-01`; output remains static. `src/lib/cms.ts` contains published-content GROQ queries, mapping, and local fallback logic. Without a configured project ID, `sanity:client` resolves to `src/lib/sanity-client-fallback.ts`. Missing or failed Sanity data falls back to local data where defined and empty arrays for optional collections/experience/case studies.
 
-The Sanity project **Harsh Personal Website** (`f6fvrwi7`) was created in the owner's `HarshParashar1` organization on 2026-12-04, with the `production` dataset. The public project ID is configured as a non-secret default in Astro and Studio and is also present in both environment examples. The local Studio schema remains authoritative and was successfully deployed to the hosted Studio on 2026-12-04 at [harsh-personal-website.sanity.studio](https://harsh-personal-website.sanity.studio/). The CLI deployment app ID is recorded in `studio/sanity.cli.ts`. The owner authenticated locally; no API token was copied into the repository or public configuration. No webhook or automatic publishing configuration is set up. Published content is fetched at Astro build time, so a new site build/deploy is needed for published edits to appear on the static website.
+The Sanity project **Harsh Personal Website** (`f6fvrwi7`) is in the owner's `HarshParashar1` organization, with the `production` dataset. The public project ID is configured as a non-secret default in Astro and Studio and is also present in both environment examples. The local Studio schema is authoritative and was deployed to [harsh-personal-website.sanity.studio](https://harsh-personal-website.sanity.studio/). The CLI deployment app ID is recorded at the top-level `deployment.appId` in `studio/sanity.cli.ts`. The Work Experience schema stores validated `YYYY-MM` strings for start/end months; the hosted schema was directly queried and confirmed after redeployment. The Studio browser initially showed stale date inputs until its site data was cleared.
+
+The published `production` dataset currently contains seven documents: fixed-ID `profile` and `siteSettings` documents, plus five `workExperience` records. The five records cover Knowmax (Product Manager and Product Designer), Hanyang University, Demeter Commerce Private Limited, and Montage — The Photography Club, IIT Guwahati. Work dates retain month precision. Optional full biography, footer description, and availability fields were intentionally left blank and were not overwritten.
+
+A Sanity webhook named **Trigger website rebuild** is enabled for the `production` dataset. It filters to `profile`, `siteSettings`, `photographyCollection`, `workExperience`, and `caseStudy`; create/update/delete events trigger it, while drafts and versions are excluded. It POSTs a `{ ref: main }` projection to the GitHub Actions `workflow_dispatch` endpoint. Its Authorization token is stored only in Sanity's webhook configuration and must never be copied into repository files or chat. A real publish test returned HTTP 204 and triggered workflow run [48630774075](https://github.com/HarshParashar1/HarshParashar1.github.io/actions/runs/48630774075), which completed successfully. Published Sanity edits now automatically request a new static Astro build and GitHub Pages deployment.
 
 The documented editing sequence is to create the fixed-ID Profile and Site Settings documents first, then add optional photography, experience, and case-study documents. This sequence is guidance from the README; actual documents have not been confirmed in a Sanity dataset.
 
@@ -113,19 +117,17 @@ Verified recent Git history appears in `CHANGELOG.md`. In particular, `106281a` 
 
 ## Status and roadmap
 
-**Implemented in code:** four primary Astro routes plus generated case-study detail routes; editorial design and responsive CSS; local photography and fullscreen viewer; Lightroom iframe plus direct fallback; Astro transitions and lightweight interaction system; Sanity Studio schemas/configuration; Astro Sanity integration/accessors and local fallbacks; Netlify build configuration.
+**Implemented in code:** four primary Astro routes plus generated case-study detail routes; editorial design and responsive CSS; local photography and fullscreen viewer; Lightroom iframe plus direct fallback; Astro transitions and lightweight interaction system; Sanity Studio schemas/configuration; Astro Sanity integration/accessors and local fallbacks; GitHub Pages build/deployment workflow.
 
-**Verified:** Sanity project connection, `production` dataset, deployed hosted Studio and schemas, Astro build, and GitHub Pages deployment. **Not yet configured or verified:** populated Sanity content documents; webhook-triggered rebuilds; custom-domain/DNS status; Lightroom iframe rendering in a live browser. Netlify is optional/inactive.
+**Verified:** Sanity project and `production` dataset; hosted Studio and deployed schemas; seven published CMS documents (Profile, Site Settings, five Work Experience records); successful Sanity webhook delivery; webhook-triggered GitHub Actions build and Pages deployment. **Still to verify or complete:** production visual QA of all routes and responsive states; Lightroom iframe rendering in a real browser; custom-domain/DNS status; photography collection curation; public, shareable case-study content. Netlify remains optional/inactive.
 
-Suggested incremental milestones (proposals):
+Next incremental milestones:
 
-1. Populate the deployed Sanity project, beginning with Profile and Site Settings, then verify the static Astro output against local fallbacks.
-2. Add the project ID and dataset as GitHub Actions variables, then confirm the production build reads published content.
-3. Populate Profile and Site Settings first; compare generated output with the local fallback.
-4. Add photography collections and work-experience documents from verified content; keep local image assets and Lightroom as-is.
-5. Add only shareable, verified case-study details.
-6. Verify the embedded slideshow in a real browser, preserving the direct album fallback.
-7. Configure a Sanity webhook to trigger the GitHub Pages deployment after the manual content-publish flow works. Verify custom-domain/DNS separately.
+1. Run live browser QA across Home, Photography, About, and Work at desktop and mobile widths; check the published Work timeline and navigation/viewer interactions.
+2. Verify Lightroom slideshow rendering in the live site, retaining the direct album link fallback.
+3. Verify `harshparashar.com` registrar, DNS, and custom-domain connection before changing domain settings.
+4. Add named Photography collections when the owner has organized them; retain Lightroom as the archive.
+5. Add only public, verified case-study details when the owner is ready.
 
 The owner has said that additional work details can be supplied later; do not make up employer, dates, qualifications, achievements, projects, or responsibilities.
 

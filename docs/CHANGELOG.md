@@ -134,3 +134,14 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Added month-format and chronological validation. This preserves the verified precision of the owner's work history without inventing day values.
 - The schema change requires a Studio build and redeployment before month-level work records can be entered.
 - Automated Studio build/deployment is not available in GitHub Actions; the owner must run the documented root scripts after syncing the merged change.
+
+
+## 2026-12-10 — Sanity work-history migration and automatic deployment
+
+- Updated the Work Experience schema to use validated YYYY-MM string fields and redeployed the hosted Studio. The hosted schema was inspected and confirmed to expose Start month and End month as strings; browser-side cached Studio assets initially showed stale date inputs and were resolved by clearing site data.
+- Published five verified work-history records to the Sanity production dataset: Knowmax (Product Manager; Product Designer), Hanyang University (Research Intern), Demeter Commerce Private Limited (Design Intern), and Montage — The Photography Club, IIT Guwahati (Head of Design). Month-level precision was preserved.
+- Confirmed the profile and siteSettings documents also exist in the published dataset. Their intentionally blank optional biography/footer/availability fields were left untouched.
+- Corrected the Sanity CLI deployment configuration so deployment.appId is top-level in studio/sanity.cli.ts.
+- Configured the Sanity webhook Trigger website rebuild for published website content changes. It sends a POST to the GitHub Actions workflow_dispatch endpoint with projection { ref: main }; drafts and versions are excluded.
+- Verified webhook delivery returned HTTP 204 and triggered GitHub Pages workflow run 48630774075, which completed successfully.
+- Verified the corresponding static build and GitHub Pages deployment succeeded.

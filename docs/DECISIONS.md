@@ -106,7 +106,7 @@ Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/
 
 ### D-015 — Use the owner's Sanity project for CMS
 
-**Status:** Accepted; project and `production` dataset created, and local Studio schemas successfully deployed to the hosted Studio on 2026-12-04.
+**Status:** Accepted; project, `production` dataset, hosted Studio, published Profile/Site Settings documents, and five published Work Experience records verified on 2026-12-10.
 **Decision:** Use Sanity project `f6fvrwi7` (`Harsh Personal Website`) in the owner's `HarshParashar1` organization, with dataset `production`. Treat the project ID as public configuration; never commit API tokens.
 **Reason:** This connects the existing Studio schemas and Astro static build to one owner-controlled content project while preserving the local fallback path. Hosted Studio: `https://harsh-personal-website.sanity.studio/`.
 
@@ -116,3 +116,10 @@ Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/
 **Status:** Implemented in source; hosted Studio redeployment pending.
 **Decision:** Store Work Experience start and end values as `YYYY-MM` strings, not Sanity `date` fields.
 **Reason:** The verified source provides month-level dates only. Requiring full dates would force invented day values. Lexicographic month comparison is valid for the normalized `YYYY-MM` format.
+
+
+### D-017 — Trigger static deployment from published Sanity content
+
+**Status:** Implemented and delivery-tested on 2026-12-10.
+**Decision:** Use a Sanity webhook to dispatch the existing GitHub Actions Pages deployment workflow after relevant published content changes. Limit events to the website's configured content types, exclude drafts and document versions, and send { ref: main } as the dispatch payload.
+**Reason:** The Astro site is statically generated and reads published Sanity content at build time. A successful webhook delivery (HTTP 204) triggered GitHub Actions workflow run 48630774075, which completed successfully. Authentication is held in the Sanity webhook configuration, not in repository source.

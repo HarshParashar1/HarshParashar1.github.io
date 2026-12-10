@@ -126,3 +126,11 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Sanity assigned deployment app ID `ra0px2epyur0i12p0yc0x2ny`; recorded it in `studio/sanity.cli.ts` to avoid a future prompt.
 - Astro build and GitHub Pages deployment on main had already completed successfully after the Sanity project connection.
 - Content documents have not yet been populated; verify the hosted Studio UI and then add Profile and Site Settings first.
+
+
+## 2026-12-10 — Preserve month-level work dates in Sanity
+
+- Updated the Work Experience schema to store start and end months as `YYYY-MM` strings instead of full calendar dates.
+- Added month-format and chronological validation. This preserves the verified precision of the owner's work history without inventing day values.
+- The schema change requires a Studio build and redeployment before month-level work records can be entered.
+- Automated Studio build/deployment is not available in GitHub Actions; the owner must run the documented root scripts after syncing the merged change.

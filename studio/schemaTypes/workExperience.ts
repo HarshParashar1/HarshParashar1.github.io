@@ -1,8 +1,5 @@
 import { defineField, defineType } from 'sanity';
 
-const monthValidation = (rule: { required: () => { regex: (pattern: RegExp, options?: { name?: string }) => unknown } }) =>
-	rule.required().regex(/^\d{4}-(0[1-9]|1[0-2])$/, { name: 'YYYY-MM month' });
-
 export const workExperience = defineType({
 	name: 'workExperience',
 	title: 'Work experience',
@@ -15,7 +12,7 @@ export const workExperience = defineType({
 			title: 'Start month',
 			type: 'string',
 			description: 'Use YYYY-MM. Month precision is intentional; do not invent a day.',
-			validation: monthValidation,
+			validation: (rule) => rule.required().regex(/^\d{4}-(0[1-9]|1[0-2])$/, { name: 'YYYY-MM month' }),
 		}),
 		defineField({
 			name: 'endDate',

@@ -66,4 +66,4 @@ npm run studio:build
 npm run studio:deploy
 ```
 
-The first deployment prompts for a unique `*.sanity.studio` hostname. No hostname, project ID, deployment token, or webhook is preconfigured. For an unattended Studio deployment later, Sanity requires a secret `SANITY_AUTH_TOKEN`; it is not needed for the local `sanity login` workflow.
+The Studio is deployed at [harsh-personal-website.sanity.studio](https://harsh-personal-website.sanity.studio/). Its Sanity deployment app ID is recorded in `studio/sanity.cli.ts`, so subsequent deployments should not need to prompt for it. Authenticate locally with `npx sanity login` from `studio/`, then run the root scripts `npm run studio:build` and `npm run studio:deploy`. For unattended deployment later, use a secret `SANITY_AUTH_TOKEN`; never commit or expose it.

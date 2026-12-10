@@ -109,3 +109,10 @@ Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/
 **Status:** Accepted; project and `production` dataset created, and local Studio schemas successfully deployed to the hosted Studio on 2026-12-04.
 **Decision:** Use Sanity project `f6fvrwi7` (`Harsh Personal Website`) in the owner's `HarshParashar1` organization, with dataset `production`. Treat the project ID as public configuration; never commit API tokens.
 **Reason:** This connects the existing Studio schemas and Astro static build to one owner-controlled content project while preserving the local fallback path. Hosted Studio: `https://harsh-personal-website.sanity.studio/`.
+
+
+### D-016 — Preserve month precision in work-history dates
+
+**Status:** Implemented in source; hosted Studio redeployment pending.
+**Decision:** Store Work Experience start and end values as `YYYY-MM` strings, not Sanity `date` fields.
+**Reason:** The verified source provides month-level dates only. Requiring full dates would force invented day values. Lexicographic month comparison is valid for the normalized `YYYY-MM` format.

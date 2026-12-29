@@ -1,6 +1,6 @@
 # Project context
 
-This file reflects repository and connected-service status verified through 2026-12-10. Repository code, Git history, Sanity dataset queries, webhook delivery logs, and GitHub Actions runs are authoritative for implementation status; unverified owner-reported details are labeled.
+This file reflects repository and connected-service status verified through 2026-12-29. Repository code, Git history, Sanity dataset queries, webhook delivery logs, and GitHub Actions runs are authoritative for implementation status; unverified owner-reported details are labeled.
 
 ## Purpose and design direction
 
@@ -80,11 +80,11 @@ The official `@sanity/astro` integration is conditionally enabled in `astro.conf
 
 The Sanity project **Harsh Personal Website** (`f6fvrwi7`) is in the owner's `HarshParashar1` organization, with the `production` dataset. The public project ID is configured as a non-secret default in Astro and Studio and is also present in both environment examples. The local Studio schema is authoritative and was deployed to [harsh-personal-website.sanity.studio](https://harsh-personal-website.sanity.studio/). The CLI deployment app ID is recorded at the top-level `deployment.appId` in `studio/sanity.cli.ts`. The Work Experience schema stores validated `YYYY-MM` strings for start/end months; the hosted schema was directly queried and confirmed after redeployment. The Studio browser initially showed stale date inputs until its site data was cleared.
 
-The published `production` dataset currently contains seven documents: fixed-ID `profile` and `siteSettings` documents, plus five `workExperience` records. The five records cover Knowmax (Product Manager and Product Designer), Hanyang University, Demeter Commerce Private Limited, and Montage — The Photography Club, IIT Guwahati. Work dates retain month precision. Optional full biography, footer description, and availability fields were intentionally left blank and were not overwritten.
+The published `production` dataset currently contains eleven documents: fixed-ID `profile` and `siteSettings` documents, five `workExperience` records, and four `photographyCollection` records. The photography collections are Places & Perspectives (`places-perspectives`), People & Moments (`people-moments`), The Living World (`the-living-world`), and Light & After Hours (`light-after-hours`). Each has a published cover image uploaded to Sanity and a concise editorial description. The four collections are ordered 0–3 and featured. They are editorial groupings, not separate Lightroom albums. The five records cover Knowmax (Product Manager and Product Designer), Hanyang University, Demeter Commerce Private Limited, and Montage — The Photography Club, IIT Guwahati. Work dates retain month precision. Optional full biography, footer description, and availability fields were intentionally left blank and were not overwritten.
 
 A Sanity webhook named **Trigger website rebuild** is enabled for the `production` dataset. It filters to `profile`, `siteSettings`, `photographyCollection`, `workExperience`, and `caseStudy`; create/update/delete events trigger it, while drafts and versions are excluded. It POSTs a `{ ref: main }` projection to the GitHub Actions `workflow_dispatch` endpoint. Its Authorization token is stored only in Sanity's webhook configuration and must never be copied into repository files or chat. A real publish test returned HTTP 204 and triggered workflow run [48630774075](https://github.com/HarshParashar1/HarshParashar1.github.io/actions/runs/48630774075), which completed successfully. Published Sanity edits now automatically request a new static Astro build and GitHub Pages deployment.
 
-The documented editing sequence is to create the fixed-ID Profile and Site Settings documents first, then add optional photography, experience, and case-study documents. This sequence is guidance from the README; actual documents have not been confirmed in a Sanity dataset.
+The published dataset has been queried and verified. The four photography collection documents and their image assets resolve correctly. Profile, Site Settings, five Work Experience records, and four Photography Collection records are published.
 
 Environment variables currently documented:
 
@@ -99,9 +99,9 @@ The public dataset must permit published reads for the current token-free build 
 
 ### Lightroom
 
-The single owner-supplied main Lightroom album is the temporary archive entry. Its shared URL is `https://adobe.ly/3XO4Dnh`; the existing embed share ID is `544f7b17465c49ecb4153c69976f38b3`. Until the owner organizes named collections, the Photography page shows one temporary “Main Lightroom album” card using an existing local photograph as its cover. This card is a fallback presentation, not a claim that a formal collection taxonomy has been decided.
+The owner has one shared Lightroom archive: `https://adobe.ly/3XO4Dnh`, with existing embed share ID `544f7b17465c49ecb4153c69976f38b3`. The Photography page now presents four editorial collections: Places & Perspectives, People & Moments, The Living World, and Light & After Hours. Their cover images are stored in Sanity. These are website groupings only; all photography remains in the one shared Lightroom archive. The four cards do not imply four separate Lightroom albums.
 
-Adobe Lightroom remains the photography archive/source of truth. The current shared album and embed URLs are stored in `src/data/lightroom.ts`; collection schemas allow future collection-specific album/embed links. The slideshow remains isolated from the local-photo viewer. The handover reports the iframe was seen as black and that an HTTP 200 check was performed, but current source alone cannot verify the remote slideshow renders. Treat actual browser rendering as unresolved; retain the direct Lightroom link fallback and do not claim the embed is verified from an HTTP status alone.
+Adobe Lightroom remains the photography archive/source of truth. The current shared album and embed URLs are stored in `src/data/lightroom.ts`; collection schemas allow future collection-specific album/embed links. The slideshow remains isolated from the local-photo viewer. The owner-provided browser screenshot from 2026-12-29 shows the embedded slideshow area rendering as a blank dark rectangle. The direct album link is present and remains the fallback. Adobe's current Lightroom help documents an official embed-code option in the Share & Invite panel; the existing manually constructed iframe URL has not yet been compared with the current owner-generated embed code. Treat iframe rendering as unresolved until visually verified in a real browser. Do not infer success from HTTP status alone.
 
 ### GitHub Pages, Netlify and domain
 
@@ -111,7 +111,7 @@ GitHub Pages is the verified production deployment target. The repository uses `
 
 ## Current repository and Git status
 
-At the latest inspection for this handover, the working tree contains uncommitted CMS-related changes across package/configuration files, routes, shared components, `src/lib/`, `studio/`, environment examples, and `netlify.toml`. Existing uncommitted work must be reviewed and preserved before implementation or commits. The four documentation files are also being updated in this task. Check `git status` again before future work; this snapshot is not a guarantee of later state.
+The repository main branch includes the Sanity project integration, hosted Studio configuration, webhook automation, four photography collection documents (in the live dataset), and the local CMS-fetch fix merged in PR #11 (`779e2492d08e97ff4fa34b5232bf61311f62821d`). The owner's local working-tree state is not observable through GitHub; always run `git status` locally before changing files and preserve any uncommitted work.
 
 Verified recent Git history appears in `CHANGELOG.md`. In particular, `106281a` is the verified “Initial editorial homepage” commit; `0f730a5` is “Checkpoint confirmed contact links.”
 
@@ -119,15 +119,14 @@ Verified recent Git history appears in `CHANGELOG.md`. In particular, `106281a` 
 
 **Implemented in code:** four primary Astro routes plus generated case-study detail routes; editorial design and responsive CSS; local photography and fullscreen viewer; Lightroom iframe plus direct fallback; Astro transitions and lightweight interaction system; Sanity Studio schemas/configuration; Astro Sanity integration/accessors and local fallbacks; GitHub Pages build/deployment workflow.
 
-**Verified:** Sanity project and `production` dataset; hosted Studio and deployed schemas; seven published CMS documents (Profile, Site Settings, five Work Experience records); successful Sanity webhook delivery; webhook-triggered GitHub Actions build and Pages deployment. **Still to verify or complete:** production visual QA of all routes and responsive states; Lightroom iframe rendering in a real browser; custom-domain/DNS status; photography collection curation; public, shareable case-study content. Netlify remains optional/inactive.
+**Verified:** Sanity project and `production` dataset; hosted Studio and deployed schemas; eleven published CMS documents (Profile, Site Settings, five Work Experience records, four Photography Collections); four published collection cover assets; successful Sanity webhook delivery; webhook-triggered GitHub Actions build and Pages deployment; local CMS fetch fix merged and deployed in PR #11. The owner confirmed the four collections appear in local development after pulling `main`. **Still to verify or complete:** production visual QA of all routes and responsive states; Lightroom iframe rendering in a real browser; custom-domain/DNS status; public, shareable case-study content. Netlify remains optional/inactive.
 
 Next incremental milestones:
 
-1. Run live browser QA across Home, Photography, About, and Work at desktop and mobile widths; check the published Work timeline and navigation/viewer interactions.
-2. Verify Lightroom slideshow rendering in the live site, retaining the direct album link fallback.
+1. Resolve and visually verify the Lightroom embed using the current owner-generated embed code; keep the single shared album and direct-link fallback.
+2. Run live browser QA across Home, Photography, About, and Work at desktop and mobile widths; check the published Work timeline and navigation/viewer interactions.
 3. Verify `harshparashar.com` registrar, DNS, and custom-domain connection before changing domain settings.
-4. Add named Photography collections when the owner has organized them; retain Lightroom as the archive.
-5. Add only public, verified case-study details when the owner is ready.
+4. Add only public, verified case-study details when the owner supplies them. Do not invent projects, outcomes, or metrics.
 
 The owner has said that additional work details can be supplied later; do not make up employer, dates, qualifications, achievements, projects, or responsibilities.
 
@@ -137,3 +136,12 @@ The owner has said that additional work details can be supplied later; do not ma
 The owner's logged-in LinkedIn profile was read through the connected browser on 2026-12-04. The public-site copy and local fallback now use the preferred title **Product Manager** (not the internal LinkedIn title wording). Verified experience includes Knowmax (Product Manager, Jul 2026–present; Product Designer, Jul 2024–Jul 2026), Hanyang University (Research Intern, May–Jul 2023), Demeter Commerce Private Limited (Design Intern, Mar–May 2023), and Montage — The Photography Club, IIT Guwahati (Head of Design, May 2022–Apr 2023). Month-level dates are retained because the profile does not provide exact days. The current Product Manager description is based on the profile's stated work across product strategy/roadmap, AI capabilities, third-party integrations, enterprise migrations, and cross-functional delivery. The local work-history fallback is in `src/data/work.ts`; published Sanity experience takes precedence when documents exist. No case studies or measurable outcomes have been invented.
 
 The About fallback now reflects the verified design-to-product path, Knowmax context, and photography practice. LinkedIn remains a source for profile facts, not a reason to reproduce the entire résumé verbatim.
+
+
+## 2026-12-29 — Photography collections and local Sanity fetch
+
+Four editorial Photography collections were created and published in Sanity with original cover images: Places & Perspectives, People & Moments, The Living World, and Light & After Hours. The website continues to use one shared Lightroom album as the complete archive; collection cards are editorial groupings and do not represent separate Lightroom albums. The Sanity publish webhook triggered the GitHub Pages deployment successfully.
+
+The owner found that local Astro development still displayed the temporary single-album fallback. `fetchPublished` in `src/lib/cms.ts` had an unnecessary `PUBLIC_SANITY_PROJECT_ID` guard even though `astro.config.mjs` already configures the Sanity client with the project default. PR #11 removed that guard. The Astro build and GitHub Pages deployment both passed; the owner confirmed all four collections appeared locally after pulling `main` and restarting Astro.
+
+The Lightroom iframe remains a known unresolved issue: the owner's latest browser screenshot showed a blank dark embed area. Adobe's current help describes copying an official embed code from Share & Invite. The next task is to compare that current embed code with the existing manually constructed URL and verify actual browser rendering.

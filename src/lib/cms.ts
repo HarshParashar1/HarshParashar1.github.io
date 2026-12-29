@@ -89,7 +89,6 @@ export interface CmsCaseStudy {
 }
 
 async function fetchPublished<T>(query: string): Promise<T | null> {
-	if (!import.meta.env.PUBLIC_SANITY_PROJECT_ID) return null;
 	try {
 		return await sanityClient.fetch<T | null>(query, {}, { perspective: 'published' });
 	} catch (error) {
@@ -140,7 +139,7 @@ export async function getPhotographyCollections(): Promise<CmsPhotographyCollect
 	const publishedCollections = await fetchPublished<CmsPhotographyCollection[]>(PHOTOGRAPHY_COLLECTIONS_QUERY);
 	if (publishedCollections?.length) return publishedCollections;
 
-	// Temporary single-album presentation until the owner organizes named collections in Sanity.
+	// Keep a local fallback only when the published Sanity collection query returns no documents.
 	return [{
 		title: 'Main Lightroom album',
 		description: 'The current shared photography archive. More considered collections will be added later.',

@@ -38,4 +38,4 @@ Astro guides: [routing](https://docs.astro.build/en/guides/routing/), [component
 - Deployment workflow: `.github/workflows/deploy-pages.yml`; build/PR validation: `.github/workflows/site-build.yml`.
 - Keep `netlify.toml` as optional/inactive configuration unless the owner explicitly changes hosting.
 - Never commit local `.env` files, Sanity tokens, or credentials. Public Astro builds use `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET`; any private-dataset token must be a server/build-only GitHub Actions secret, never a `PUBLIC_` variable.
-- After publishing Sanity content, a new Pages build/deployment is required until a webhook is configured.
+- A Sanity webhook is configured for published Profile, Site Settings, Photography Collection, Work Experience, and Case Study changes. It dispatches the GitHub Pages deployment workflow on `main`; verify delivery and workflow completion after publishing.

@@ -36,7 +36,7 @@ Decision IDs are stable. The previous version had no IDs; this version assigns I
 
 ### D-006 — Separate Sanity Studio and Astro content client
 
-**Status:** Accepted; implementation scaffolding exists, live project connection unverified.
+**Status:** Accepted; hosted Studio, project connection, published documents, and build integration verified.
 **Decision:** Keep Sanity Studio separately hosted in `studio/`; use the official Astro integration/client to read content during static generation. Do not embed Studio in the website.
 **Reason:** CMS editing stays separate from the public site's presentation and runtime.
 
@@ -84,13 +84,13 @@ Decision IDs are stable. The previous version had no IDs; this version assigns I
 
 ## Proposals — not yet approved
 
-### P-001 — Populate Sanity incrementally
+### P-001 — Add public case-study content when ready
 
-Start with Profile and Site Settings, then add photography collections and work experience when actual content is ready; publish case studies only when details are verified and shareable. Compare each stage with the local fallback output.
+Publish case studies only when project details are verified and shareable; do not invent case studies, outcomes, or metrics. Compare each stage with the local fallback output.
 
-### P-002 — Add build-trigger automation later
+### P-002 — Resolve the Lightroom embed
 
-Consider a Sanity webhook or Netlify build hook only after the manual Studio-to-static-build workflow works and the owner approves the external configuration. No webhook or automatic publishing is currently configured.
+Compare the current iframe URL with the owner-generated embed code available in Lightroom's Share & Invite panel. Verify the result in a real browser and retain the direct album link as a fallback.
 
 ### P-003 — Confirm external hosting and domain state
 
@@ -123,3 +123,10 @@ Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/
 **Status:** Implemented and delivery-tested on 2026-12-10.
 **Decision:** Use a Sanity webhook to dispatch the existing GitHub Actions Pages deployment workflow after relevant published content changes. Limit events to the website's configured content types, exclude drafts and document versions, and send { ref: main } as the dispatch payload.
 **Reason:** The Astro site is statically generated and reads published Sanity content at build time. A successful webhook delivery (HTTP 204) triggered GitHub Actions workflow run 48630774075, which completed successfully. Authentication is held in the Sanity webhook configuration, not in repository source.
+
+
+### D-018 — Photography collections are editorial groupings over one Lightroom archive
+
+**Status:** Accepted; four collections published and visible in local development and production build.
+**Decision:** Present four curated categories on the Photography page: Places & Perspectives, People & Moments, The Living World, and Light & After Hours. Keep one shared Lightroom album as the complete archive. Do not assign the same Lightroom URL to each category or imply that each collection is a separate Lightroom album.
+**Reason:** The website's collections provide an editorial way to browse the owner's photography while Lightroom remains the single source-of-truth archive. Each category has its own cover image and description in Sanity.

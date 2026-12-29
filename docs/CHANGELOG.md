@@ -145,3 +145,24 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Configured the Sanity webhook Trigger website rebuild for published website content changes. It sends a POST to the GitHub Actions workflow_dispatch endpoint with projection { ref: main }; drafts and versions are excluded.
 - Verified webhook delivery returned HTTP 204 and triggered GitHub Pages workflow run 48630774075, which completed successfully.
 - Verified the corresponding static build and GitHub Pages deployment succeeded.
+
+
+## 2026-12-29 — Sanity photography collections published
+
+- Published four editorial collections in the Sanity `production` dataset: Places & Perspectives, People & Moments, The Living World, and Light & After Hours.
+- Uploaded and assigned the four original cover photographs to the corresponding collection documents.
+- Kept the single Lightroom shared album as the complete archive; the collection cards are editorial groupings, not separate Lightroom albums.
+- Verified all four published documents and their cover asset URLs resolve from Sanity.
+- The existing Sanity webhook triggered GitHub Pages deployment run `52577873320`, which completed successfully.
+
+## 2026-12-29 — Fix local Sanity collection fetching
+
+- Removed the redundant `PUBLIC_SANITY_PROJECT_ID` guard from `fetchPublished` in `src/lib/cms.ts`. The Astro config already supplies the Sanity project ID, so the guard incorrectly forced local development to render fallback content when the environment variable was absent.
+- Merged as PR #11, commit `779e2492d08e97ff4fa34b5232bf61311f62821d`.
+- Astro build run `52584366031` and GitHub Pages deployment run `52584365865` both completed successfully.
+- Owner confirmed the four collections appeared in local development after pulling `main` and restarting Astro.
+
+## 2026-12-29 — Lightroom embed follow-up
+
+- The owner's latest Photography page screenshot shows the Lightroom iframe as a blank dark area. The direct album link remains available.
+- Current Adobe Lightroom help documents an official embed-code option in the Share & Invite panel. The existing manually constructed iframe URL has not yet been compared against the owner-generated embed code; browser rendering remains unresolved.

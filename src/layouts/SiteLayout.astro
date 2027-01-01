@@ -12,7 +12,7 @@ const {
 } = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL('/images/optimized/hero-sunset.webp', Astro.site);
-const googleAnalyticsId = import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID?.trim();
+const googleAnalyticsId = (import.meta.env.PUBLIC_GOOGLE_ANALYTICS_ID || 'G-8105TV42QY').trim();
 ---
 
 <!doctype html>

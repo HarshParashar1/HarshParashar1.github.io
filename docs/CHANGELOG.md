@@ -200,3 +200,11 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 **Status:** Implementation prepared; activation pending the owner's GA4 Measurement ID.
 **Decision:** Use Google Analytics 4 via Google's official `gtag.js` with the Measurement ID supplied at build time through `PUBLIC_GOOGLE_ANALYTICS_ID`. Keep the integration optional, add no third-party package, and explicitly track page views on Astro's `astro:page-load` event to cover client-side navigation.
 **Reason:** GA4 is the mainstream analytics standard and has broad reporting, documentation, and future familiarity. Keeping the ID in deployment configuration avoids hardcoding account-specific settings in source. Tracking remains off when the variable is empty.
+
+
+## 2027-01-01 — Activate existing GA4 property
+
+- Owner supplied Measurement ID `G-8105TV42QY`, already used by the domain's previous Adobe Portfolio website.
+- Set it as the default GA4 ID in the shared layout, retaining the optional `PUBLIC_GOOGLE_ANALYTICS_ID` override. The ID is public website configuration, not a secret.
+- New Astro website page views will feed the existing GA4 property, preserving its historical data. Use hostname reporting to distinguish visits by host where needed.
+- Production activation remains pending successful deployment and verification.

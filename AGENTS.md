@@ -39,3 +39,11 @@ Astro guides: [routing](https://docs.astro.build/en/guides/routing/), [component
 - Keep `netlify.toml` as optional/inactive configuration unless the owner explicitly changes hosting.
 - Never commit local `.env` files, Sanity tokens, or credentials. Public Astro builds use `PUBLIC_SANITY_PROJECT_ID` and `PUBLIC_SANITY_DATASET`; any private-dataset token must be a server/build-only GitHub Actions secret, never a `PUBLIC_` variable.
 - A Sanity webhook is configured for published Profile, Site Settings, Photography Collection, Work Experience, and Case Study changes. It dispatches the GitHub Pages deployment workflow on `main`; verify delivery and workflow completion after publishing.
+
+
+## Production verification discipline
+
+- Record the scope of visual verification precisely. Owner confirmation on one phone verifies that mobile path only; it does not establish desktop, all-route, accessibility, or cross-browser QA.
+- After changing the Lightroom iframe, preserve the shared album URL and direct album fallback. Confirm actual rendering in a browser; an HTTP success or successful static build is not proof that the third-party slideshow renders.
+- Before claiming a custom domain is connected, verify both the GitHub Pages custom-domain setting and the authoritative DNS records. Never change nameservers or web records without checking existing email and verification records first.
+- Do not create placeholder case studies. Wait for verified, shareable project details from the owner.

@@ -25,7 +25,7 @@ const timeline = experience.map((item) => ({
 		<section class="work-intro" id="work-top" aria-labelledby="work-title">
 			<div class="work-overline"><p class="eyebrow">Product work</p><p class="eyebrow">People <span>·</span> Problems <span>·</span> Products</p></div>
 			<h1 id="work-title">Make the<br /><em>right thing.</em></h1>
-			<div class="work-intro-foot"><p>I came to product through design. I still start the same way: find out what someone is trying to do, work out what is in the way, and decide what is worth building. Then I stay with it through design, development, training and release.</p><a href="#approach"><span>How I think about product</span><span aria-hidden="true">↓</span></a></div>
+			<div class="work-intro-foot"><p>I came to product through design. I still start the same way: find out what someone is trying to do, work out what is in the way, and decide what is worth building. Then I stay with it through design, development, training and release.</p><div class="work-intro-actions"><a href="#approach"><span>How I think about product</span><span aria-hidden="true">↓</span></a></div></div>
 		</section>
 
 		<section class="approach" id="approach" aria-labelledby="approach-title">
@@ -91,6 +91,7 @@ const timeline = experience.map((item) => ({
 	h1 em, h2 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.07em; }
 	.work-intro-foot { display: grid; grid-template-columns: minmax(260px, 1fr) auto; align-items: end; gap: 2rem; margin: clamp(3rem, 7vw, 7rem) 0 0 16%; padding-top: 1.1rem; border-top: 1px solid var(--line); }
 	.work-intro-foot > p { max-width: 39rem; margin: 0; color: #555750; font-size: .9rem; line-height: 1.8; }
+	.work-intro-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
 	.work-intro-foot a { display: inline-flex; align-items: center; gap: .8rem; font-size: .67rem; text-decoration: none; white-space: nowrap; }
 	.work-intro-foot a span:last-child { display: grid; width: 2.2rem; height: 2.2rem; place-items: center; border: 1px solid var(--line); border-radius: 50%; transition: color .2s, background .2s, transform .2s; }
 	.work-intro-foot a:hover span:last-child { color: var(--paper); background: var(--ink); transform: translateY(3px); }
@@ -140,6 +141,7 @@ const timeline = experience.map((item) => ({
 	.short-project-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .6rem; letter-spacing: .04em; text-transform: uppercase; }
 	.education { display: grid; grid-template-columns: .8fr 1fr; gap: 12%; padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem); background: var(--paper); }
 	.education-heading h2 { margin-top: 2.5rem; }
+	.work-intro-foot .cv-link { margin-top: 0; }
 	.cv-link { display: inline-flex; align-items: center; gap: .65rem; width: fit-content; margin-top: 2rem; padding-bottom: .45rem; border-bottom: 1px solid var(--line); color: var(--ink); font-size: .68rem; text-decoration: none; transition: color .2s, border-color .2s; }
 	.cv-link span { color: var(--accent); }
 	.cv-link:hover { color: var(--accent); border-color: var(--accent); }

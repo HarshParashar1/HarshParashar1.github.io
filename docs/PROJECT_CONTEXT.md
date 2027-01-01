@@ -177,3 +177,10 @@ SEO foundations were added in PR #17 and merged as commit `9a4aa7a2100d19a791fd0
 Sanity remains at eleven published documents (Profile, Site Settings, five Work Experience, four Photography Collections) with zero published Case Studies in the latest verified query. No case-study placeholders should be created. Site Settings schema supports only `contactEmail`, `socialLinks`, `footerDescription`, and `availabilityMessage`; do not attempt to populate unsupported SEO/domain/Lightroom fields. Local fallback values remain in use for the two optional footer fields.
 
 Current next work: decide whether to add privacy-conscious analytics and which provider, then consider structured data only where factual details are grounded. Search Console submission requires the owner's Google account action. Public case-study content still depends on verified, shareable details supplied by the owner.
+
+
+## 2027-01-01 — Google Analytics 4 integration
+
+- Added optional GA4 support to the shared layout using Google's official `gtag.js`, with no additional npm dependency.
+- GA4 loads only when `PUBLIC_GOOGLE_ANALYTICS_ID` is configured. Automatic page-view sending is disabled and page views are emitted on Astro's `astro:page-load` event so client-side route transitions are measured.
+- Added the empty variable to `.env.example`. A real Measurement ID has not yet been supplied; production tracking remains disabled until the owner creates a GA4 web data stream and configures the GitHub Actions repository variable.

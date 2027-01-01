@@ -190,3 +190,10 @@ undefined
 **Status:** AI Simulator published; Smart Blocks overview added; Content Health deferred.
 **Decision:** Publish AI Simulator as a full case study and present Smart Blocks as a short Work-page project. Do not publish Content Health until the owner confirms it is live. Omit all bracketed metrics and placeholders from the draft dossier.
 **Reason:** Public case studies should reflect the actual release state and contain only verified, shareable details.
+
+
+### D-022 — Include school as personal history on About
+
+**Status:** Owner-confirmed; implementation in progress.
+**Decision:** Add St. Xavier School, Delhi, Science, and the owner's three supplied activities/roles to About. Omit attendance years.
+**Reason:** The owner values the school's influence and wants it represented as part of their personal story, not only as a résumé credential.

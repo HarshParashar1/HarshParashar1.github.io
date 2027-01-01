@@ -156,3 +156,13 @@ A fresh published Sanity query on 2027-01-01 returned eleven documents: Profile,
 The repository root has no `CNAME` file. The GitHub Pages custom-domain configuration could not be read through the available repository connector, and the public registrar/DNS state has not been authoritatively established. The status of `harshparashar.com` therefore remains unverified. Do not change DNS, nameservers, email records, or billing until the active registrar and authoritative DNS provider are confirmed in the owner's account.
 
 Current status: production deployment and mobile Lightroom rendering verified; published CMS content verified; desktop/full-site QA, custom-domain connection, and public case-study content remain open. The case-study content item is intentionally waiting on owner-supplied, shareable facts rather than a technical blocker.
+
+
+## 2027-01-01 — Custom domain and Pages recovery
+
+- Added root `CNAME` for `harshparashar.com` in PR #15 (`ffdec875526be646a099f9368beb6de4afa6ebd6`). GitHub Pages custom-domain setting was also configured manually by the owner.
+- Owner configured the four GitHub Pages apex A records and `www` CNAME in Squarespace DNS, preserving existing domain-connect and Google verification records.
+- GitHub Pages reported successful DNS validation and subsequently enabled Enforce HTTPS.
+- Initial deployment workflow run `53128520828` reported success, but all site URLs still served GitHub's 404. The published Pages artifact was inspected and contained root `index.html` and expected route/assets.
+- Reran the deployment job (workflow run `53128520828`, attempt 2). It completed successfully; owner confirmed `https://harshparashar.com` then served the site and the alternate URLs redirected to the apex.
+- Owner confirmed desktop and mobile QA. Custom-domain migration is operational; no further DNS changes are required for this incident.

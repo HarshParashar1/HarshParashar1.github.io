@@ -175,3 +175,10 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Owner confirmed the live site and Lightroom slideshow render on a phone. This verifies the mobile production path; desktop and complete route-by-route visual QA remain outstanding.
 - Re-queried the published Sanity dataset: eleven documents (Profile, Site Settings, five Work Experience, four Photography Collections); zero published Case Study documents. Profile title is Product Manager.
 - Custom-domain status remains unverified. No root `CNAME` file is present in the repository, and GitHub Pages settings / authoritative DNS were not available for inspection. No DNS changes were made.
+
+
+### D-019 — GitHub Pages custom domain and recovery
+
+**Status:** Implemented and owner-verified on 2027-01-01.
+**Decision:** Serve the Astro site from `https://harshparashar.com` using GitHub Pages with GitHub Actions as the deployment source. Keep the root `CNAME` file and the custom-domain setting in repository Pages settings. Apex DNS uses GitHub Pages A records; `www` uses a CNAME to `HarshParashar1.github.io`.
+**Reason:** The owner selected the custom domain for the personal website. GitHub DNS validation and HTTPS provisioning completed. When a successful workflow deployment initially left Pages serving a 404, rerunning the deployment job restored service. The owner confirmed the production domain loaded and alternate URLs redirected to the apex. Do not change DNS as a response to that resolved incident.

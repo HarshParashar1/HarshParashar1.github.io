@@ -137,3 +137,4 @@ Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/
 **Status:** Implemented and owner-verified on mobile production on 2027-01-01.
 **Decision:** Keep the existing Lightroom share URL and use Adobe's supplied `.lr_embed` positioning wrapper for the iframe. Preserve the direct album link as a fallback.
 **Reason:** The owner confirmed the live mobile page and slideshow render after PR #13 was merged and deployed. Desktop regression remains part of outstanding visual QA.
+undefined

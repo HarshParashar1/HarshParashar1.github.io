@@ -184,3 +184,8 @@ Current next work: decide whether to add privacy-conscious analytics and which p
 - Added optional GA4 support to the shared layout using Google's official `gtag.js`, with no additional npm dependency.
 - GA4 loads only when `PUBLIC_GOOGLE_ANALYTICS_ID` is configured. Automatic page-view sending is disabled and page views are emitted on Astro's `astro:page-load` event so client-side route transitions are measured.
 - Added the empty variable to `.env.example`. A real Measurement ID has not yet been supplied; production tracking remains disabled until the owner creates a GA4 web data stream and configures the GitHub Actions repository variable.
+
+
+## GA4 activation — 2027-01-01
+
+The owner supplied the existing Google Analytics 4 Measurement ID `G-8105TV42QY`, previously used with the domain's Adobe Portfolio site. The shared layout now uses this ID as its default while still allowing `PUBLIC_GOOGLE_ANALYTICS_ID` to override it at build time. Because a GA4 Measurement ID is public client-side configuration (not an authentication secret), it is safe to appear in the generated page source. New website page views will be recorded in the same GA4 property/data stream, alongside historical data already held there. Use the Hostname dimension to distinguish traffic by host if reports include other hostnames. Production activation is pending this commit's deployment and live verification.

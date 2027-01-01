@@ -7,6 +7,7 @@ import { getProfile, getSiteSettings } from '../lib/cms';
 
 const profile = await getProfile();
 const settings = await getSiteSettings(profile);
+const socialIcon = (label: string) => label.toLowerCase().includes('instagram') ? 'instagram' : label.toLowerCase().includes('linkedin') ? 'linkedin' : label.toLowerCase().includes('behance') ? 'behance' : null;
 ---
 
 <SiteLayout
@@ -64,7 +65,9 @@ const settings = await getSiteSettings(profile);
 		<section class="about-contact" id="contact" aria-labelledby="contact-title">
 			<p class="eyebrow">05 / Say hello</p>
 			<div class="contact-row" data-reveal><h2 id="contact-title">A good conversation<br /><em>can start anywhere.</em></h2><div class="contact-details"><p>I’m glad to hear from people thinking about products, photography, or the things in between.</p>{settings.contactEmail && <div class="contact-email"><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail} <span aria-hidden="true">↗</span></a></div>}</div></div>
-			<div class="profile-links" aria-label="Social profiles">{settings.socialLinks.filter((link) => link.url).map((link) => <a href={link.url} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}</div>
+			<div class="profile-links" aria-label="Social profiles">{settings.socialLinks.filter((link) => link.url).map((link) => <a href={link.url} aria-label={link.label} title={link.label} target="_blank" rel="noreferrer">{socialIcon(link.label) === 'instagram' && <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.1" /><circle cx="12" cy="12" r="4.1" /><circle cx="17.8" cy="6.5" r="1" /></svg>}
+{socialIcon(link.label) === 'linkedin' && <svg class="social-icon linkedin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.6H2.4V21h2.8V8.6ZM3.8 2.5a1.65 1.65 0 1 0 0 3.3 1.65 1.65 0 0 0 0-3.3ZM21.6 13.9c0-3.7-2-5.5-4.7-5.5-2.2 0-3.2 1.2-3.7 2V8.6h-2.8V21h2.8v-6.2c0-1.6.3-3.2 2.3-3.2s2 1.9 2 3.3V21h2.8l1.3-7.1Z" /></svg>}
+{socialIcon(link.label) === 'behance' && <svg class="social-icon behance-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7.1c3 0 4.8 1.3 4.8 3.7 0 1.5-.8 2.5-2 3 1.8.4 2.9 1.7 2.9 3.7 0 3-2.3 4.6-5.5 4.6H3V5Zm3 2.5v3.2h3.6c1.4 0 2.2-.5 2.2-1.6s-.8-1.6-2.2-1.6H6Zm0 5.6v4.3h4c1.6 0 2.6-.7 2.6-2.1s-1-2.2-2.6-2.2H6Zm10.4-7.3h5.7v1.8h-5.7V5.8Zm6.1 10.1h-6.4c.2 1.5 1.1 2.3 2.4 2.3 1 0 1.7-.4 2-1.1h1.9c-.5 2-2 3.1-4.1 3.1-2.8 0-4.5-1.9-4.5-4.8s1.8-4.8 4.5-4.8 4.3 1.9 4.3 4.6c0 .2 0 .5-.1.7Zm-6.4-1.7h4.3c-.2-1.2-.9-1.9-2.1-1.9s-2 .7-2.2 1.9Z" /></svg>}<span>{link.label}</span><span aria-hidden="true">↗</span></a>)}</div>
 		</section>
 	</main>
 	<SiteFooter currentPage="about" settings={settings} />
@@ -129,7 +132,10 @@ const settings = await getSiteSettings(profile);
 	.contact-details > p { color: #b6b7af; }
 	.contact-email a, .contact-email > span { display: inline-flex; gap: .6rem; align-items: center; padding-bottom: .3rem; border-bottom: 1px solid rgba(233,231,225,.5); color: var(--paper); font-family: var(--serif); font-size: 1.2rem; text-decoration: none; }
 	.profile-links { display: flex; gap: 1.5rem; padding-top: 1rem; border-top: 1px solid rgba(233,231,225,.22); }
-	.profile-links a, .profile-links > span { display: flex; gap: .35rem; align-items: baseline; color: #c0c1ba; font-size: .65rem; text-decoration: none; }
+	.profile-links a, .profile-links > span { display: flex; gap: .45rem; align-items: center; color: #c0c1ba; font-size: .65rem; text-decoration: none; }
+	.social-icon { width: 17px; height: 17px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+	.linkedin-icon, .behance-icon { fill: currentColor; stroke: none; }
+	.profile-links a:hover { color: var(--paper); }
 	.profile-links > span { flex-direction: column; }
 	@media (max-width: 850px) {
 		.about-intro, .section-paper, .journey, .about-contact { padding-right: 6vw; padding-left: 6vw; }

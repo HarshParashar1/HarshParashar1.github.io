@@ -12,6 +12,7 @@ const sanityConfigured = Boolean(projectId);
 
 // https://astro.build/config
 export default defineConfig({
+	site: 'https://harshparashar.com',
 	output: 'static',
 	integrations: sanityConfigured
 		? [sanity({ projectId, dataset, apiVersion: '2026-03-01', useCdn: false })]

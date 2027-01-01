@@ -214,3 +214,6 @@ The homepage “A little more about me” CTA must navigate to /about/, not the 
 
 
 The first public case-study content from the dossier is AI Simulator. It is published in Sanity and generates /work/ai-simulator/. The short Smart Blocks project is presented on the Work overview only, with no separate detail route. Content Health remains unpublished until the owner confirms the feature is live. The homepage CTA, social icons, Behance link, and migration-claim correction are included in the current feature branch pending CI and merge.
+
+
+The About page now includes St. Xavier School, Delhi (Science) and the following owner-confirmed activities: Vice President, Abacus Club (Computer Science); Associate Editor, Xavier Times Magazine; Student Council Prefect. Do not show attendance years. This entry is personal history and should sit separately from the IIT Guwahati degree on Work.

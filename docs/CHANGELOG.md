@@ -238,3 +238,12 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 
 - Added St. Xavier School, Delhi to About with the Science stream and three verified school activities/leadership roles.
 - Omitted attendance years at the owner's request.
+
+
+## 2027-01-02 — Publish second case study and complete work-page content pass
+
+- Published Content Health in Sanity after the owner confirmed it is going live in January 2027. Its page identifies the release as planned rather than implying it has already shipped.
+- Reordered AI Simulator to second position in Sanity, placing Content Health first.
+- Added dossier-backed role/scope/status facts and original CSS-built illustrative product concepts to both case-study pages. Visuals use invented sample content and are labelled Illustrative.
+- Removed the unsupported enterprise client migrations claim from the local About fallback and corrected the About page article to “a Product Manager”.
+- Corrected Work-page section numbering. No unverified adoption, performance, or customer metrics were added.

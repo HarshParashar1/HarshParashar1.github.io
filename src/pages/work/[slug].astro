@@ -34,10 +34,14 @@ const year = study.projectDate?.slice(0, 4);
       <p class="case-study-summary">{study.shortDescription}</p>
     </header>
 
+    {study.slug.current === "content-health" && <div class="case-study-facts"><p><span>Role</span>Product Manager and sole designer</p><p><span>Scope</span>Research, product definition, design, delivery with engineering</p><p><span>Status</span>Planned release · January 2027</p></div>}
+    {study.slug.current === "ai-simulator" && <div class="case-study-facts"><p><span>Role</span>Sole designer, then Product Manager</p><p><span>Scope</span>Competitor research, end-to-end design, delivery, training and demos</p><p><span>Status</span>Live · Customer pilots under way</p></div>}
     {study.coverImageUrl && <figure class="case-study-cover">
       <img src={study.coverImageUrl} alt={study.coverImageAlt || ''} fetchpriority="high" />
     </figure>}
 
+    {study.slug.current === "content-health" && <section class="illustrative" aria-label="Illustrative Content Health product concepts"><p class="eyebrow">Illustrative product concepts</p><div class="illustrative-grid"><article class="mock-panel"><div class="mock-top"><strong>Content Health</strong><span>Knowledge overview</span></div><div class="mock-score"><b>72</b><span>Content health score</span></div><div class="mock-finding"><i></i><div><b>Conflicting answers</b><small>Two articles disagree on return eligibility</small></div><em>Assign</em></div><div class="mock-finding"><i></i><div><b>Outdated information</b><small>Policy content needs review</small></div><em>Snooze</em></div><div class="mock-finding"><i></i><div><b>Possible duplicate</b><small>Similar guidance in two articles</small></div><em>Resolve</em></div></article><article class="mock-panel"><div class="mock-top"><strong>Answer comparison</strong><span>Illustrative sample</span></div><div class="mock-compare"><div><small>ARTICLE A</small><p>Returns are accepted within 30 days.</p></div><div><small>ARTICLE B</small><p>Returns are accepted within 14 days.</p></div></div><div class="mock-callout">Contradiction detected <span>Review source content</span></div></article></div></section>}
+    {study.slug.current === "ai-simulator" && <section class="illustrative" aria-label="Illustrative AI Simulator product concepts"><p class="eyebrow">Illustrative product concepts</p><div class="illustrative-grid"><article class="mock-panel"><div class="mock-top"><strong>Practice session</strong><span>Returns scenario</span></div><div class="mock-chat"><p class="customer">CUSTOMER <span>I received the wrong item. What can I do?</span></p><p class="agent">YOU <span>I can help with that. Let me check the returns guidance first.</span></p><p class="customer">CUSTOMER <span>Do I need the original packaging?</span></p></div><div class="mock-knowledge"><b>Knowledge panel</b><span>Returns and exchanges</span><span>Eligibility · Packaging · Next steps</span></div></article><article class="mock-panel"><div class="mock-top"><strong>Session debrief</strong><span>Illustrative sample</span></div><div class="mock-result"><b>PASS</b><span>Ready for the next practice</span></div><div class="mock-criteria"><p><span>Accuracy</span><b>Met</b></p><p><span>Empathy</span><b>Met</b></p><p><span>Process</span><b>Review</b></p></div><div class="mock-callout">Coaching note <span>Confirm the packaging requirement before closing.</span></div></article></div></section>}
     <section class="case-study-body" aria-label="Case study details">
       {study.detailedContent?.length
         ? <CaseStudyContent blocks={study.detailedContent} />
@@ -63,6 +67,39 @@ const year = study.projectDate?.slice(0, 4);
   .case-study-summary { max-width: 43rem; margin: 0 0 0 14%; color: #555750; font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 1.7; }
   .case-study-cover { margin: 0 clamp(1.4rem, 8vw, 8.5rem); background: #dedcd5; }
   .case-study-cover img { display: block; width: 100%; max-height: 760px; object-fit: cover; }
+  .case-study-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 clamp(1.4rem, 8vw, 8.5rem) 2rem; padding: 1.2rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .case-study-facts p { margin: 0; color: #555750; font-size: .72rem; line-height: 1.6; }
+  .case-study-facts span { display: block; margin-bottom: .45rem; color: var(--muted); font-size: .55rem; letter-spacing: .1em; text-transform: uppercase; }
+  .illustrative { margin: 0 clamp(1.4rem, 8vw, 8.5rem); padding: 2rem; background: #dedcd5; }
+  .illustrative > .eyebrow { margin-bottom: 1.2rem; }
+  .illustrative-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .mock-panel { min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); color: #292b27; background: #f7f6f2; border: 1px solid rgba(32,33,31,.12); }
+  .mock-top { display: flex; justify-content: space-between; gap: .5rem; padding-bottom: .9rem; border-bottom: 1px solid #d9d7d0; font-size: .68rem; }
+  .mock-top span, .mock-finding small, .mock-knowledge span, .mock-result span { color: #777970; font-size: .58rem; }
+  .mock-score { display: flex; align-items: baseline; gap: .65rem; padding: 1.2rem 0; }
+  .mock-score b { font-family: var(--serif); font-size: 3rem; font-weight: 400; }
+  .mock-score span { color: #777970; font-size: .65rem; }
+  .mock-finding { display: grid; grid-template-columns: .4rem 1fr auto; align-items: center; gap: .7rem; padding: .8rem 0; border-top: 1px solid #e4e2dc; }
+  .mock-finding i { width: .35rem; height: .35rem; border-radius: 50%; background: #b34b35; }
+  .mock-finding b, .mock-finding em { display: block; font-size: .62rem; font-style: normal; }
+  .mock-finding small { display: block; margin-top: .2rem; }
+  .mock-finding em { color: #8d4b39; }
+  .mock-compare { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; padding: 1.5rem 0; }
+  .mock-compare > div { padding: .8rem; background: #eeede8; }
+  .mock-compare small { color: #777970; font-size: .52rem; letter-spacing: .08em; }
+  .mock-compare p { margin: .8rem 0 0; color: #383a35; font-size: .72rem; line-height: 1.6; }
+  .mock-callout { padding: .8rem; color: #8d4b39; background: #f1e7e1; font-size: .62rem; }
+  .mock-callout span { display: block; margin-top: .25rem; color: #555750; }
+  .mock-chat { display: grid; gap: .8rem; padding: 1rem 0; }
+  .mock-chat p { max-width: 90%; margin: 0; padding: .7rem; color: #383a35; background: #eeede8; font-size: .62rem; }
+  .mock-chat .agent { justify-self: end; background: #e5ebe4; }
+  .mock-chat span { display: block; margin-top: .35rem; line-height: 1.5; }
+  .mock-chat .customer span::before, .mock-chat .agent span::before { content: ""; }
+  .mock-knowledge { display: grid; gap: .4rem; padding: .8rem; border: 1px solid #d9d7d0; font-size: .62rem; }
+  .mock-result { display: flex; align-items: center; gap: .8rem; padding: 1.3rem 0; }
+  .mock-result b { padding: .45rem .7rem; color: #315b43; background: #e3eee5; font-size: .7rem; }
+  .mock-criteria p { display: flex; justify-content: space-between; margin: 0; padding: .6rem 0; border-top: 1px solid #e4e2dc; font-size: .65rem; }
+  .mock-criteria b { font-weight: 500; }
   .case-study-body { max-width: 760px; margin: 0 auto; padding: clamp(4rem, 8vw, 8rem) 1.4rem; }
   .empty-content { color: var(--muted); font-family: var(--serif); font-size: 1.2rem; font-style: italic; }
   .case-study-end { display: flex; justify-content: space-between; align-items: center; gap: 2rem; padding: 1.5rem clamp(1.4rem, 8vw, 8.5rem) 4rem; border-top: 1px solid var(--line); }
@@ -70,6 +107,9 @@ const year = study.projectDate?.slice(0, 4);
   .case-study-end a span { margin-left: .5rem; color: var(--accent); }
   @media (max-width: 600px) {
     .case-study-intro { padding: 7.5rem 1.25rem 3rem; }
+    .case-study-facts { grid-template-columns: 1fr; gap: .8rem; margin-right: 1.25rem; margin-left: 1.25rem; }
+    .illustrative { margin: 0 1.25rem; padding: 1rem; }
+    .illustrative-grid { grid-template-columns: 1fr; }
     .back-link { margin-bottom: 4rem; }
     .case-study-meta { align-items: start; }
     .case-study-meta .eyebrow:last-child { text-align: right; }

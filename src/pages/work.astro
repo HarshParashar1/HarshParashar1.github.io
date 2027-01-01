@@ -70,11 +70,11 @@ const timeline = experience.map((item) => ({
 			</div>
 		</section>
 		{(timeline.length > 0 || professionalMilestones.length > 0) && <section class="milestones" aria-labelledby="milestones-title">
-			<div class="milestones-heading"><p class="eyebrow">04 / Milestones</p><h2 id="milestones-title">Along the <em>way.</em></h2></div>
+			<div class="milestones-heading"><p class="eyebrow">05 / Milestones</p><h2 id="milestones-title">Along the <em>way.</em></h2></div>
 			<ol>{timeline.length ? timeline.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>) : professionalMilestones.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>)}</ol>
 		</section>}
 		<section class="education" aria-labelledby="education-title">
-			<div class="education-heading"><p class="eyebrow">05 / Education</p><h2 id="education-title">Where it <em>began.</em></h2></div>
+			<div class="education-heading"><p class="eyebrow">06 / Education</p><h2 id="education-title">Where it <em>began.</em></h2></div>
 			<ol>{education.map((item) => <li><div><h3>{item.institution}</h3><p>{item.qualification}</p></div><time>{item.period}</time></li>)}</ol>
 		</section>
 	</main>

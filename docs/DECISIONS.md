@@ -170,3 +170,16 @@ undefined
 **Status:** Owner-provided award notice and official Wikimedia Commons results cross-checked; implementation in progress.
 **Decision:** Include the two national placements from Wiki Loves Monuments 2023 in India in the About page, linking the original Commons file pages and official winners page.
 **Reason:** This is a substantive, externally verifiable photography achievement and belongs with the owner's photography identity, not employment history.
+
+
+### D-019 — Use recognizable social marks with text labels
+
+**Status:** Owner-approved; implementation in progress.
+**Decision:** Show Instagram, LinkedIn, and Behance marks alongside readable platform labels in shared social areas. Behance remains a secondary archive link, not a primary navigation item.
+**Reason:** Recognizable marks improve scanning while labels preserve clarity and accessibility.
+
+### D-020 — Publish only verified education details
+
+**Status:** School entry pending owner confirmation.
+**Decision:** Add the owner's school to About only after receiving its exact name and attendance years (if the owner wants years shown).
+**Reason:** The owner values this part of their education; the site should represent it accurately rather than infer it.

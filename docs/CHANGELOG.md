@@ -193,3 +193,10 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Post-merge Site build run `53143078061` and GitHub Pages deployment run `53143078086` both completed successfully.
 - Public sitemap/robots response bodies and live page-source metadata were not independently inspected in this session because the available HTTP retrieval paths could not access those endpoints. Treat deployment as verified, endpoint contents as not yet independently verified.
 - Confirmed the production custom domain and desktop/mobile QA from the owner's earlier direct verification; no DNS changes were needed.
+
+
+### D-021 — Use Google Analytics 4 for website analytics
+
+**Status:** Implementation prepared; activation pending the owner's GA4 Measurement ID.
+**Decision:** Use Google Analytics 4 via Google's official `gtag.js` with the Measurement ID supplied at build time through `PUBLIC_GOOGLE_ANALYTICS_ID`. Keep the integration optional, add no third-party package, and explicitly track page views on Astro's `astro:page-load` event to cover client-side navigation.
+**Reason:** GA4 is the mainstream analytics standard and has broad reporting, documentation, and future familiarity. Keeping the ID in deployment configuration avoids hardcoding account-specific settings in source. Tracking remains off when the variable is empty.

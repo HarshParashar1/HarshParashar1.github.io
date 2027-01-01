@@ -65,3 +65,10 @@ Astro guides: [routing](https://docs.astro.build/en/guides/routing/), [component
 - `/sitemap.xml` is generated from the static public routes plus published Sanity case studies. Photography collections are presented on the single `/photography/` route; do not create fictitious per-collection URLs.
 - `/robots.txt` points crawlers to the production sitemap. Keep its sitemap URL aligned with the canonical domain.
 - A successful build/deployment does not by itself prove public endpoint contents. Verify production endpoints and page-source metadata before claiming they are live.
+
+
+## Analytics
+
+- Google Analytics 4 is optional and configured through the public build-time variable `PUBLIC_GOOGLE_ANALYTICS_ID` (format `G-XXXXXXXXXX`). Do not commit a real account identifier into `.env.example`; configure it as a GitHub Actions repository variable and in local `.env` only when the owner supplies it.
+- The shared layout loads Google's official `gtag.js` only when a valid Measurement ID is present. Page views are sent on Astro's `astro:page-load` event so client-side navigation is counted without duplicate automatic page views.
+- No Measurement ID is currently supplied, so tracking remains disabled until the owner creates/selects a GA4 web data stream and configures the ID.

@@ -266,3 +266,9 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Moved the existing “View complete CV” link from the Education section into the Work page hero, alongside the existing approach anchor.
 - Preserved the existing Google Drive destination and external-link security attributes.
 - Kept the Education section focused on education entries.
+
+
+## 2027-01-02 — Project tracker and favicon
+
+- Added a custom HP monogram SVG favicon using the site's existing charcoal, paper and terracotta palette.
+- Added `docs/PROJECT_TRACKER.md` as the version-controlled source of truth for tasks, blockers, decisions and deferred work. A companion Excel workbook is provided as an editable working copy; it does not auto-sync with GitHub.

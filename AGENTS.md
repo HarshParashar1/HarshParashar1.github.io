@@ -56,3 +56,12 @@ Astro guides: [routing](https://docs.astro.build/en/guides/routing/), [component
 - The owner confirmed the apex, `www`, and former `github.io` URLs resolve/redirect to the custom domain and the live site now loads.
 - After the initial Pages deployment reported success but served GitHub's 404 page, the deployment job was rerun (attempt 2) and completed successfully. The owner then confirmed the site was live. Do not repeat DNS changes for this resolved incident.
 - The owner confirmed desktop and mobile QA, including the Lightroom slideshow on mobile. Do not claim additional browser/accessibility testing beyond this scope.
+
+
+## SEO and canonical domain
+
+- The canonical production origin is `https://harshparashar.com`. Keep Astro's `site` setting aligned with this origin.
+- The shared `SiteLayout.astro` owns canonical, Open Graph, and Twitter metadata. Preserve page-specific titles/descriptions and use absolute URLs for canonical/social image values.
+- `/sitemap.xml` is generated from the static public routes plus published Sanity case studies. Photography collections are presented on the single `/photography/` route; do not create fictitious per-collection URLs.
+- `/robots.txt` points crawlers to the production sitemap. Keep its sitemap URL aligned with the canonical domain.
+- A successful build/deployment does not by itself prove public endpoint contents. Verify production endpoints and page-source metadata before claiming they are live.

@@ -183,3 +183,10 @@ undefined
 **Status:** School entry pending owner confirmation.
 **Decision:** Add the owner's school to About only after receiving its exact name and attendance years (if the owner wants years shown).
 **Reason:** The owner values this part of their education; the site should represent it accurately rather than infer it.
+
+
+### D-021 — Publish dossier-backed case studies selectively
+
+**Status:** AI Simulator published; Smart Blocks overview added; Content Health deferred.
+**Decision:** Publish AI Simulator as a full case study and present Smart Blocks as a short Work-page project. Do not publish Content Health until the owner confirms it is live. Omit all bracketed metrics and placeholders from the draft dossier.
+**Reason:** Public case studies should reflect the actual release state and contain only verified, shareable details.

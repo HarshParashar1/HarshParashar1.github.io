@@ -224,3 +224,6 @@ The About page now includes St. Xavier School, Delhi (Science) and the following
 Content Health and AI Simulator are both published Sanity case studies, ordered Content Health first. Content Health is labelled as planned for January 2027, based on the owner's confirmation that the feature is going live this month. AI Simulator remains described as live with customer pilots under way. Both pages show dossier-backed role, scope and status details plus original CSS-built illustrative concepts using invented sample content. No adoption, performance, or customer metrics are fabricated; the dossier's [ADD] placeholders are omitted. Smart Blocks remains a short Work-page project.
 
 The local About fallback no longer claims enterprise client migrations, and the About copy now reads “a Product Manager”. Work-page section numbering has been corrected. Case-study visuals are generated in the shared dynamic route and remain responsive.
+
+
+The Work page links to the owner's complete CV hosted in Google Drive from the Education section. Use the owner-provided URL; do not copy the CV into the repository unless requested.

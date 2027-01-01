@@ -74,7 +74,7 @@ const timeline = experience.map((item) => ({
 			<ol>{timeline.length ? timeline.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>) : professionalMilestones.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>)}</ol>
 		</section>}
 		<section class="education" aria-labelledby="education-title">
-			<div class="education-heading"><p class="eyebrow">06 / Education</p><h2 id="education-title">Where it <em>began.</em></h2></div>
+			<div class="education-heading"><p class="eyebrow">06 / Education</p><h2 id="education-title">Where it <em>began.</em></h2><a class="cv-link" href="https://drive.google.com/file/d/1usKiHRjDARmegT0DXfH4oY5QI0Gh6Uvw/view?usp=drive_link" target="_blank" rel="noopener noreferrer">View complete CV <span aria-hidden="true">↗</span></a></div>
 			<ol>{education.map((item) => <li><div><h3>{item.institution}</h3><p>{item.qualification}</p></div><time>{item.period}</time></li>)}</ol>
 		</section>
 	</main>
@@ -140,6 +140,9 @@ const timeline = experience.map((item) => ({
 	.short-project-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .6rem; letter-spacing: .04em; text-transform: uppercase; }
 	.education { display: grid; grid-template-columns: .8fr 1fr; gap: 12%; padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem); background: var(--paper); }
 	.education-heading h2 { margin-top: 2.5rem; }
+	.cv-link { display: inline-flex; align-items: center; gap: .65rem; width: fit-content; margin-top: 2rem; padding-bottom: .45rem; border-bottom: 1px solid var(--line); color: var(--ink); font-size: .68rem; text-decoration: none; transition: color .2s, border-color .2s; }
+	.cv-link span { color: var(--accent); }
+	.cv-link:hover { color: var(--accent); border-color: var(--accent); }
 	.education ol { margin: 0; padding: 0; list-style: none; }
 	.education li { display: flex; justify-content: space-between; gap: 2rem; padding: 1.2rem 0; border-top: 1px solid var(--line); }
 	.education h3 { margin: 0 0 .45rem; font-size: 1rem; font-weight: 400; }

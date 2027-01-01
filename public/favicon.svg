@@ -1,8 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HP">
-  <rect width="64" height="64" rx="13" fill="#20211f"/>
-  <g fill="none" stroke="#e9e7e1" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M12 13v38M12 32h19M31 13v38"/>
-    <path d="M40 51V13h9.5c6.2 0 9.5 3.5 9.5 9.5S55.7 32 49.5 32H40"/>
-  </g>
-  <path d="M12 56h40" stroke="#b34b35" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <path fill="#fff" fill-rule="evenodd" d="M72 118 112 88v164h100V88h48v336h-48V300H112v94l-40 30V118Zm176-30h145c82 0 135 48 135 119s-53 119-135 119h-62v98h-83V88Zm83 45v148h62c53 0 86-28 86-74s-33-74-86-74h-62Z"/>
 </svg>

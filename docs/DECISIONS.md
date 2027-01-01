@@ -130,3 +130,10 @@ Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/
 **Status:** Accepted; four collections published and visible in local development and production build.
 **Decision:** Present four curated categories on the Photography page: Places & Perspectives, People & Moments, The Living World, and Light & After Hours. Keep one shared Lightroom album as the complete archive. Do not assign the same Lightroom URL to each category or imply that each collection is a separate Lightroom album.
 **Reason:** The website's collections provide an editorial way to browse the owner's photography while Lightroom remains the single source-of-truth archive. Each category has its own cover image and description in Sanity.
+
+
+### D-014 — Use Adobe's supplied Lightroom embed wrapper
+
+**Status:** Implemented and owner-verified on mobile production on 2027-01-01.
+**Decision:** Keep the existing Lightroom share URL and use Adobe's supplied `.lr_embed` positioning wrapper for the iframe. Preserve the direct album link as a fallback.
+**Reason:** The owner confirmed the live mobile page and slideshow render after PR #13 was merged and deployed. Desktop regression remains part of outstanding visual QA.

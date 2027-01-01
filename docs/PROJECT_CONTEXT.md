@@ -217,3 +217,10 @@ The first public case-study content from the dossier is AI Simulator. It is publ
 
 
 The About page now includes St. Xavier School, Delhi (Science) and the following owner-confirmed activities: Vice President, Abacus Club (Computer Science); Associate Editor, Xavier Times Magazine; Student Council Prefect. Do not show attendance years. This entry is personal history and should sit separately from the IIT Guwahati degree on Work.
+
+
+## 2027-01-02 — Case studies and remaining content pass
+
+Content Health and AI Simulator are both published Sanity case studies, ordered Content Health first. Content Health is labelled as planned for January 2027, based on the owner's confirmation that the feature is going live this month. AI Simulator remains described as live with customer pilots under way. Both pages show dossier-backed role, scope and status details plus original CSS-built illustrative concepts using invented sample content. No adoption, performance, or customer metrics are fabricated; the dossier's [ADD] placeholders are omitted. Smart Blocks remains a short Work-page project.
+
+The local About fallback no longer claims enterprise client migrations, and the About copy now reads “a Product Manager”. Work-page section numbering has been corrected. Case-study visuals are generated in the shared dynamic route and remain responsive.

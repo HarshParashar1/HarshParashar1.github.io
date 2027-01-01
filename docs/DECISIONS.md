@@ -197,3 +197,16 @@ undefined
 **Status:** Owner-confirmed; implementation in progress.
 **Decision:** Add St. Xavier School, Delhi, Science, and the owner's three supplied activities/roles to About. Omit attendance years.
 **Reason:** The owner values the school's influence and wants it represented as part of their personal story, not only as a résumé credential.
+
+
+### D-023 — Publish Content Health ahead of release with explicit status
+
+**Status:** Owner-approved; published in Sanity on 2027-01-02.
+**Decision:** Publish the Content Health case study now because the owner confirmed the feature is scheduled to go live in January 2027. Explicitly label its status as a planned January 2027 release. Do not state that it is live or add unverified outcome metrics.
+**Reason:** The owner wants the case study included in the portfolio ahead of release, while the page must remain accurate about its current status.
+
+### D-024 — Use original CSS-built illustrative product visuals
+
+**Status:** Implemented in the case-study detail template.
+**Decision:** Use responsive, CSS-built illustrative UI concepts with invented sample content for Content Health and AI Simulator. Label all such visuals “Illustrative product concepts”.
+**Reason:** This avoids exposing real product/customer data and avoids introducing image assets or dependencies for simple explanatory interface concepts.

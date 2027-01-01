@@ -79,3 +79,10 @@ Astro guides: [routing](https://docs.astro.build/en/guides/routing/), [component
 - The current GA4 Measurement ID is `G-8105TV42QY`, supplied by the owner and previously used for the domain's Adobe Portfolio website. It is a public identifier, not a secret.
 - `src/layouts/SiteLayout.astro` uses this as the default and permits `PUBLIC_GOOGLE_ANALYTICS_ID` to override it. Do not treat the ID as a credential or add it to a secrets store.
 - The shared layout sends page views on Astro's `astro:page-load` event. Verify actual collection in GA4 Realtime/DebugView after deployment; a successful static build alone does not prove collection.
+
+
+## Case-study publication
+
+- The owner has approved publishing Content Health ahead of its January 2027 release. Label it as planned for January 2027 until the owner confirms it has shipped.
+- Do not fabricate adoption, quality, revenue, customer, or performance metrics. Omit placeholders until the owner provides defensible figures.
+- Use invented sample content only in original visuals and label all visuals “Illustrative product concepts”. Never include real customer/product screenshots or confidential details.

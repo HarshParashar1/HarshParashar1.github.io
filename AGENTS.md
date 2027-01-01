@@ -47,3 +47,12 @@ Astro guides: [routing](https://docs.astro.build/en/guides/routing/), [component
 - After changing the Lightroom iframe, preserve the shared album URL and direct album fallback. Confirm actual rendering in a browser; an HTTP success or successful static build is not proof that the third-party slideshow renders.
 - Before claiming a custom domain is connected, verify both the GitHub Pages custom-domain setting and the authoritative DNS records. Never change nameservers or web records without checking existing email and verification records first.
 - Do not create placeholder case studies. Wait for verified, shareable project details from the owner.
+
+
+## Current production state — 2027-01-01
+
+- Production domain: `https://harshparashar.com`.
+- GitHub Pages custom domain is configured; the owner confirmed DNS validation succeeded and Enforce HTTPS became available and enabled.
+- The owner confirmed the apex, `www`, and former `github.io` URLs resolve/redirect to the custom domain and the live site now loads.
+- After the initial Pages deployment reported success but served GitHub's 404 page, the deployment job was rerun (attempt 2) and completed successfully. The owner then confirmed the site was live. Do not repeat DNS changes for this resolved incident.
+- The owner confirmed desktop and mobile QA, including the Lightroom slideshow on mobile. Do not claim additional browser/accessibility testing beyond this scope.

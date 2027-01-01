@@ -72,3 +72,10 @@ Astro guides: [routing](https://docs.astro.build/en/guides/routing/), [component
 - Google Analytics 4 is optional and configured through the public build-time variable `PUBLIC_GOOGLE_ANALYTICS_ID` (format `G-XXXXXXXXXX`). Do not commit a real account identifier into `.env.example`; configure it as a GitHub Actions repository variable and in local `.env` only when the owner supplies it.
 - The shared layout loads Google's official `gtag.js` only when a valid Measurement ID is present. Page views are sent on Astro's `astro:page-load` event so client-side navigation is counted without duplicate automatic page views.
 - No Measurement ID is currently supplied, so tracking remains disabled until the owner creates/selects a GA4 web data stream and configures the ID.
+
+
+## Google Analytics 4 configuration
+
+- The current GA4 Measurement ID is `G-8105TV42QY`, supplied by the owner and previously used for the domain's Adobe Portfolio website. It is a public identifier, not a secret.
+- `src/layouts/SiteLayout.astro` uses this as the default and permits `PUBLIC_GOOGLE_ANALYTICS_ID` to override it. Do not treat the ID as a credential or add it to a secrets store.
+- The shared layout sends page views on Astro's `astro:page-load` event. Verify actual collection in GA4 Realtime/DebugView after deployment; a successful static build alone does not prove collection.

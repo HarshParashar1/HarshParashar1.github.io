@@ -35,4 +35,5 @@ export const socialLinks = [
 	{ label: 'Instagram', href: 'https://www.instagram.com/_harshparashar_/' },
 	{ label: 'Photography', href: 'https://www.instagram.com/somewherebyharsh/' },
 	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/harshparashar1/' },
+	{ label: 'Behance', href: 'https://www.behance.net/harshparashar1' },
 ];

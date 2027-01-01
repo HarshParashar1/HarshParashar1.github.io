@@ -18,3 +18,22 @@ export const observations = [
 	{ title: 'People', note: 'The habits and gestures that say more than words.' },
 	{ title: 'Everyday life', note: 'What comes into view when I slow down.' },
 ];
+
+
+export const photographyRecognition = {
+	title: 'Wiki Loves Monuments 2023 — India',
+	description: 'Two photographs were recognised in the national competition, placing second and tenth. Both were selected to represent India in the international round.',
+	competitionUrl: 'https://commons.wikimedia.org/wiki/Commons:Wiki_Loves_Monuments_2023_in_India/Winners',
+	photographs: [
+		{
+			rank: '02',
+			title: "Mighty Humayun’s Tomb",
+			url: 'https://commons.wikimedia.org/wiki/File:Mighty_Humayun%27s_Tomb.jpg',
+		},
+		{
+			rank: '10',
+			title: 'Tomb of Isa Khan in Humayun Tomb Complex',
+			url: 'https://commons.wikimedia.org/wiki/File:Tomb_of_Isa_Khan_in_Humayun_Tomb_Complex.jpg',
+		},
+	],
+};

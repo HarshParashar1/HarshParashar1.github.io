@@ -189,3 +189,14 @@ Current next work: decide whether to add privacy-conscious analytics and which p
 ## GA4 activation — 2027-01-01
 
 The owner supplied the existing Google Analytics 4 Measurement ID `G-8105TV42QY`, previously used with the domain's Adobe Portfolio site. The shared layout now uses this ID as its default while still allowing `PUBLIC_GOOGLE_ANALYTICS_ID` to override it at build time. Because a GA4 Measurement ID is public client-side configuration (not an authentication secret), it is safe to appear in the generated page source. New website page views will be recorded in the same GA4 property/data stream, alongside historical data already held there. Use the Hostname dimension to distinguish traffic by host if reports include other hostnames. Production activation is pending this commit's deployment and live verification.
+
+
+## 2027-01-01 — Personal website replacement direction
+
+The owner confirmed that this site is replacing the older Adobe Portfolio site as the primary personal website. The old photography landing page is redundant with the Photography page and Lightroom archive; the old About/contact content is being consolidated into About; the old résumé is being replaced by the Work page. Design projects remain on Behance and should be available only through a secondary archive link, not the main navigation. The agreed primary navigation is Home, Photography, About, and Work.
+
+The owner confirmed three public social profiles for the new site: personal Instagram (`https://www.instagram.com/_harshparashar_/`), photography Instagram (`https://www.instagram.com/somewherebyharsh/`), and LinkedIn (`https://www.linkedin.com/in/harshparashar1/`). The exact Behance profile URL is not yet established.
+
+The owner supplied an award notice for Wiki Loves Monuments 2023 in India. The official Wikimedia Commons winners page lists photographer Harsh7284 for Mighty Humayun's Tomb in second place and Tomb of Isa Khan in Humayun Tomb Complex in tenth place. Both entries are linked from the About page. The owner's notice states that both photographs advanced to the international competition; no international placement is claimed. Official results: https://commons.wikimedia.org/wiki/Commons:Wiki_Loves_Monuments_2023_in_India/Winners.
+
+The Work page now includes the verified Bachelor of Design qualification from IIT Guwahati (2020–2024). Product case studies remain pending the owner's separate research handoff from Claude; do not create placeholders or infer outcomes.

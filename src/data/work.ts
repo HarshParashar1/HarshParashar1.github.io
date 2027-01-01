@@ -70,3 +70,12 @@ export const selectedProjects: ProductCaseStudy[] = [];
 
 // Add milestones when there are specific details and dates to publish.
 export const professionalMilestones: ProfessionalMilestone[] = [];
+
+
+export const education = [
+	{
+		institution: 'Indian Institute of Technology, Guwahati',
+		qualification: 'Bachelor of Design',
+		period: '2020 — 2024',
+	},
+];

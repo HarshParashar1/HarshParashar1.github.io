@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { aboutProfile, observations } from '../data/about';
+import { aboutProfile, observations, photographyRecognition } from '../data/about';
 import { getProfile, getSiteSettings } from '../lib/cms';
 
 const profile = await getProfile();
@@ -46,8 +46,23 @@ const settings = await getSiteSettings(profile);
 			<div class="outside-copy" data-reveal><p>{aboutProfile.outsideWork}</p><ul>{observations.map((item, index) => <li><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.note}</p></div></li>)}</ul></div>
 		</section>
 
+		<section class="recognition section-paper" aria-labelledby="recognition-title">
+			<div class="recognition-heading" data-reveal>
+				<p class="eyebrow">04 / Recognition</p>
+				<h2 id="recognition-title">Frames that<br /><em>travelled further.</em></h2>
+			</div>
+			<div class="recognition-copy" data-reveal>
+				<p>{photographyRecognition.description}</p>
+				<p class="recognition-award">{photographyRecognition.title}<span>National results</span></p>
+				<ul>
+					{photographyRecognition.photographs.map((photo) => <li><span>{photo.rank}</span><a href={photo.url} target="_blank" rel="noreferrer">{photo.title}<span aria-hidden="true">↗</span></a></li>)}
+				</ul>
+				<a class="recognition-source" href={photographyRecognition.competitionUrl} target="_blank" rel="noreferrer">View the official competition results <span aria-hidden="true">↗</span></a>
+			</div>
+		</section>
+
 		<section class="about-contact" id="contact" aria-labelledby="contact-title">
-			<p class="eyebrow">04 / Say hello</p>
+			<p class="eyebrow">05 / Say hello</p>
 			<div class="contact-row" data-reveal><h2 id="contact-title">A good conversation<br /><em>can start anywhere.</em></h2><div class="contact-details"><p>I’m glad to hear from people thinking about products, photography, or the things in between.</p>{settings.contactEmail && <div class="contact-email"><a href={`mailto:${settings.contactEmail}`}>{settings.contactEmail} <span aria-hidden="true">↗</span></a></div>}</div></div>
 			<div class="profile-links" aria-label="Social profiles">{settings.socialLinks.filter((link) => link.url).map((link) => <a href={link.url} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}</div>
 		</section>
@@ -95,6 +110,18 @@ const settings = await getSiteSettings(profile);
 	.outside-copy li > span { padding-top: .2rem; color: var(--accent); font-size: .57rem; }
 	.outside-copy h3 { margin: 0 0 .35rem; font-size: 1rem; font-weight: 400; }
 	.outside-copy li p { margin: 0; color: var(--muted); font-size: .72rem; line-height: 1.6; }
+	.recognition { display: grid; grid-template-columns: .9fr 1fr; gap: 12%; }
+	.recognition-heading h2 { margin-top: 2.5rem; }
+	.recognition-copy { max-width: 37rem; }
+	.recognition-copy > p:first-child { margin: 0 0 2rem; color: #555750; font-size: .88rem; line-height: 1.85; }
+	.recognition-award { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); color: var(--ink); font-size: .7rem; }
+	.recognition-award span { color: var(--muted); font-size: .58rem; text-transform: uppercase; letter-spacing: .08em; }
+	.recognition-copy ul { margin: 0; padding: 0; list-style: none; }
+	.recognition-copy li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+	.recognition-copy li > span { color: var(--accent); font-size: .62rem; }
+	.recognition-copy li a, .recognition-source { color: var(--ink); font-size: .76rem; text-decoration: none; }
+	.recognition-copy li a span, .recognition-source span { margin-left: .35rem; color: var(--accent); }
+	.recognition-source { display: inline-block; margin-top: 1.4rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
 	.about-contact { padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem) 3rem; color: var(--paper); background: #222522; }
 	.contact-row { display: grid; grid-template-columns: 1.2fr .65fr; gap: 10%; align-items: end; margin: 2.5rem 0 4rem 14%; }
 	.contact-row h2 { font-size: clamp(2.5rem, 5.5vw, 5.5rem); }
@@ -109,7 +136,7 @@ const settings = await getSiteSettings(profile);
 		.about-intro-foot { margin-left: 10%; }
 		.story-grid { gap: 3rem; margin-left: 8%; }
 		.journey-layout, .contact-row { margin-left: 8%; }
-		.outside { gap: 7%; }
+		.outside, .recognition { gap: 7%; }
 	}
 	@media (max-width: 600px) {
 		.about-intro { min-height: max(680px, 90svh); padding: 8rem 1.25rem 2.5rem; }
@@ -118,7 +145,7 @@ const settings = await getSiteSettings(profile);
 		.about-intro-foot { grid-template-columns: 1fr; gap: 1.5rem; margin: 3.5rem 0 0; }
 		.about-roles { align-items: start; text-align: left; }
 		.section-paper, .journey, .about-contact { padding: 4.5rem 1.25rem; }
-		.story-grid, .journey-layout, .outside, .contact-row { grid-template-columns: 1fr; gap: 2.5rem; margin: 2rem 0 0; }
+		.story-grid, .journey-layout, .outside, .recognition, .contact-row { grid-template-columns: 1fr; gap: 2.5rem; margin: 2rem 0 0; }
 		.story-image { width: 84%; margin-top: 2rem; }
 		.journey-layout { margin-bottom: 3rem; }
 		.journey-line { grid-template-columns: 1fr 1.5rem 1fr; gap: .6rem; font-size: .58rem; }

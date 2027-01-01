@@ -247,3 +247,8 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Added dossier-backed role/scope/status facts and original CSS-built illustrative product concepts to both case-study pages. Visuals use invented sample content and are labelled Illustrative.
 - Removed the unsupported enterprise client migrations claim from the local About fallback and corrected the About page article to “a Product Manager”.
 - Corrected Work-page section numbering. No unverified adoption, performance, or customer metrics were added.
+
+
+## 2027-01-02 — Add downloadable CV
+
+- Added a direct link to the owner's Google Drive CV from the Work page's Education section. The document remains hosted in Drive; no duplicate asset is stored in the repository.

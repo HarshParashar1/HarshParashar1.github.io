@@ -25,7 +25,7 @@ const timeline = experience.map((item) => ({
 		<section class="work-intro" id="work-top" aria-labelledby="work-title">
 			<div class="work-overline"><p class="eyebrow">Product work</p><p class="eyebrow">People <span>·</span> Problems <span>·</span> Products</p></div>
 			<h1 id="work-title">Make the<br /><em>right thing.</em></h1>
-			<div class="work-intro-foot"><p>I’m a Product Manager with a design background. I care about understanding what people need, making thoughtful product choices, and helping teams turn those choices into useful experiences.</p><a href="#approach"><span>How I think about product</span><span aria-hidden="true">↓</span></a></div>
+			<div class="work-intro-foot"><p>I came to product through design. I still start the same way: find out what someone is trying to do, work out what is in the way, and decide what is worth building. Then I stay with it through design, development, training and release.</p><a href="#approach"><span>How I think about product</span><span aria-hidden="true">↓</span></a></div>
 		</section>
 
 		<section class="approach" id="approach" aria-labelledby="approach-title">
@@ -61,6 +61,14 @@ const timeline = experience.map((item) => ({
 			) : null}
 		</section>
 
+		<section class="short-project" aria-labelledby="short-project-title">
+			<div class="short-project-heading"><p class="eyebrow">04 / A smaller story</p><h2 id="short-project-title">Some words shouldn’t<br /><em>be rewritten by AI.</em></h2></div>
+			<div class="short-project-copy">
+				<p>Knowmax already let authors show part of an article to certain teams. I thought the feature was underused and could do much more. When a client requirement came in, improving it was a better answer than building something separate.</p>
+				<p>I defined and designed the new version. Authors can schedule a block, let agents copy it in one click, decide whether it appears in search, and lock the wording so AI can’t summarize or translate it. I left out extra targeting rules and kept the settings simple.</p>
+				<div class="short-project-meta"><span>Product Manager and designer</span><span>Released December 2026</span></div>
+			</div>
+		</section>
 		{(timeline.length > 0 || professionalMilestones.length > 0) && <section class="milestones" aria-labelledby="milestones-title">
 			<div class="milestones-heading"><p class="eyebrow">04 / Milestones</p><h2 id="milestones-title">Along the <em>way.</em></h2></div>
 			<ol>{timeline.length ? timeline.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>) : professionalMilestones.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>)}</ol>
@@ -125,6 +133,11 @@ const timeline = experience.map((item) => ({
 	.milestones time { color: #a5a79e; font-size: .64rem; }
 	.milestones li h3 { margin: 0 0 .4rem; font-size: 1rem; font-weight: 400; }
 	.milestones li p { margin: 0; color: #b6b7af; font-size: .72rem; line-height: 1.6; }
+	.short-project { display: grid; grid-template-columns: .8fr 1fr; gap: 12%; padding: clamp(5rem, 9vw, 9rem) clamp(1.4rem, 8vw, 8.5rem); background: #e9e7e1; }
+	.short-project-heading h2 { margin-top: 2.5rem; font-size: clamp(2.5rem, 4.7vw, 4.7rem); }
+	.short-project-copy { max-width: 37rem; align-self: center; }
+	.short-project-copy p { color: #555750; font-size: .82rem; line-height: 1.8; }
+	.short-project-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .6rem; letter-spacing: .04em; text-transform: uppercase; }
 	.education { display: grid; grid-template-columns: .8fr 1fr; gap: 12%; padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem); background: var(--paper); }
 	.education-heading h2 { margin-top: 2.5rem; }
 	.education ol { margin: 0; padding: 0; list-style: none; }
@@ -132,7 +145,7 @@ const timeline = experience.map((item) => ({
 	.education h3 { margin: 0 0 .45rem; font-size: 1rem; font-weight: 400; }
 	.education li p, .education time { margin: 0; color: var(--muted); font-size: .7rem; line-height: 1.6; }
 	@media (max-width: 850px) {
-		.work-intro, .approach, .journey, .selected-work, .milestones, .education { padding-right: 6vw; padding-left: 6vw; }
+		.work-intro, .approach, .journey, .selected-work, .milestones, .education, .short-project { padding-right: 6vw; padding-left: 6vw; }
 		.work-intro-foot { margin-left: 10%; }
 		.approach-heading, .journey-grid, .approach-list, .work-heading-row { margin-left: 8%; }
 		.journey-grid { gap: 7%; }
@@ -142,8 +155,8 @@ const timeline = experience.map((item) => ({
 		.work-overline p { max-width: 48%; font-size: .54rem; }
 		h1 { font-size: clamp(4.3rem, 17vw, 6.8rem); }
 		.work-intro-foot { grid-template-columns: 1fr; gap: 1.5rem; margin: 3.5rem 0 0; }
-		.approach, .journey, .selected-work, .milestones, .education { padding: 4.5rem 1.25rem; }
-		.approach-heading, .journey-grid, .work-heading-row, .milestones, .education { grid-template-columns: 1fr; gap: 2rem; margin: 2rem 0 0; }
+		.approach, .journey, .selected-work, .milestones, .education, .short-project { padding: 4.5rem 1.25rem; }
+		.approach-heading, .journey-grid, .work-heading-row, .milestones, .education, .short-project { grid-template-columns: 1fr; gap: 2rem; margin: 2rem 0 0; }
 		.approach-heading { margin-bottom: 3rem; }
 		.approach-list { grid-template-columns: 1fr; gap: 1.8rem; margin: 0; }
 		.approach-list h3 { margin: .9rem 0 .4rem; }

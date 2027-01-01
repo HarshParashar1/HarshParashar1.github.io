@@ -138,3 +138,9 @@ Verify any Netlify deployment and the owner-reported `harshparashar.com` domain/
 **Decision:** Keep the existing Lightroom share URL and use Adobe's supplied `.lr_embed` positioning wrapper for the iframe. Preserve the direct album link as a fallback.
 **Reason:** The owner confirmed the live mobile page and slideshow render after PR #13 was merged and deployed. Desktop regression remains part of outstanding visual QA.
 undefined
+
+### D-020 — Use the custom domain as the canonical SEO origin
+
+**Status:** Implemented; PR #17 merged and production deployment completed on 2027-01-01.
+**Decision:** Use `https://harshparashar.com` as Astro's canonical site origin. Emit canonical URLs and Open Graph/Twitter metadata from the shared layout, generate a sitemap for static public routes and published case studies, and publish a robots.txt sitemap reference.
+**Reason:** The custom domain is the verified production host. Centralizing metadata in the shared layout keeps canonical and social metadata consistent across routes, while the sitemap reflects only URLs that are actually generated. The PR build and post-merge Pages deployment passed (runs `53135904558`, `53143078061`, and `53143078086`). Public endpoint response contents still require independent HTTP verification.

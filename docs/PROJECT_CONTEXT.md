@@ -211,3 +211,6 @@ The owner explicitly rejected responsibility for completed enterprise client mig
 The owner confirmed Behance profile https://www.behance.net/harshparashar1. It is a secondary archive link only; keep design work out of the primary navigation. Instagram, LinkedIn, and Behance marks should appear with text labels in shared social areas.
 
 The homepage “A little more about me” CTA must navigate to /about/, not the homepage Work section. The school name is not yet confirmed; do not invent it. IIT Guwahati Bachelor of Design remains on Work.
+
+
+The first public case-study content from the dossier is AI Simulator. It is published in Sanity and generates /work/ai-simulator/. The short Smart Blocks project is presented on the Work overview only, with no separate detail route. Content Health remains unpublished until the owner confirms the feature is live. The homepage CTA, social icons, Behance link, and migration-claim correction are included in the current feature branch pending CI and merge.

@@ -225,3 +225,10 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Removed the unverified enterprise client migration responsibility from local work-history and About fallback copy.
 - Corrected the homepage About CTA destination to /about/.
 - School details remain pending the owner's exact school name and attendance dates.
+
+
+## 2027-01-01 — First dossier-backed product content
+
+- Published the AI Simulator case study from the owner's supplied dossier, with no unsupported metrics or private client details.
+- Added Smart Blocks as a short project on the Work overview, without creating a separate case-study route.
+- Left Content Health unpublished pending confirmation that the feature is live.

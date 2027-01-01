@@ -272,3 +272,9 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 
 - Added a custom HP monogram SVG favicon using the site's existing charcoal, paper and terracotta palette.
 - Added `docs/PROJECT_TRACKER.md` as the version-controlled source of truth for tasks, blockers, decisions and deferred work. A companion Excel workbook is provided as an editable working copy; it does not auto-sync with GitHub.
+
+
+## 2027-01-02 — Refine favicon
+
+- Replaced the initial favicon treatment with a clean white HP monogram on a fully transparent background, following the supplied logo reference.
+- Removed the dark rounded-square treatment; no background shape or decorative texture is used.

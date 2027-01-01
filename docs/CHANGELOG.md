@@ -166,3 +166,12 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 
 - The owner's latest Photography page screenshot shows the Lightroom iframe as a blank dark area. The direct album link remains available.
 - Current Adobe Lightroom help documents an official embed-code option in the Share & Invite panel. The existing manually constructed iframe URL has not yet been compared against the owner-generated embed code; browser rendering remains unresolved.
+
+
+## 2027-01-01 — Lightroom embed and production verification
+
+- Merged PR #13 (`4e8b2388015fa53c70ad306e7ebf1a79ef0c1ead`) to match Adobe's supplied `.lr_embed` iframe wrapper while preserving the existing shared album URL and direct-link fallback.
+- GitHub Actions production build and GitHub Pages deployment completed successfully (workflow run [53125138041](https://github.com/HarshParashar1/HarshParashar1.github.io/actions/runs/53125138041)).
+- Owner confirmed the live site and Lightroom slideshow render on a phone. This verifies the mobile production path; desktop and complete route-by-route visual QA remain outstanding.
+- Re-queried the published Sanity dataset: eleven documents (Profile, Site Settings, five Work Experience, four Photography Collections); zero published Case Study documents. Profile title is Product Manager.
+- Custom-domain status remains unverified. No root `CNAME` file is present in the repository, and GitHub Pages settings / authoritative DNS were not available for inspection. No DNS changes were made.

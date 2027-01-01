@@ -200,3 +200,17 @@ The owner confirmed three public social profiles for the new site: personal Inst
 The owner supplied an award notice for Wiki Loves Monuments 2023 in India. The official Wikimedia Commons winners page lists photographer Harsh7284 for Mighty Humayun's Tomb in second place and Tomb of Isa Khan in Humayun Tomb Complex in tenth place. Both entries are linked from the About page. The owner's notice states that both photographs advanced to the international competition; no international placement is claimed. Official results: https://commons.wikimedia.org/wiki/Commons:Wiki_Loves_Monuments_2023_in_India/Winners.
 
 The Work page now includes the verified Bachelor of Design qualification from IIT Guwahati (2020–2024). Product case studies remain pending the owner's separate research handoff from Claude; do not create placeholders or infer outcomes.
+
+
+## 2027-01-01 — Case-study dossier and profile corrections
+
+The owner supplied Personal Website Case Studies (DRAFT).md. Follow its copy and privacy rules: first-person, plain language; no invented claims, client names, colleague names, pricing, internal links, AI vendors, scoring formulas, or real product screenshots. Any visual product screens must be redrawn with invented sample content and labelled “Illustrative”. Keep all [ADD: ...] metrics out of public copy until supplied. Content Health must not be published until the feature is live. AI Simulator is described as live with customer pilots under way; Smart Blocks is described as released December 2026.
+
+The owner explicitly rejected responsibility for completed enterprise client migrations. Remove that claim from all About and Work copy and from the published Sanity Knowmax Product Manager work-experience description. Retain accurate responsibilities from the dossier: product strategy, roadmap, AI features, third-party integrations, and relevant product/design delivery work.
+
+The owner confirmed Behance profile https://www.behance.net/harshparashar1. It is a secondary archive link only; keep design work out of the primary navigation. Instagram, LinkedIn, and Behance marks should appear with text labels in shared social areas.
+
+The homepage “A little more about me” CTA must navigate to /about/, not the homepage Work section. The school name is not yet confirmed; do not invent it. IIT Guwahati Bachelor of Design remains on Work.
+
+
+The first public case-study content from the dossier is AI Simulator. It is published in Sanity and generates /work/ai-simulator/. The short Smart Blocks project is presented on the Work overview only, with no separate detail route. Content Health remains unpublished until the owner confirms the feature is live. The homepage CTA, social icons, Behance link, and migration-claim correction are included in the current feature branch pending CI and merge.

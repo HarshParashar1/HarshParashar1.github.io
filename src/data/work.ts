@@ -23,7 +23,7 @@ export const localWorkExperience = [
 		company: 'Knowmax',
 		role: 'Product Manager',
 		startDate: '2026-07',
-		description: 'Leading product management for an AI-powered knowledge management platform. Working across product strategy and roadmap ownership, AI capabilities, third-party integrations, and enterprise client migrations, in close partnership with engineering and customer-facing teams.',
+		description: 'Leading product management for an AI-powered knowledge management platform. Working across product strategy and roadmap ownership, AI capabilities, and third-party integrations, in close partnership with engineering and customer-facing teams.',
 		displayOrder: 0,
 		isCurrent: true,
 	},

@@ -216,3 +216,19 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Added the verified Wiki Loves Monuments 2023 India recognition to About, linking both winning Wikimedia Commons photographs and the official national results.
 - Added the verified Bachelor of Design education entry to Work.
 - Design projects remain outside the primary navigation; a discreet Behance archive link awaits the owner's exact profile URL.
+
+
+## 2027-01-01 — Social iconography and profile corrections
+
+- Added Instagram, LinkedIn, and Behance marks to the About and shared footer social links, retaining readable labels and accessible names.
+- Added the owner's Behance profile as a secondary archive link; it is not part of primary navigation.
+- Removed the unverified enterprise client migration responsibility from local work-history and About fallback copy.
+- Corrected the homepage About CTA destination to /about/.
+- School details remain pending the owner's exact school name and attendance dates.
+
+
+## 2027-01-01 — First dossier-backed product content
+
+- Published the AI Simulator case study from the owner's supplied dossier, with no unsupported metrics or private client details.
+- Added Smart Blocks as a short project on the Work overview, without creating a separate case-study route.
+- Left Content Health unpublished pending confirmation that the feature is live.

@@ -144,3 +144,10 @@ undefined
 **Status:** Implemented; PR #17 merged and production deployment completed on 2027-01-01.
 **Decision:** Use `https://harshparashar.com` as Astro's canonical site origin. Emit canonical URLs and Open Graph/Twitter metadata from the shared layout, generate a sitemap for static public routes and published case studies, and publish a robots.txt sitemap reference.
 **Reason:** The custom domain is the verified production host. Centralizing metadata in the shared layout keeps canonical and social metadata consistent across routes, while the sitemap reflects only URLs that are actually generated. The PR build and post-merge Pages deployment passed (runs `53135904558`, `53143078061`, and `53143078086`). Public endpoint response contents still require independent HTTP verification.
+
+
+### D-022 — Reuse the existing GA4 Measurement ID
+
+**Status:** Accepted by owner; implementation pending production deployment verification.
+**Decision:** Reuse the supplied GA4 Measurement ID `G-8105TV42QY` from the domain's previous Adobe Portfolio website. Keep it as the default in the shared layout, with `PUBLIC_GOOGLE_ANALYTICS_ID` available as an override.
+**Reason:** Reusing the existing stream retains continuity with historical analytics rather than splitting the same domain's website history into a new property. The Measurement ID is public client configuration, not a secret.

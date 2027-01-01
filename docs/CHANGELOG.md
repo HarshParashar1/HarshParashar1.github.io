@@ -252,3 +252,10 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 ## 2027-01-02 — Add downloadable CV
 
 - Added a direct link to the owner's Google Drive CV from the Work page's Education section. The document remains hosted in Drive; no duplicate asset is stored in the repository.
+
+
+## 2027-01-02 — Feature photography recognition on Photography
+
+- Added a restrained recognition section to the Photography page for the two Wiki Loves Monuments 2023 India national placements (2nd and 10th).
+- Linked both original Wikimedia Commons photograph pages and the official national winners page.
+- Kept the fuller recognition section on About; no unsupported international competition result or award detail was added.

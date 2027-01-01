@@ -50,6 +50,22 @@ const album = getLightroomAlbum(collections);
 		</section>
 
 		<PhotographyCollections collections={collections} />
+
+		<section class="recognition-note" aria-labelledby="recognition-title">
+			<div class="recognition-heading" data-reveal>
+				<p class="eyebrow">A moment of recognition</p>
+				<h2 id="recognition-title">Two frames.<br /><em>A wider journey.</em></h2>
+			</div>
+			<div class="recognition-copy" data-reveal>
+				<p>Two photographs I submitted to Wiki Loves Monuments 2023 in India placed second and tenth in the national competition. Both were selected to represent India in the international round.</p>
+				<ul>
+					<li><span>02</span><a href="https://commons.wikimedia.org/wiki/File:Mighty_Humayun%27s_Tomb.jpg" target="_blank" rel="noreferrer">Mighty Humayun’s Tomb <span aria-hidden="true">↗</span></a></li>
+					<li><span>10</span><a href="https://commons.wikimedia.org/wiki/File:Tomb_of_Isa_Khan_in_Humayun_Tomb_Complex.jpg" target="_blank" rel="noreferrer">Tomb of Isa Khan in Humayun Tomb Complex <span aria-hidden="true">↗</span></a></li>
+				</ul>
+				<a class="recognition-source" href="https://commons.wikimedia.org/wiki/Commons:Wiki_Loves_Monuments_2023_in_India/Winners" target="_blank" rel="noreferrer">See the national results <span aria-hidden="true">↗</span></a>
+			</div>
+		</section>
+
 		<LightroomSlideshow album={album} />
 	</main>
 	<SiteFooter currentPage="photography" settings={settings} />
@@ -79,11 +95,21 @@ const album = getLightroomAlbum(collections);
 	h2 { font-size: clamp(2.9rem, 6.3vw, 6.2rem); letter-spacing: -.08em; line-height: .95; }
 	.frames-heading-row > p { max-width: 19rem; margin: 0 0 .35rem; color: #b1b2aa; font-size: .75rem; line-height: 1.75; }
 	.photo-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; column-gap: clamp(.8rem, 2.4vw, 2.4rem); row-gap: clamp(4rem, 8vw, 8rem); }
+	.recognition-note { display: grid; grid-template-columns: .9fr 1fr; gap: 12%; padding: clamp(5rem, 9vw, 9rem) clamp(1.4rem, 8vw, 8.5rem); color: var(--ink); background: var(--paper); }
+	.recognition-heading h2 { margin-top: 2.5rem; font-size: clamp(2.8rem, 6vw, 6rem); }
+	.recognition-copy { max-width: 37rem; align-self: center; }
+	.recognition-copy > p { color: #555750; font-size: .88rem; line-height: 1.85; }
+	.recognition-copy ul { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+	.recognition-copy li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .8rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+	.recognition-copy li > span { color: var(--accent); font-size: .62rem; }
+	.recognition-copy li a, .recognition-source { color: var(--ink); font-size: .76rem; text-decoration: none; }
+	.recognition-copy li a span, .recognition-source span { margin-left: .35rem; color: var(--accent); }
+	.recognition-source { display: inline-block; margin-top: 1.4rem; padding-bottom: .3rem; border-bottom: 1px solid var(--line); }
 	.frames-colophon { display: flex; justify-content: space-between; margin: clamp(4rem, 8vw, 8rem) 0 0; padding: 1rem 0 1.2rem; border-top: 1px solid rgba(233,231,225,.22); color: #a5a79e; font-size: .57rem; letter-spacing: .1em; text-transform: uppercase; }
 	@media (max-width: 850px) {
 		.photography-intro { min-height: min(790px, 90svh); padding-right: 6vw; padding-left: 6vw; }
 		.intro-note { margin-left: 10%; }
-		.selected-frames { padding-right: 6vw; padding-left: 6vw; }
+		.selected-frames, .recognition-note { padding-right: 6vw; padding-left: 6vw; }
 	}
 	@media (max-width: 580px) {
 		.photography-intro { min-height: max(680px, 90svh); padding: 8rem 1.25rem 2.5rem; }
@@ -95,6 +121,8 @@ const album = getLightroomAlbum(collections);
 		.intro-note { grid-template-columns: 1fr auto; gap: 1.4rem; margin: 3.5rem 0 0; }
 		.intro-note > p { grid-column: 1 / -1; }
 		.selected-frames { padding: 4.5rem 1.25rem 1.5rem; }
+		.recognition-note { grid-template-columns: 1fr; gap: 2rem; padding: 4.5rem 1.25rem; }
+		.recognition-heading h2 { margin-top: 1.7rem; }
 		.frames-heading-row { align-items: start; flex-direction: column; gap: 1.3rem; margin-top: 2rem; }
 		.frames-heading-row h2 { font-size: clamp(2.8rem, 12vw, 4.3rem); }
 		.frames-heading-row > p { align-self: end; }

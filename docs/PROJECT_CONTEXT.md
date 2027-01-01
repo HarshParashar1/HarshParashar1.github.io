@@ -227,3 +227,12 @@ The local About fallback no longer claims enterprise client migrations, and the 
 
 
 The Work page links to the owner's complete CV hosted in Google Drive from the Education section. Use the owner-provided URL; do not copy the CV into the repository unless requested.
+
+
+## Career positioning and photography recognition (2027-01-02)
+
+The owner's international Product Manager search prioritises East Asia, with Product Manager, AI Product Manager, and Platform/B2B SaaS roles in scope. Seniority is flexible and should be calibrated to actual role scope rather than title alone. Positioning should emphasise the design-to-product transition, current Product Manager role at Knowmax, AI-enabled enterprise knowledge products, platform capabilities, and hands-on product delivery. Do not imply ML engineering expertise or invent business outcomes.
+
+The Photography page now includes a concise Wiki Loves Monuments 2023 India recognition feature, in addition to the fuller recognition section on About. It links both Commons file pages and the official national winners page. Preserve the restrained editorial treatment and photography-first hierarchy.
+
+Social icon marks for Instagram, LinkedIn, and Behance are already implemented in About and the shared footer. The St. Xavier School, Delhi section is already implemented on About; attendance years are intentionally omitted. Behance remains a secondary archive link, not primary navigation.

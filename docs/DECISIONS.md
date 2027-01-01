@@ -210,3 +210,16 @@ undefined
 **Status:** Implemented in the case-study detail template.
 **Decision:** Use responsive, CSS-built illustrative UI concepts with invented sample content for Content Health and AI Simulator. Label all such visuals “Illustrative product concepts”.
 **Reason:** This avoids exposing real product/customer data and avoids introducing image assets or dependencies for simple explanatory interface concepts.
+
+
+### D-025 — Make photography recognition visible on its own page
+
+**Status:** Implemented on the Photography page.
+**Decision:** Feature the two Wiki Loves Monuments 2023 India national placements on both About and Photography, linking the original Commons file pages and official national winners page.
+**Reason:** The award is a meaningful photography achievement and should be discoverable within the photography portfolio itself, not only in the general biography. Keep the treatment editorial and restrained.
+
+### D-026 — East Asia-first international PM positioning
+
+**Status:** Owner-approved strategic direction; career materials to be developed.
+**Decision:** Prioritise East Asia for international Product Manager opportunities, targeting Product Manager, AI Product Manager, and Platform/B2B SaaS roles. Keep seniority flexible and assess each vacancy by actual scope and requirements.
+**Reason:** This reflects the owner's relocation priorities and the strongest evidence in the current work history: design-to-product progression, AI-enabled enterprise knowledge products, platform work, and cross-functional delivery. Do not claim ML engineering depth or fabricate business metrics.

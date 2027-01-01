@@ -166,3 +166,14 @@ Current status: production deployment and mobile Lightroom rendering verified; p
 - Initial deployment workflow run `53128520828` reported success, but all site URLs still served GitHub's 404. The published Pages artifact was inspected and contained root `index.html` and expected route/assets.
 - Reran the deployment job (workflow run `53128520828`, attempt 2). It completed successfully; owner confirmed `https://harshparashar.com` then served the site and the alternate URLs redirected to the apex.
 - Owner confirmed desktop and mobile QA. Custom-domain migration is operational; no further DNS changes are required for this incident.
+
+
+## Production status update — 2027-01-01 (supersedes earlier checkpoint)
+
+The custom-domain migration is complete and owner-verified. Production is `https://harshparashar.com`; the owner configured GitHub Pages' custom domain and Squarespace DNS, GitHub DNS validation passed, Enforce HTTPS is enabled, and the owner confirmed the apex and alternate URLs resolve/redirect correctly. Desktop and mobile QA were confirmed by the owner, including the Lightroom slideshow on mobile. The earlier statements in this file that the custom domain was unverified and desktop QA remained outstanding are historical checkpoints, not current status. No further DNS changes are required.
+
+SEO foundations were added in PR #17 and merged as commit `9a4aa7a2100d19a791fd008d7b2c7c96ef9d3847`. The change sets Astro's canonical site origin, adds canonical URL plus Open Graph/Twitter metadata in the shared layout, generates `/sitemap.xml` for static routes and published case studies, and adds `/robots.txt` with the sitemap pointer. PR build run `53135904558` passed; post-merge Site build run `53143078061` and GitHub Pages deployment run `53143078086` both completed successfully. The public sitemap/robots endpoint contents have not yet been independently verified through an HTTP-capable browser in this session; do not overstate that check.
+
+Sanity remains at eleven published documents (Profile, Site Settings, five Work Experience, four Photography Collections) with zero published Case Studies in the latest verified query. No case-study placeholders should be created. Site Settings schema supports only `contactEmail`, `socialLinks`, `footerDescription`, and `availabilityMessage`; do not attempt to populate unsupported SEO/domain/Lightroom fields. Local fallback values remain in use for the two optional footer fields.
+
+Current next work: decide whether to add privacy-conscious analytics and which provider, then consider structured data only where factual details are grounded. Search Console submission requires the owner's Google account action. Public case-study content still depends on verified, shareable details supplied by the owner.

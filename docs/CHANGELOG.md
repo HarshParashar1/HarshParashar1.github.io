@@ -182,3 +182,14 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 **Status:** Implemented and owner-verified on 2027-01-01.
 **Decision:** Serve the Astro site from `https://harshparashar.com` using GitHub Pages with GitHub Actions as the deployment source. Keep the root `CNAME` file and the custom-domain setting in repository Pages settings. Apex DNS uses GitHub Pages A records; `www` uses a CNAME to `HarshParashar1.github.io`.
 **Reason:** The owner selected the custom domain for the personal website. GitHub DNS validation and HTTPS provisioning completed. When a successful workflow deployment initially left Pages serving a 404, rerunning the deployment job restored service. The owner confirmed the production domain loaded and alternate URLs redirected to the apex. Do not change DNS as a response to that resolved incident.
+
+
+## 2027-01-01 — SEO foundations and production deployment
+
+- Merged PR #17 (`feat/seo-foundations`) as commit `9a4aa7a2100d19a791fd008d7b2c7c96ef9d3847` after its PR build passed (run `53135904558`).
+- Set Astro's canonical site origin to `https://harshparashar.com`.
+- Added canonical URLs and Open Graph/Twitter metadata in the shared site layout, using the existing optimized hero image for social previews.
+- Added a prerendered `/sitemap.xml` covering static public routes and published Sanity case studies, plus `/robots.txt` pointing to the sitemap.
+- Post-merge Site build run `53143078061` and GitHub Pages deployment run `53143078086` both completed successfully.
+- Public sitemap/robots response bodies and live page-source metadata were not independently inspected in this session because the available HTTP retrieval paths could not access those endpoints. Treat deployment as verified, endpoint contents as not yet independently verified.
+- Confirmed the production custom domain and desktop/mobile QA from the owner's earlier direct verification; no DNS changes were needed.

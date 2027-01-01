@@ -259,3 +259,10 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Added a restrained recognition section to the Photography page for the two Wiki Loves Monuments 2023 India national placements (2nd and 10th).
 - Linked both original Wikimedia Commons photograph pages and the official national winners page.
 - Kept the fuller recognition section on About; no unsupported international competition result or award detail was added.
+
+
+## 2027-01-02 — Move CV link into Work page first fold
+
+- Moved the existing “View complete CV” link from the Education section into the Work page hero, alongside the existing approach anchor.
+- Preserved the existing Google Drive destination and external-link security attributes.
+- Kept the Education section focused on education entries.

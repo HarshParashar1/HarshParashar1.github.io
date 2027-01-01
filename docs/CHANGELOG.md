@@ -232,3 +232,9 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Published the AI Simulator case study from the owner's supplied dossier, with no unsupported metrics or private client details.
 - Added Smart Blocks as a short project on the Work overview, without creating a separate case-study route.
 - Left Content Health unpublished pending confirmation that the feature is live.
+
+
+## 2027-01-02 — School added to About
+
+- Added St. Xavier School, Delhi to About with the Science stream and three verified school activities/leadership roles.
+- Omitted attendance years at the owner's request.

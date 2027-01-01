@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { currentRole, professionalMilestones } from '../data/work';
+import { currentRole, professionalMilestones, education } from '../data/work';
 import { getCaseStudies, getProfile, getSiteSettings, getWorkExperience } from '../lib/cms';
 
 const [profile, experience, caseStudies] = await Promise.all([getProfile(), getWorkExperience(), getCaseStudies()]);
@@ -65,6 +65,10 @@ const timeline = experience.map((item) => ({
 			<div class="milestones-heading"><p class="eyebrow">04 / Milestones</p><h2 id="milestones-title">Along the <em>way.</em></h2></div>
 			<ol>{timeline.length ? timeline.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>) : professionalMilestones.map((milestone) => <li><time>{milestone.date}</time><div><h3>{milestone.title}</h3><p>{milestone.detail}</p></div></li>)}</ol>
 		</section>}
+		<section class="education" aria-labelledby="education-title">
+			<div class="education-heading"><p class="eyebrow">05 / Education</p><h2 id="education-title">Where it <em>began.</em></h2></div>
+			<ol>{education.map((item) => <li><div><h3>{item.institution}</h3><p>{item.qualification}</p></div><time>{item.period}</time></li>)}</ol>
+		</section>
 	</main>
 	<SiteFooter currentPage="work" settings={settings} />
 </SiteLayout>
@@ -121,8 +125,14 @@ const timeline = experience.map((item) => ({
 	.milestones time { color: #a5a79e; font-size: .64rem; }
 	.milestones li h3 { margin: 0 0 .4rem; font-size: 1rem; font-weight: 400; }
 	.milestones li p { margin: 0; color: #b6b7af; font-size: .72rem; line-height: 1.6; }
+	.education { display: grid; grid-template-columns: .8fr 1fr; gap: 12%; padding: clamp(5rem, 10vw, 10rem) clamp(1.4rem, 8vw, 8.5rem); background: var(--paper); }
+	.education-heading h2 { margin-top: 2.5rem; }
+	.education ol { margin: 0; padding: 0; list-style: none; }
+	.education li { display: flex; justify-content: space-between; gap: 2rem; padding: 1.2rem 0; border-top: 1px solid var(--line); }
+	.education h3 { margin: 0 0 .45rem; font-size: 1rem; font-weight: 400; }
+	.education li p, .education time { margin: 0; color: var(--muted); font-size: .7rem; line-height: 1.6; }
 	@media (max-width: 850px) {
-		.work-intro, .approach, .journey, .selected-work, .milestones { padding-right: 6vw; padding-left: 6vw; }
+		.work-intro, .approach, .journey, .selected-work, .milestones, .education { padding-right: 6vw; padding-left: 6vw; }
 		.work-intro-foot { margin-left: 10%; }
 		.approach-heading, .journey-grid, .approach-list, .work-heading-row { margin-left: 8%; }
 		.journey-grid { gap: 7%; }
@@ -132,8 +142,8 @@ const timeline = experience.map((item) => ({
 		.work-overline p { max-width: 48%; font-size: .54rem; }
 		h1 { font-size: clamp(4.3rem, 17vw, 6.8rem); }
 		.work-intro-foot { grid-template-columns: 1fr; gap: 1.5rem; margin: 3.5rem 0 0; }
-		.approach, .journey, .selected-work, .milestones { padding: 4.5rem 1.25rem; }
-		.approach-heading, .journey-grid, .work-heading-row, .milestones { grid-template-columns: 1fr; gap: 2rem; margin: 2rem 0 0; }
+		.approach, .journey, .selected-work, .milestones, .education { padding: 4.5rem 1.25rem; }
+		.approach-heading, .journey-grid, .work-heading-row, .milestones, .education { grid-template-columns: 1fr; gap: 2rem; margin: 2rem 0 0; }
 		.approach-heading { margin-bottom: 3rem; }
 		.approach-list { grid-template-columns: 1fr; gap: 1.8rem; margin: 0; }
 		.approach-list h3 { margin: .9rem 0 .4rem; }
@@ -146,6 +156,8 @@ const timeline = experience.map((item) => ({
 		.project-status { grid-column: 2; }
 		.project-row > a { grid-column: 3; grid-row: 1; }
 		.milestones { margin: 0; }
+		.education { margin: 0; }
+		.education li { flex-direction: column; gap: .5rem; }
 		.milestones-heading h2 { margin-top: 1rem; }
 	}
 </style>

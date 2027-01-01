@@ -151,3 +151,22 @@ undefined
 **Status:** Accepted by owner; implementation pending production deployment verification.
 **Decision:** Reuse the supplied GA4 Measurement ID `G-8105TV42QY` from the domain's previous Adobe Portfolio website. Keep it as the default in the shared layout, with `PUBLIC_GOOGLE_ANALYTICS_ID` available as an override.
 **Reason:** Reusing the existing stream retains continuity with historical analytics rather than splitting the same domain's website history into a new property. The Measurement ID is public client configuration, not a secret.
+
+
+### D-016 — Keep historical design work secondary
+
+**Status:** Owner-approved direction; implementation in progress.
+**Decision:** The primary navigation remains Home, Photography, About, and Work. Historical design projects remain available through a secondary Behance archive link, not a primary navigation item or homepage feature.
+**Reason:** The owner's current professional identity is Product Manager; design remains relevant background rather than the primary portfolio proposition.
+
+### D-017 — Consolidate public social profiles
+
+**Status:** Owner-approved; local fallback updated.
+**Decision:** Present the personal Instagram, photography Instagram, and LinkedIn as distinct links in shared social areas. Label the two Instagram accounts by their purpose.
+**Reason:** Each profile serves a different context and should be discoverable without duplicating navigation.
+
+### D-018 — Publish independently verifiable photography recognition
+
+**Status:** Owner-provided award notice and official Wikimedia Commons results cross-checked; implementation in progress.
+**Decision:** Include the two national placements from Wiki Loves Monuments 2023 in India in the About page, linking the original Commons file pages and official winners page.
+**Reason:** This is a substantive, externally verifiable photography achievement and belongs with the owner's photography identity, not employment history.

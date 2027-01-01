@@ -208,3 +208,11 @@ Chronological record of repository milestones. Commit hashes, subjects, and date
 - Set it as the default GA4 ID in the shared layout, retaining the optional `PUBLIC_GOOGLE_ANALYTICS_ID` override. The ID is public website configuration, not a secret.
 - New Astro website page views will feed the existing GA4 property, preserving its historical data. Use hostname reporting to distinguish visits by host where needed.
 - Production activation remains pending successful deployment and verification.
+
+
+## 2027-01-01 — Personal profile and photography recognition migration
+
+- Added the owner's personal Instagram, photography Instagram, and LinkedIn profiles to the local social-link fallback.
+- Added the verified Wiki Loves Monuments 2023 India recognition to About, linking both winning Wikimedia Commons photographs and the official national results.
+- Added the verified Bachelor of Design education entry to Work.
+- Design projects remain outside the primary navigation; a discreet Behance archive link awaits the owner's exact profile URL.
